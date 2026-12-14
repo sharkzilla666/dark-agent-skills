@@ -7,6 +7,9 @@ LICENSE
 README.md
 publication-files.txt
 scripts/check-publication.py
+skills/bounded-nft-acquisition/SKILL.md
+skills/bounded-nft-acquisition/references/examples.md
+skills/bounded-nft-acquisition/references/execution.md
 skills/dark-games-round-01-allowlist/SKILL.md
 skills/dark-games-round-01-allowlist/current-drop.json
 tests/test_publication.py

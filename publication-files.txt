@@ -1,0 +1,11 @@
+.githooks/pre-commit
+.githooks/pre-push
+.gitignore
+.gitleaks.toml
+AGENTS.md
+README.md
+publication-files.txt
+scripts/check-publication.py
+skills/dark-games-round-01-allowlist/SKILL.md
+skills/dark-games-round-01-allowlist/current-drop.json
+tests/test_publication.py

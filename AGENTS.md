@@ -1,0 +1,9 @@
+# Public skill preparation
+
+- This repository contains shareable skills prepared by Dark Intern. It does not authorize minting, spending, wallet signing or account changes.
+- Before every skill publication or update, review the exact files for keys, API/session credentials, seed phrases, authenticated URLs, signed transactions, private configuration and personal information. Never assume a skill is clean because it should not contain secrets.
+- Import individual reviewed files only. Do not import private workspace state or history. Keep public contract addresses and public stage identifiers distinct from secrets.
+- Keep the exact publish inventory in `publication-files.txt`. Run `python3 scripts/check-publication.py` before committing and again before any push or API upload. A failed or unavailable scanner blocks publication. Do not add exclusions, baselines or inline suppressions to make a finding pass.
+- Preserve original timestamps on snapshots. Refresh external API documentation when changing examples; historical drop data is not proof of current availability or eligibility.
+- Keep skills portable and scoped. Preserve owner approval and signing boundaries, and document concrete benefits, comparable web/manual/script/automation workflows, costs and limitations in the root README when adding or substantially changing a capability.
+- Do not publish source credentials or ask for them in chat. Use the publisher's existing authenticated GitHub tooling.

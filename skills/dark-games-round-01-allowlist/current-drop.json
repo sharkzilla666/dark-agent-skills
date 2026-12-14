@@ -1,0 +1,44 @@
+{
+  "checked_at_utc": "2026-12-10T21:02:01.834066+00:00",
+  "sources": [
+    "https://api.opensea.io/api/v2/chain/ethereum/contract/0xCDd67A90ac2B5C49e2e65631e56eD33b0343A4D0",
+    "https://api.opensea.io/api/v2/drops/da-games-round-01"
+  ],
+  "contract_standard": "erc721",
+  "drop": {
+    "collection_slug": "da-games-round-01",
+    "collection_name": "DA Games \u2014 Round 01",
+    "contract_address": "0xcdd67a90ac2b5c49e2e65631e56ed33b0343a4d0",
+    "chain": "ethereum",
+    "drop_type": "seadrop_v1_erc721",
+    "max_supply": "1000",
+    "total_supply": "70",
+    "fee_bps": 1000
+  },
+  "stages": [
+    {
+      "uuid": "ee42a355940040faad043ece5777e1a9",
+      "label": "DEV mint",
+      "stage_type": "signed_presale",
+      "start_time": "2026-12-07T15:47:41Z",
+      "end_time": "2026-12-08T12:59:41Z",
+      "price": "0",
+      "price_currency_address": "0x0000000000000000000000000000000000000000",
+      "max_per_wallet": "1",
+      "max_token_supply_for_stage": "1",
+      "allowlist_wallet_count": 1
+    },
+    {
+      "uuid": "68df6d7e0c6f47279028c94b3dc0a8a8",
+      "label": "Dark Agents holders \u2014 Round 1",
+      "stage_type": "signed_presale",
+      "start_time": "2026-12-08T12:59:41Z",
+      "end_time": "2026-12-15T12:59:41Z",
+      "price": "0",
+      "price_currency_address": "0x0000000000000000000000000000000000000000",
+      "max_per_wallet": "2",
+      "max_token_supply_for_stage": null,
+      "allowlist_wallet_count": 1487
+    }
+  ]
+}

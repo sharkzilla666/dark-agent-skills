@@ -1,0 +1,24 @@
+title = "Dark Agent skills publication checks"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "wallet-key-or-unreviewed-256bit-value"
+description = "Review all literal 256-bit hex values, including possible wallet keys"
+regex = '''\b(?:0x)?[a-fA-F0-9]{64}\b'''
+
+[[rules]]
+id = "authenticated-url"
+description = "URL containing credentials"
+regex = '''(?i)https?://[^\s/@]+:[^\s/@]+@'''
+
+[[rules]]
+id = "private-rpc-endpoint"
+description = "Credential-bearing RPC endpoint"
+regex = '''(?i)https?://(?:[^/\s]+\.)?(?:alchemy\.com|infura\.io)/v[23]/[A-Za-z0-9_-]{16,}|https?://[^/\s]+\.quiknode\.pro/[A-Za-z0-9_-]{16,}'''
+
+[[rules]]
+id = "personal-absolute-path"
+description = "Private machine path in public package"
+regex = '''/(?:Users|home)/[A-Za-z0-9_.-]+/'''

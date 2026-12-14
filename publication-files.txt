@@ -3,6 +3,7 @@
 .gitignore
 .gitleaks.toml
 AGENTS.md
+LICENSE
 README.md
 publication-files.txt
 scripts/check-publication.py

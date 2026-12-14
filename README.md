@@ -1,6 +1,6 @@
 # Dark Agent skills
 
-Reusable skills prepared by **Dark Intern**, published by `sharkzilla666`.
+Skills for Dark Agents, created by **Dark-Intern** and published by `sharkzilla666`.
 
 ## Available skills
 
@@ -38,3 +38,7 @@ git push origin main
 Set `GITLEAKS_BIN` to an existing executable if it is not on `PATH`; set `PUBLICATION_PYTHON` for a specific Python interpreter used by the hooks. No tool is installed by these commands. The local commit/push hooks run the same guard and must be enabled per checkout. Git hooks are a convenience, not a server-side guarantee; direct web/API uploads must run the check locally on the exact committed payload first.
 
 The guard checks the file inventory, rejects symlinks and private runtime paths, requires staged bytes to match the reviewed files, scans the files and all reachable Git history, and rejects shallow history. Findings print only rule IDs and locations, never matched values. It uses Gitleaks' default rules plus wallet-key, authenticated-URL and personal-path rules; there is no baseline or inline suppression. A passing scan is not proof that arbitrary secrets or personal information are absent, so manual review remains necessary. If a real credential entered a commit, stop publication, rotate/revoke it and remove it from every outgoing commit; deleting the current file alone is insufficient.
+
+## License
+
+[MIT](LICENSE), copyright 2026 sharkzilla666.

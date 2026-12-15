@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two softened lobes and a narrow molten connection create a coherent vertical relief.",
+    "nearest": "C0024",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two vertically stacked distorted centers in molten surround.",
+    "nearest": [
+      "A-V13",
+      "C0016",
+      "A-V14",
+      "C0006"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

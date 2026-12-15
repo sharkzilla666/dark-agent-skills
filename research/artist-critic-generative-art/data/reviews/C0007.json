@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Very broad horizontal basin and fine satellite make a clear scale contrast; striations remain subordinate at full view.",
+    "nearest": "C0023",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large horizontal eye and small high-density right center.",
+    "nearest": [
+      "A-V14",
+      "C0001",
+      "A-V18",
+      "C0026"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "artist": {
+    "decision": "reject",
+    "pattern": "Nested",
+    "reason": "Closely repeats C0067's tall isolated capsule; prefer the earlier softer, more spacious treatment.",
+    "nearest": "C0067",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Vertical capsule closely echoes accepted C0067 in orientation and center, though rings and framing differ.",
+    "nearest": [
+      "C0035",
+      "C0106",
+      "C0087",
+      "C0093",
+      "C0067"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reject"
+}

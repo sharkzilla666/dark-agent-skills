@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "nearest": "C0068",
+    "reason": "Two widely spaced curved rails cross faint oblique streams, leaving broad empty copper between them; the open cropped junction has a clear quiet rhythm.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Two cropped arcs leave a very large flat field; bold but thin composition.",
+    "nearest": "C0121",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Firm upper-left disk, cropped horizontal right oval and long fine lower basin frame an open center with distinct sizes and orientations.",
+    "nearest": "C0155",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Same three peripheral islands and empty central field, with subtler spacing differences.",
+    "nearest": "C0155",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

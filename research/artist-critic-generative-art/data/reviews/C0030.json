@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Clean bent diagonal strata sustain intentional all-over rhythm with subtle broad illumination; stronger than C0004.",
+    "nearest": "C0014",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Mostly diagonal parallel bands without a visible central eye.",
+    "nearest": [
+      "A-V13",
+      "C0014",
+      "A-V12",
+      "C0016"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

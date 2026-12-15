@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two unequal soft diagonal basins join through rounded molten folds, with a compact outer envelope and distinct local centers.",
+    "nearest": "C0136",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Paired molten eyes and their irregular bridge create a cohesive diagonal.",
+    "nearest": "C0152",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

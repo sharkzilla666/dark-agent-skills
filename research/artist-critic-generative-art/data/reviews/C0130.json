@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Long rounded-rectangle funnel runs diagonally down the frame; repeated broad steps and the small inset core give clear depth and direction.",
+    "nearest": "C0002",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Cropped diagonal stack of strong rounded rectangles with tiny bright center.",
+    "nearest": [
+      "C0002",
+      "C0019",
+      "C0054",
+      "C0125"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,131 @@
+{
+  "id": "C0163",
+  "batch": "B004",
+  "source_version": "034f997015f7375a",
+  "recipe": {
+    "regime": "03_elongated_racetrack",
+    "seed": 1590797,
+    "recipe_version": "copper300-b004",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          0.2837000106743569,
+          -0.017728619330612316
+        ],
+        "geometry": "capsule",
+        "aspect": 1.0,
+        "rotation": 0.6233199398926562,
+        "p": 3.4,
+        "length": 1.05,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 1.45,
+        "readout_phase": 0.15,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.944,
+          "floor": 0.05
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 2.5,
+          "secondary_hz": 3.0,
+          "phase": 5.131589252196233,
+          "pulses": [
+            [
+              0.20574479732698003,
+              0.045,
+              0.6
+            ],
+            [
+              0.47574479732698005,
+              0.085,
+              1.0
+            ],
+            [
+              0.82574479732698,
+              0.055,
+              0.35
+            ]
+          ],
+          "natural_hz": 3.25,
+          "damping": 0.4,
+          "gain": 0.36,
+          "delay_periods": 0.0,
+          "lowpass_hz": 3.0
+        }
+      },
+      {
+        "center": [
+          0.17353541420943908,
+          0.2725535910883553
+        ],
+        "geometry": "capsule",
+        "aspect": 1.0,
+        "rotation": 0.6233199398926562,
+        "p": 3.4,
+        "length": 0.6825000000000001,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.2,
+        "L": 1.4,
+        "readout_phase": 0.15,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.65,
+          "floor": 0.02
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 5.0,
+          "secondary_hz": 5.5,
+          "phase": 5.801513986501791,
+          "pulses": [
+            [
+              0.15770107452287802,
+              0.045,
+              0.6
+            ],
+            [
+              0.427701074522878,
+              0.085,
+              1.0
+            ],
+            [
+              0.7777010745228781,
+              0.055,
+              0.35
+            ]
+          ],
+          "natural_hz": 5.25,
+          "damping": 0.65,
+          "gain": 0.46,
+          "delay_periods": 0.0,
+          "lowpass_hz": 6.5
+        }
+      }
+    ],
+    "intended_visual_role": "Long enclosed channel with rounded ends",
+    "composition_choices": {
+      "rhythm": "three_intervals",
+      "occupation": "spreading",
+      "layout": "established"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

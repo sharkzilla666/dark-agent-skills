@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Soft rounded-rectangle terraces recede from a left-biased core; diagonal placement and open right margin distinguish this from C0098's upper basin.",
+    "nearest": "C0098",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Soft rounded rectangular center with broad diagonal bands.",
+    "nearest": [
+      "C0017",
+      "C0034",
+      "C0077"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

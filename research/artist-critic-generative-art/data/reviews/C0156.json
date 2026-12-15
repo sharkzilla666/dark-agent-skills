@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Broad horizontal capsule is crossed by two fine circular satellites at opposite corners, with a readable broad-versus-fine hierarchy.",
+    "nearest": "C0124",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Broad horizontal capsule flanked by two fine dark targets.",
+    "nearest": [
+      "C0124",
+      "C0134"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

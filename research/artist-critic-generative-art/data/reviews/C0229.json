@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Tall opposing cropped fans form a narrow pale vertical corridor; clean fine bands and broad center trough give a coherent directional field.",
+    "nearest": "C0117",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Dense cut-off bands and secondary left disturbance feel crowded.",
+    "nearest": "C0117",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

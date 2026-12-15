@@ -1,0 +1,23 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Broad upper ellipse and descending fine knot create a strong directional scale progression; prefer this over C0012.",
+    "nearest": "C0012",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large upper-left oval crossed by two compact lower-right centers.",
+    "nearest": [
+      "A-V13",
+      "C0016",
+      "A-V14",
+      "C0006"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "superseded",
+  "superseded_by": "C0044"
+}

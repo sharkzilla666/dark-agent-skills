@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "The vertical chain with tangled upper circles and a large lower ring repeats C0234; the faint lower interior and extra small loop weaken the otherwise familiar rhythm.",
+    "nearest": "C0234",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two vertically stacked targets are different in hierarchy and interference from C0234.",
+    "nearest": "C0234",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

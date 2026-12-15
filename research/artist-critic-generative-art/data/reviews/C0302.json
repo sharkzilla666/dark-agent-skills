@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "nearest": "C0046",
+    "reason": "Two unequal oblique wells meet through long softly bent parallel bands; the luminous lower interior and smaller high counter-whorl make an appealing gentle interaction.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two tilted eyes and intervening ridge weave create a strong flowing diagonal.",
+    "nearest": "C0263",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Firm left disk, soft rounded upper-right pocket and clipped lower target balance different surface characters; acceptable variation from C0185's uniformly stronger upper pair.",
+    "nearest": "C0185",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Textured triangular grouping of a left disc, soft right eye and partial bottom disc.",
+    "nearest": [
+      "C0025",
+      "C0043"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

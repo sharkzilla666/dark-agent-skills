@@ -17,10 +17,12 @@ class PublicationTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.repo = Path(self.temp.name)
         self.env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
-        for name in (ROOT / "publication-files.txt").read_text().splitlines():
+        names = ['scripts/check-publication.py', '.gitleaks.toml', 'README.md']
+        for name in names:
             target = self.repo / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, target)
+        (self.repo / 'publication-files.txt').write_text('\n'.join(names + ['publication-files.txt']) + '\n')
         self.git("init", "-q")
         self.git("config", "user.name", "Publication test")
         self.git("config", "user.email", "test@example.invalid")
@@ -90,6 +92,58 @@ class PublicationTests(unittest.TestCase):
     def test_missing_scanner_blocks(self):
         self.env["GITLEAKS_BIN"] = str(self.repo / "unavailable-scanner")
         self.assertIn("Gitleaks is required", self.check().stderr)
+
+    def add_media(self, name):
+        with (self.repo / 'publication-files.txt').open('a') as stream:
+            stream.write(name + '\n')
+        self.git('add', '.')
+
+    def test_clean_png_and_pdf_pass(self):
+        from PIL import Image
+        from pypdf import PdfWriter
+        Image.new('RGB', (32, 32), 'white').save(self.repo / 'figure.png')
+        writer = PdfWriter()
+        writer.add_blank_page(width=100, height=100)
+        writer.write(self.repo / 'paper.pdf')
+        self.add_media('figure.png')
+        self.add_media('paper.pdf')
+        result = self.check()
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_png_hidden_metadata_blocks(self):
+        from PIL import Image, PngImagePlugin
+        info = PngImagePlugin.PngInfo()
+        info.add_text('private', secrets.token_urlsafe(30))
+        Image.new('RGB', (32, 32)).save(self.repo / 'figure.png', pnginfo=info)
+        self.add_media('figure.png')
+        self.assertIn('media validation failed', self.check().stderr)
+
+    def test_pdf_metadata_secret_blocks(self):
+        from pypdf import PdfWriter
+        value = secrets.token_urlsafe(30)
+        writer = PdfWriter()
+        writer.add_blank_page(width=100, height=100)
+        writer.add_metadata({'/Subject': 'OPENSEA_API_KEY = "' + value + '"'})
+        writer.write(self.repo / 'paper.pdf')
+        self.add_media('paper.pdf')
+        result = self.check()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('secret scan failed', result.stderr)
+        self.assertNotIn(value, result.stdout + result.stderr)
+
+    def test_removed_pdf_attachment_in_history_blocks(self):
+        from pypdf import PdfWriter
+        writer = PdfWriter()
+        writer.add_blank_page(width=100, height=100)
+        writer.add_attachment('private.txt', b'Synthetic attachment')
+        writer.write(self.repo / 'paper.pdf')
+        self.add_media('paper.pdf')
+        self.git('-c', 'commit.gpgsign=false', 'commit', '-qm', 'Synthetic attachment fixture')
+        writer = PdfWriter()
+        writer.add_blank_page(width=100, height=100)
+        writer.write(self.repo / 'paper.pdf')
+        self.git('add', '.')
+        self.assertIn('media validation failed', self.check().stderr)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "nearest": "C0033",
+    "reason": "A dark upper-left circular basin opens into a broad lower-right sweep; the calm cropped outer bands balance its strong compact center.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Offset dark eye and broad calm arcs have clear hierarchy.",
+    "nearest": "C0193",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

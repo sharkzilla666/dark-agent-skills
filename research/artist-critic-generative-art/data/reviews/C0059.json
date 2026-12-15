@@ -1,0 +1,27 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Four unequal edge chambers keep an open interior; strong upper pair balances the softer lower oval.",
+    "nearest": "C0011",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Four unequal spaced ovals with two dominant upper centers.",
+    "nearest": [
+      "C0032",
+      "C0061",
+      "C0001",
+      "C0074",
+      "C0075",
+      "C0011",
+      "C0043",
+      "C0049",
+      "C0053"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Low-set circular well and broad rising arcs give this a grounded, bowl-like balance, distinct from C0081's flatter diagonal oval.",
+    "nearest": "C0081",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Low centered eye and large simple nested arcs are bold and readable.",
+    "nearest": "C0081",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Large upper-cropped oval core and deep troughs overlook a broad lower rest; substantially more occupied and emphatic than C0129 or C0145.",
+    "nearest": "C0129",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small upper oval with broad diagonal bands falling away to lower left.",
+    "nearest": [
+      "C0097",
+      "C0129"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Strong continuous bands turn through a cropped corner with no visible enclosed center; dense dark channels make an assured graphic sweep.",
+    "nearest": "C0180",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Enlarged concentric bends sweep out of frame with a strong directional turn.",
+    "nearest": "C0180",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

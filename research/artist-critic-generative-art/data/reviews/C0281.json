@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "nearest": "C0217",
+    "reason": "Prefer this version of the three-edge arrangement: the lower circular basin is firmer and more readable, and the connecting field is smoother than C0217. Replace the unprotected incumbent after direct 2K comparison.",
+    "replaces": "C0217"
+  },
+  "critic": {
+    "decision": "reject",
+    "reason": "Three ring placement and interference field closely echo incumbent; prefer C0217.",
+    "nearest": "C0217",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

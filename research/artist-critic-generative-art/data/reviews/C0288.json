@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "nearest": "C0336",
+    "reason": "Long top capsule, slender left chamber and broad lower disk collide in a tightly drawn three-part weave; the crossbar and dense texture distinguish it from C0336 softer triangular group.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Overlapping large ring and long top capsule build a complex structured field.",
+    "nearest": "C0208",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

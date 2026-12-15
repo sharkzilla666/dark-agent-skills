@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two broad flattened targets interlock along a dark central bridge; larger calm chamber interiors distinguish this from C0086's fine uniform mesh.",
+    "nearest": "C0086",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two intersecting horizontal eyes with dense central cross-weave.",
+    "nearest": [
+      "C0086",
+      "C0019",
+      "C0150"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "The two small centers dissolve into a similarly weighted quilt of highlights; C0038 gives the paired wells more defined rims and a clearer shared boundary.",
+    "nearest": "C0038",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two small focal points sit amid a lively field of finely rippling interference.",
+    "nearest": "C0121",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

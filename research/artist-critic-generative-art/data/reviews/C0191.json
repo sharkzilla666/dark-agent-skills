@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "The 2K view confirms a small sharp glyph attached to a diffuse hollow loop; the large weak lower chamber is less resolved than C0143's distinct paired forms.",
+    "nearest": "C0143",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Soft vertical enclosure with a small sharp crest at its upper left.",
+    "nearest": [
+      "C0079",
+      "C0115"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

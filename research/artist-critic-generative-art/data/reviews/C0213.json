@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Fine horizontal streams bend around cropped opposing sources with a rhythmic vertical crossing zone and clear rightward motion.",
+    "nearest": "C0021",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Lively interference but the crowded cropped arcs compete for focus.",
+    "nearest": "C0021",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

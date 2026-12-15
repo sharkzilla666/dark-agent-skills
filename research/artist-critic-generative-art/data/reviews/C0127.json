@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Soft upper lobed chamber meets a flattened lower oval, but the diffuse junction has less structural clarity than C0111's stronger knot.",
+    "nearest": "C0111",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Distorted left eye meets a narrow right eye in a soft horizontal flow.",
+    "nearest": [
+      "C0015",
+      "C0033",
+      "C0074",
+      "C0038"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

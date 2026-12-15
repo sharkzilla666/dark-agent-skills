@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Broad softly stepped eccentric basin has calm spacing and a small dark center; distinct rhythm from C0001.",
+    "nearest": "C0001",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Sparse elongated tilted eye with broad soft bands.",
+    "nearest": [
+      "A-V18",
+      "C0001",
+      "A-V14",
+      "C0026"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

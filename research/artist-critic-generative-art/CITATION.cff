@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying technical report when using this artifact."
+title: "Artist–Critic Agents for Human-Directed Generative Art"
+authors:
+  - family-names: Pattee
+    given-names: Jordan
+version: 1.0.0
+date-released: 2026-12-15
+url: "https://sharkzilla666.github.io/dark-agent-skills/research/artist-critic-generative-art/paper/"
+repository-code: "https://github.com/sharkzilla666/dark-agent-skills"
+preferred-citation:
+  type: report
+  title: "Artist–Critic Agents for Human-Directed Generative Art"
+  authors:
+    - family-names: Pattee
+      given-names: Jordan
+  year: 2026
+  month: 12
+  day: 15
+  institution:
+    name: "Independent technical report"
+  url: "https://sharkzilla666.github.io/dark-agent-skills/research/artist-critic-generative-art/paper/paper.pdf"

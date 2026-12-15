@@ -1,0 +1,111 @@
+{
+  "id": "C0212",
+  "batch": "B005",
+  "source_version": "034f997015f7375a",
+  "recipe": {
+    "regime": "04_tidal_front",
+    "seed": 1978828,
+    "recipe_version": "copper300-b004",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          -0.7100154819159905,
+          0.029631325309607826
+        ],
+        "geometry": "front",
+        "aspect": 1.0,
+        "rotation": 0.6440203632476247,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.22,
+        "offset": 1.7,
+        "weight": 1.0,
+        "L": 1.7,
+        "readout_phase": 0.15,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.5,
+          "floor": 0.1
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 1.5,
+          "secondary_hz": 3.5,
+          "phase": 4.653667997270239,
+          "pulses": [
+            [
+              0.2736814374343705,
+              0.085,
+              1.0803918546177815
+            ]
+          ],
+          "natural_hz": 1.25,
+          "damping": 0.65,
+          "gain": 0.28,
+          "delay_periods": 0.0,
+          "lowpass_hz": 2.5
+        }
+      },
+      {
+        "center": [
+          0.8100414311562816,
+          -0.07957939312587775
+        ],
+        "geometry": "front",
+        "aspect": 1.0,
+        "rotation": 1.3440203632476246,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.15,
+        "offset": 1.2,
+        "weight": 0.25,
+        "L": 2.1,
+        "readout_phase": 0.35,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.05,
+          "floor": 0.05
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 2.0,
+          "secondary_hz": 4.0,
+          "phase": 0.5803937387311748,
+          "pulses": [
+            [
+              0.24759852550131747,
+              0.055,
+              1.0023459464658213
+            ]
+          ],
+          "natural_hz": 1.75,
+          "damping": 0.65,
+          "gain": 0.28,
+          "delay_periods": 0.0,
+          "lowpass_hz": 3.75
+        }
+      }
+    ],
+    "intended_visual_role": "Centerless curved ridges with an open sweep, displaced shoulder or crossing front",
+    "composition_choices": {
+      "rhythm": "single_burst",
+      "occupation": "spreading",
+      "layout": "cross_current"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "nearest": "C0044",
+    "reason": "A large diagonal capsule is braced by small dark disks at opposite sides; long straight inner lanes make a strong geometric counterpoint to the circular satellites.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Strong capsule paired with two small opposing targets creates lively cross-scale tension.",
+    "nearest": "C0019",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

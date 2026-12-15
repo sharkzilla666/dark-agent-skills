@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "nearest": "C0059",
+    "reason": "The upper pair, low-left cropped oval and small right chamber repeat the peripheral court in C0059; the incumbent holds the four-part balance more clearly.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reject",
+    "reason": "Four peripheral ring centers and open middle closely repeat incumbent; prefer C0059.",
+    "nearest": "C0059",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

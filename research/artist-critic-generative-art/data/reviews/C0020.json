@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Flowing",
+    "reason": "Large cropped turn is distinct, but busy molten interruptions leave little controlled rhythm or rest.",
+    "nearest": "C0004",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Cropped dark bands and bright rippled horizontal lower field.",
+    "nearest": [
+      "A-V13",
+      "C0016",
+      "A-V03",
+      "C0030"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

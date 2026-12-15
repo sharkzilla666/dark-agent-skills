@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Three linked open rings are distinct, but the central crossing tangles and weakens the chain's hierarchy.",
+    "nearest": "C0010",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three diagonal intersecting rings, broad center and sparse edges.",
+    "nearest": [
+      "C0001",
+      "C0074",
+      "C0017",
+      "C0065",
+      "C0042",
+      "C0010",
+      "C0059",
+      "C0053"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

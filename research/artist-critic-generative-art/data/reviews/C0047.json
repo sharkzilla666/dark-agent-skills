@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Broad oval and small triangular molten pocket make a readable asymmetric pair.",
+    "nearest": "C0015",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Lumpy left form and large right oval joined by a dark band.",
+    "nearest": [
+      "C0006",
+      "C0074",
+      "C0016",
+      "C0042",
+      "C0079",
+      "C0063",
+      "C0015",
+      "C0045"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "C0178",
+  "batch": "B004",
+  "source_version": "034f997015f7375a",
+  "recipe": {
+    "regime": "02_rounded_rectangular_basin",
+    "seed": 1709582,
+    "recipe_version": "copper300-b004",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          0.5968662597561998,
+          0.2979105032801708
+        ],
+        "geometry": "superellipse",
+        "aspect": 1.7,
+        "rotation": 0.23614802155498738,
+        "p": 4.2,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 2.4,
+        "readout_phase": 0.15,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.05,
+          "floor": 0.12
+        },
+        "signal": {
+          "mode": "chirp",
+          "frequency_hz": 2.0,
+          "secondary_hz": 3.25,
+          "phase": 1.3764791674106873,
+          "pulses": [],
+          "natural_hz": 2.25,
+          "damping": 0.65,
+          "gain": 0.28,
+          "delay_periods": 0.0,
+          "lowpass_hz": 3.75
+        }
+      }
+    ],
+    "intended_visual_role": "Rounded rectangular chambers with calm copper corners",
+    "composition_choices": {
+      "rhythm": "continuous",
+      "occupation": "middle",
+      "layout": "established"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

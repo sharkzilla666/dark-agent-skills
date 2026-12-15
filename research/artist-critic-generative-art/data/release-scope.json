@@ -1,0 +1,29 @@
+{
+  "kind": "Curated research artifact; not a complete session transcript",
+  "adaptive_candidates": 384,
+  "earlier_selected_candidates": 13,
+  "selected_total": 300,
+  "source_versions": [
+    "034f997015f7375a",
+    "707d3bc1820777d7",
+    "7fe09c23543c2cd2",
+    "8090dd738bb10539"
+  ],
+  "previews": "256px whole-frame Lanczos reductions from archived 512px previews; not native-resolution evidence.",
+  "included": [
+    "Final paper and figures",
+    "All adaptive jobs and paired decision records",
+    "All 13 protected jobs and input banks",
+    "Renderer/sampler snapshots used by the jobs",
+    "Selected briefs, protocols, audits, and design-change records"
+  ],
+  "omitted": [
+    "Full agent conversations",
+    "Wallet and service configuration",
+    "Native image/field/ORA archive",
+    "Legacy SHA-256 fields"
+  ],
+  "integrity": "SHA-512 release manifest covers included bytes. Nine reference image digests support rerender checks; cross-platform byte identity is not guaranteed.",
+  "normalization": "Private filesystem prefixes replaced with logical placeholders; anchor input paths made relative. Numerical recipe inputs unchanged.",
+  "selection": "Historical decisions preserved. Current final export uses 300 2K images; original 4K anchors remain in the private archive."
+}

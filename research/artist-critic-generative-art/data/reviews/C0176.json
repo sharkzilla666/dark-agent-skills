@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Shares the broad lower disk, upper capsule and right oval arrangement with C0208; prefer C0208 for its firm horizontal rail and clearer separated chambers.",
+    "nearest": "C0208",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Large lower-left target and dense upper crossing repeat C0128 in a changed crop; prefer C0128 for clearer separation of upper forms.",
+    "nearest": [
+      "C0128",
+      "C0160"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

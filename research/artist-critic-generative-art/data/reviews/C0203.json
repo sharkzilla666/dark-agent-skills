@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Four unequal circles and ovals are spread around an open middle; the flattened left chamber and tiny lower satellite give the court a varied perimeter.",
+    "nearest": "C0043",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Four separated targets with a dominant dark right disc and three smaller eyes.",
+    "nearest": [
+      "C0043",
+      "C0038",
+      "C0171"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

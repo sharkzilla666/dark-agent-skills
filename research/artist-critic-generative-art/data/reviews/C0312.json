@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "The joined horizontal eyes and central pinched bridge substantially repeat C0184; the softer surrounding channels add little beyond that stronger existing pair.",
+    "nearest": "C0184",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two soft connected eyes and broad horizontal ridges produce a satisfying flow.",
+    "nearest": "C0134",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

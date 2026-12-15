@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "nearest": "C0235",
+    "reason": "Three strongly cropped circular portals frame a quiet central court; the edge cuts and broad empty middle give a spacious counterpoint to C0235 more enclosed constellation.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Three peripheral targets and open center echo the incumbent and B007 C0379; C0235 is richer.",
+    "nearest": "C0235",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "nearest": "C0234",
+    "reason": "The upper overlapping pair and isolated low oval repeat C0234 vertical chain; the incumbent separates its upper chambers more clearly.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Vertical pair of ring fields closely resembles C0234; incumbent has stronger separation.",
+    "nearest": "C0234",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

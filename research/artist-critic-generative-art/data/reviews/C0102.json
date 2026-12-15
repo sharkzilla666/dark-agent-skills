@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "reject",
+    "pattern": "Overlapping",
+    "reason": "Dense uniform mesh overwhelms the paired centers; C0086 has clearer focal separation and better control.",
+    "nearest": "C0086",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two tight horizontal centers immersed in dense crosshatched fine rings.",
+    "nearest": [
+      "C0006",
+      "C0092",
+      "C0090",
+      "C0054"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reject"
+}

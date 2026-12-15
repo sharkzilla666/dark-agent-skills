@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "The left-cropped main eye sends broad arcs toward two separated right satellites; the edge entry and vertical spacing create a useful variation on C0220's more enclosed arrangement.",
+    "nearest": "C0220",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large cropped eye and two detached fine circles make a forceful asymmetric arrangement.",
+    "nearest": "C0044",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

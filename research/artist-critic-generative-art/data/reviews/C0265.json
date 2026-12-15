@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A large clipped lower-left disk anchors two small distant islands across ample copper space; the stretched connecting arcs make the sparse placement intentional.",
+    "nearest": "C0121",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Sparse small circles and a cropped large corner field define an airy diagonal.",
+    "nearest": "C0121",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

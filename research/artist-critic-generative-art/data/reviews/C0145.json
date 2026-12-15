@@ -1,0 +1,19 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Nested",
+    "reason": "Repeats the small upright oval and sweeping peripheral rim of C0129; the softer, broader core is less articulated.",
+    "nearest": "C0129",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Small isolated oval and left sweep closely repeat C0129; prefer C0129 for its more articulated rings.",
+    "nearest": [
+      "C0129"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

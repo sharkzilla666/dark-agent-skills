@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "nearest": "C0243",
+    "reason": "A clean steep capsule has broad dark grooves around a narrow central slit; the enlarged diagonal frame and uninterrupted shoulders make a particularly forceful racetrack.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Slender black-centered capsule and surrounding slanted bands are decisive.",
+    "nearest": "C0019",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

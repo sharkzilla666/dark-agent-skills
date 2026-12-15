@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Sparse inner island and broad light plateau sit inside a dense dark outer rim; this internal hierarchy meaningfully differs from C0333 and peer C0349.",
+    "nearest": "C0333",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Despite outer pill resemblance, small central nested square and dense black band create a different hierarchy.",
+    "nearest": "C0333",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

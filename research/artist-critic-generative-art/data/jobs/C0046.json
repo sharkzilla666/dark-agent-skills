@@ -1,0 +1,130 @@
+{
+  "id": "C0046",
+  "batch": "B002",
+  "source_version": "8090dd738bb10539",
+  "recipe": {
+    "regime": "14_bent_lamination",
+    "seed": 664274,
+    "recipe_version": "copper300-b002",
+    "warp": [
+      0.1,
+      0.08,
+      1.2,
+      3.65205068457275,
+      2.934130073186489
+    ],
+    "channels": [
+      {
+        "center": [
+          -0.785621205058682,
+          0.3395575388091747
+        ],
+        "geometry": "ellipse",
+        "aspect": 2.5,
+        "rotation": -0.29085745543856933,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.22,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 1.9,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.5,
+          "floor": 0.2
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 2.0,
+          "secondary_hz": 4.0,
+          "phase": 0.13122079607331846,
+          "pulses": [
+            [
+              0.18652415846782755,
+              0.045,
+              0.6
+            ],
+            [
+              0.45652415846782757,
+              0.085,
+              1.0
+            ],
+            [
+              0.8065241584678275,
+              0.055,
+              0.35
+            ]
+          ],
+          "natural_hz": 2.75,
+          "damping": 0.65,
+          "gain": 0.28,
+          "delay_periods": 0.0,
+          "lowpass_hz": 2.5
+        }
+      },
+      {
+        "center": [
+          0.2733736751758322,
+          -0.6559472796809654
+        ],
+        "geometry": "ellipse",
+        "aspect": 2.1,
+        "rotation": -0.29085745543856933,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.35,
+        "L": 1.35,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.65,
+          "floor": 0.025
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 5.0,
+          "secondary_hz": 7.0,
+          "phase": 0.6604951155596227,
+          "pulses": [
+            [
+              0.17994222444824015,
+              0.045,
+              0.6
+            ],
+            [
+              0.44994222444824017,
+              0.085,
+              1.0
+            ],
+            [
+              0.7999422244482401,
+              0.055,
+              0.35
+            ]
+          ],
+          "natural_hz": 5.25,
+          "damping": 0.65,
+          "gain": 0.36,
+          "delay_periods": 0.0,
+          "lowpass_hz": 8.0
+        }
+      }
+    ],
+    "intended_visual_role": "Bent directional copper strata with one quiet side",
+    "composition_choices": {
+      "rhythm": "three_intervals",
+      "occupation": "spreading"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

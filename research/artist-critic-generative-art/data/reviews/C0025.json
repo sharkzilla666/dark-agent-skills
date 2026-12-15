@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two broad linked chambers and a fine cropped satellite establish useful unequal scales.",
+    "nearest": "C0009",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three distributed circles, one tightly cropped at lower right.",
+    "nearest": [
+      "A-V18",
+      "C0001",
+      "A-V05",
+      "C0026"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

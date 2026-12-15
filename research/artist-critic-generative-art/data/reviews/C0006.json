@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two strong diagonal centers organize the fine lattice; distinct paired structure beside A-V13 and C0016.",
+    "nearest": "C0022",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two separated diagonal circular centers over fine mesh.",
+    "nearest": [
+      "A-V13",
+      "C0016",
+      "A-V14",
+      "C0030"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

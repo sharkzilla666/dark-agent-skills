@@ -1,0 +1,24 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Broad rounded-square chamber and sweeping parallel bands establish a clear lower-left focus; distinct proportions from C0013.",
+    "nearest": "C0013",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Dense rounded-square lines with open pale center; different from elongated C0013.",
+    "nearest": [
+      "C0006",
+      "C0045",
+      "C0016",
+      "C0062",
+      "C0013",
+      "C0077"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

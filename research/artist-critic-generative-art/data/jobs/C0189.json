@@ -1,0 +1,81 @@
+{
+  "id": "C0189",
+  "batch": "B004",
+  "source_version": "034f997015f7375a",
+  "recipe": {
+    "regime": "13_annular_archipelago",
+    "seed": 1796691,
+    "recipe_version": "copper300-b004",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          -0.2861047765719323,
+          0.28397897250100174
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.8,
+        "rotation": -0.2625231334935158,
+        "p": 2.8,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 1.3,
+        "readout_phase": 0.15,
+        "beta": 0.06,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.3,
+          "floor": 0.0,
+          "annulus_radius": 0.9,
+          "annulus_width": 0.32
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 4.25,
+          "secondary_hz": 4.75,
+          "phase": 4.244684088430132,
+          "pulses": [
+            [
+              0.17686978495284217,
+              0.045,
+              0.6
+            ],
+            [
+              0.44686978495284213,
+              0.085,
+              1.0
+            ],
+            [
+              0.7968697849528422,
+              0.055,
+              0.35
+            ]
+          ],
+          "natural_hz": 5.0,
+          "damping": 0.65,
+          "gain": 0.36,
+          "delay_periods": 0.0,
+          "lowpass_hz": 8.0
+        }
+      }
+    ],
+    "intended_visual_role": "Active annular chamber surrounding still copper",
+    "composition_choices": {
+      "rhythm": "three_intervals",
+      "occupation": "spreading",
+      "layout": "established"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

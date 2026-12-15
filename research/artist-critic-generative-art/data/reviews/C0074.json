@@ -1,0 +1,25 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Compact diagonal chain of four unequal ring centers remains readable inside broad quiet copper.",
+    "nearest": "C0042",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Four linked overlapping circles make a diagonal chain.",
+    "nearest": [
+      "C0001",
+      "C0057",
+      "C0032",
+      "C0055",
+      "C0058",
+      "C0042",
+      "C0010"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

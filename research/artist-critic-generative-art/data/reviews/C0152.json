@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Unequal rounded chambers merge into a broad sideways molten saddle with a forceful dark central rhythm.",
+    "nearest": "C0136",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Horizontal broken concentric knot extends into a rippled right edge.",
+    "nearest": [
+      "C0136",
+      "C0111"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

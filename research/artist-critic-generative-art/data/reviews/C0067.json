@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Soft elongated capsule has a precise bright central line and calm surrounding copper; differs from C0019 dark dense track.",
+    "nearest": "C0019",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Long vertical capsule with sparse soft contours.",
+    "nearest": [
+      "C0001",
+      "C0074",
+      "C0032",
+      "C0049",
+      "C0051",
+      "C0019",
+      "C0035",
+      "C0003"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

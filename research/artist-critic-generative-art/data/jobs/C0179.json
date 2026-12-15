@@ -1,0 +1,63 @@
+{
+  "id": "C0179",
+  "batch": "B004",
+  "source_version": "034f997015f7375a",
+  "recipe": {
+    "regime": "03_elongated_racetrack",
+    "seed": 1717501,
+    "recipe_version": "copper300-b004",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          0.13331967399647304,
+          -0.2510495260411263
+        ],
+        "geometry": "capsule",
+        "aspect": 1.0,
+        "rotation": -0.39688940578161913,
+        "p": 3.4,
+        "length": 1.4,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 1.8,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.656,
+          "floor": 0.05
+        },
+        "signal": {
+          "mode": "sustained",
+          "frequency_hz": 1.5,
+          "secondary_hz": 2.75,
+          "phase": 3.5129667977009857,
+          "pulses": [],
+          "natural_hz": 1.25,
+          "damping": 0.25,
+          "gain": 0.46,
+          "delay_periods": 0.0,
+          "lowpass_hz": 3.0
+        }
+      }
+    ],
+    "intended_visual_role": "Long enclosed channel with rounded ends",
+    "composition_choices": {
+      "rhythm": "continuous",
+      "occupation": "compact",
+      "layout": "established"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

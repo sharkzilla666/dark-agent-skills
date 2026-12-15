@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Fine upper-right ring chain rides a broad lower-left basin and long cropped sweep; clear directional motion distinguishes it from C0124's tall upright bowl.",
+    "nearest": "C0124",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two interlocking fine upper-right targets over a larger cropped lower-left eye.",
+    "nearest": [
+      "C0124",
+      "C0140"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

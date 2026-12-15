@@ -1,0 +1,27 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Long horizontal broad basin meets a smaller dense upper oval; clear crossing and scale contrast.",
+    "nearest": "C0023",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two horizontal eyes with broad leftward arcs.",
+    "nearest": [
+      "C0006",
+      "C0074",
+      "C0001",
+      "C0045",
+      "C0062",
+      "C0030",
+      "C0014",
+      "C0078",
+      "C0049"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

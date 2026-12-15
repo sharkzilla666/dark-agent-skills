@@ -1,0 +1,25 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Three widely separated circles balance firm and soft centers around an open middle.",
+    "nearest": "C0011",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three separated circles, one high and two low, with quiet middle.",
+    "nearest": [
+      "C0053",
+      "C0081",
+      "C0009",
+      "C0100",
+      "C0075",
+      "C0102",
+      "C0011"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

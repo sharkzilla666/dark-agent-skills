@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Dense dark oval rim surrounds a calm empty center; its hollow interior and cropped elongated framing differ clearly from C0157.",
+    "nearest": "C0157",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Dense dark capsule around empty center differs substantially from C0157\u2019s nested central eye.",
+    "nearest": "C0157",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Nested",
+    "reason": "Repeats C0003's centered tilted capsule and enclosing oval placement; sharper broad ridges change the finish more than the composition.",
+    "nearest": "C0003",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Compact horizontal bar in thick rounded bands with broad surrounding field.",
+    "nearest": [
+      "C0131",
+      "C0003",
+      "C0147"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

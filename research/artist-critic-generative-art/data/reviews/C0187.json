@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Large open upper oval joins two firm lower disks and a small left satellite; contrasting open and solid chambers keep the crowded grouping legible.",
+    "nearest": "C0107",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Cluster of three lower rings, one small side eye and an open upper oval.",
+    "nearest": [
+      "C0107",
+      "C0081"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

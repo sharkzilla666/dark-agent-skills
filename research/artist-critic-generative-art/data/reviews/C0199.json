@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Broad soft horizontal basin supports one dense upper-right disk and a small lower satellite; three clear scales create a balanced asymmetric stack.",
+    "nearest": "C0103",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Broad left oval, dense upper-right target and a tiny lower-right target.",
+    "nearest": [
+      "C0103",
+      "C0071"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

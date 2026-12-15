@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Repeats C0201 triangular field with a larger cropped left basin and small right ring, but softened lower activity leaves a less settled balance.",
+    "nearest": "C0201",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Similar three-island crop; softer left and smaller right center are less decisive than incumbent.",
+    "nearest": "C0201",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

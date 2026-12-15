@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "nearest": "C0325",
+    "reason": "A large cropped left ripple front bends into a tall right-hand channel crossed by oblique ribbing; its broad directional lanes are clearer than the comparable C0325.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Dense crossing ridges with a cropped eye make a compelling close-up.",
+    "nearest": "C0165",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

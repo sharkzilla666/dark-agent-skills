@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "nearest": "C0333",
+    "reason": "A dense round annulus sits low-left around a large quiet interior; its many thin rings make a restrained circular monument, distinct from C0333 thick elongated stadium.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Dense circular halo and empty center read differently from incumbent\u2019s diagonal oval.",
+    "nearest": "C0077",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

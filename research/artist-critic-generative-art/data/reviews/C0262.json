@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two sloping chambers interlock through a broad scalloped bridge; the soft lower basin and darker upper eye make an appealing asymmetric counterpart to C0214's upright circles.",
+    "nearest": "C0214",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Overlapped vertical ovals contain a distinctive woven central knot.",
+    "nearest": "C0054",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

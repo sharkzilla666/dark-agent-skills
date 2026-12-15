@@ -1,0 +1,23 @@
+{
+  "dominant_composition": "Small two-lobe knot suspended between broad cropped arcs.",
+  "strongest_feature": "Strong focal isolation and asymmetric empty space.",
+  "weakness": "The small knot\u2019s glossy internal highlights feel busy.",
+  "nearest_visual_neighbor": "V14",
+  "other_neighbor": "T07",
+  "decision": "retain",
+  "rationale": "Its much smaller focal knot and broader quiet field add a distinct spatial hierarchy beside V14.",
+  "predicted_pattern": "Overlapping",
+  "assigned_traits": {
+    "Pattern": "Overlapping",
+    "Composition": "Full-frame"
+  },
+  "trait_match": true,
+  "metric_shortlist_development_neighbor": "V14",
+  "second_pass_evidence": "Compared with T07, T04 has two principal joined pockets, an open left field and prominent incoming cropped arcs. T07 has an enclosed three-lobe silhouette. Compared with V14, its focal knot is smaller and surrounding field quieter. Retain for this spatial role.",
+  "native_4k_inspected": true,
+  "native_4k_path": "<RUN_ARCHIVE>/copper-cohort-20261215T002929Z/jobs/H01-C3/art-4096.png",
+  "critic_final": {
+    "decision": "reserve",
+    "finding": "Offset compact two-lobed knot with partial left ring; close to T07, though placement and left-side form differ visibly."
+  }
+}

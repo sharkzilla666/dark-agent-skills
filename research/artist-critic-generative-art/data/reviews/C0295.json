@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "nearest": "C0167",
+    "reason": "A fine upper disk grazes a broad softly polished lower basin; the dense shallow grain and almost liquid lower interior distinguish it from C0167 firm evenly stepped rings.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large foreground oval and tiny tightly wound upper eye create strong depth and scale.",
+    "nearest": "C0241",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

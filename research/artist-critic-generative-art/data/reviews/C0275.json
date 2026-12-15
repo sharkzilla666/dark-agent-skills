@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Nested",
+    "nearest": "C0035",
+    "reason": "Repeats the tilted tightly nested capsule of C0035; the extra broken crossings clutter the same small central composition, while C0035 holds a clearer deep opening.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reject",
+    "reason": "Very close to incumbent: same capsule, angle and disrupted left and lower rings; prefer C0035.",
+    "nearest": "C0035",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

@@ -1,0 +1,100 @@
+{
+  "id": "C0120",
+  "batch": "B003",
+  "source_version": "707d3bc1820777d7",
+  "recipe": {
+    "regime": "08_opposed_saddle",
+    "seed": 1250280,
+    "recipe_version": "copper300-b003",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          -0.6843611549184769,
+          -0.3415403484782561
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.8,
+        "rotation": 0.26550335846502937,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 1.8,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.25,
+          "floor": 0.2
+        },
+        "signal": {
+          "mode": "chirp",
+          "frequency_hz": 1.5,
+          "secondary_hz": 3.5,
+          "phase": 1.970726793289027,
+          "pulses": [],
+          "natural_hz": 1.75,
+          "damping": 0.4,
+          "gain": 0.32,
+          "delay_periods": 0.0,
+          "lowpass_hz": 3.0,
+          "source_group": "shared_main"
+        }
+      },
+      {
+        "center": [
+          0.6843611549184769,
+          0.3415403484782561
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.8,
+        "rotation": 0.26550335846502937,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": -0.65,
+        "L": 1.8,
+        "readout_phase": 0.15,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.25,
+          "floor": 0.2
+        },
+        "signal": {
+          "mode": "chirp",
+          "frequency_hz": 1.5,
+          "secondary_hz": 3.5,
+          "phase": 1.970726793289027,
+          "pulses": [],
+          "natural_hz": 1.75,
+          "damping": 0.4,
+          "gain": 0.32,
+          "delay_periods": 0.0,
+          "lowpass_hz": 3.0,
+          "source_group": "shared_main"
+        }
+      }
+    ],
+    "intended_visual_role": "Broad opposed crests and a cancellation corridor",
+    "composition_choices": {
+      "rhythm": "continuous",
+      "occupation": "middle"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

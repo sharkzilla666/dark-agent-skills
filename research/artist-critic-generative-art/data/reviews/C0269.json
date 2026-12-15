@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Nested",
+    "reason": "A small isolated diagonal oval in a quiet copper field is already well represented by C0205 and C0001; this softer outer halo does not create a stronger composition.",
+    "nearest": "C0205",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Compact dark ellipse surrounded by soft halos has a quiet, centered presence.",
+    "nearest": "C0205",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

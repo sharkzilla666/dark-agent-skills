@@ -1,0 +1,881 @@
+{
+  "status": "complete: combined independent visual reviews of all 64 B003 candidates",
+  "summary": "Earlier critic reviewed C0081\u2013C0110 and saved the partial decisions; replacement critic visually reviewed C0111\u2013C0144 using overview, accepted-neighbor and family sheets, with batch peers visible in overviews. No exhaustive 2K or technical certification; null technical_issue means no issue observed. All 13 owner originals remain protected; decisions are advisory to the artist.",
+  "decisions": {
+    "C0081": {
+      "decision": "retain",
+      "reason": "Broad oblique oval with a dense lower-right center and edge-flowing lines.",
+      "nearest": [
+        "C0057",
+        "C0106",
+        "C0002",
+        "C0102",
+        "C0047",
+        "C0092",
+        "C0017",
+        "C0033"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0082": {
+      "decision": "retain",
+      "reason": "Compact horizontal rectangle inset amid broad open space.",
+      "nearest": [
+        "C0079",
+        "C0093",
+        "C0090",
+        "C0096",
+        "C0034",
+        "C0050"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0083": {
+      "decision": "reserve",
+      "reason": "Vertical capsule closely echoes accepted C0067 in orientation and center, though rings and framing differ.",
+      "nearest": [
+        "C0035",
+        "C0106",
+        "C0087",
+        "C0093",
+        "C0067"
+      ],
+      "duplicate_concern": true,
+      "technical_issue": null
+    },
+    "C0084": {
+      "decision": "retain",
+      "reason": "Cropped bold diagonal arcs with a narrow quiet channel.",
+      "nearest": [
+        "C0061",
+        "C0105",
+        "C0036",
+        "C0093",
+        "A-V22",
+        "C0110",
+        "C0068"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0085": {
+      "decision": "retain",
+      "reason": "Large lower circular crop with a second upper cropped form.",
+      "nearest": [
+        "C0061",
+        "C0101",
+        "C0013",
+        "C0107",
+        "A-V03",
+        "C0093",
+        "C0005"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0086": {
+      "decision": "retain",
+      "reason": "Two horizontal circles joined by fine crossing threads and a mesh field.",
+      "nearest": [
+        "C0022",
+        "C0099",
+        "C0102"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0087": {
+      "decision": "retain",
+      "reason": "Large upper-left eye and two small lower-right targets with diagonal fine field.",
+      "nearest": [
+        "C0019",
+        "C0102",
+        "C0035",
+        "C0086",
+        "C0092",
+        "C0055",
+        "C0007"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0088": {
+      "decision": "retain",
+      "reason": "Soft warped diagonal eye and broad wavy material.",
+      "nearest": [
+        "C0079",
+        "C0095",
+        "C0006",
+        "C0090",
+        "C0046",
+        "C0110",
+        "C0056",
+        "C0104"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0089": {
+      "decision": "retain",
+      "reason": "Two upper eyes and a soft separate lower eye on a rippled field.",
+      "nearest": [
+        "C0059",
+        "C0098",
+        "C0043",
+        "C0097",
+        "C0105",
+        "C0025"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0090": {
+      "decision": "retain",
+      "reason": "Three linked circles in a dense irregular horizontal cluster.",
+      "nearest": [
+        "C0010",
+        "C0106",
+        "C0102",
+        "C0006"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0091": {
+      "decision": "retain",
+      "reason": "Three distinct separated ovals in triangular arrangement.",
+      "nearest": [
+        "C0067",
+        "C0083",
+        "C0014",
+        "C0087",
+        "C0059",
+        "C0011"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0092": {
+      "decision": "reserve",
+      "reason": "Upper-left eye, two lower-right centers and sweeping dark bands closely echo C0044; center separation and textures differ.",
+      "nearest": [
+        "C0044",
+        "C0102",
+        "C0106",
+        "C0087",
+        "C0108"
+      ],
+      "duplicate_concern": true,
+      "technical_issue": null
+    },
+    "C0093": {
+      "decision": "reserve",
+      "reason": "Extremely faint arcs leave nearly the entire field unarticulated; aesthetic concern rather than confirmed technical failure.",
+      "nearest": [
+        "C0032",
+        "C0097",
+        "C0037",
+        "C0084",
+        "C0006",
+        "C0099",
+        "C0061",
+        "C0109"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0094": {
+      "decision": "retain",
+      "reason": "Small eye beside two tall streams of dark parallel ridges.",
+      "nearest": [
+        "C0017",
+        "C0083",
+        "C0014",
+        "C0087",
+        "C0033",
+        "C0110",
+        "C0078"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0095": {
+      "decision": "retain",
+      "reason": "Two stacked soft, irregular circular forms in sparse relief.",
+      "nearest": [
+        "C0053",
+        "C0081",
+        "C0054",
+        "C0092",
+        "C0076",
+        "C0108",
+        "C0079",
+        "C0015"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0096": {
+      "decision": "retain",
+      "reason": "Tall narrow left capsule and a much smaller right eye with upper crossing; compare C0080, whose right eye is much larger.",
+      "nearest": [
+        "C0080",
+        "C0105",
+        "C0104",
+        "C0079",
+        "C0082",
+        "C0032"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0097": {
+      "decision": "retain",
+      "reason": "Small horizontal eye in upper field over a broad lower curved band.",
+      "nearest": [
+        "C0001",
+        "C0093",
+        "C0051",
+        "C0106",
+        "C0023",
+        "C0098",
+        "C0017"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0098": {
+      "decision": "reserve",
+      "reason": "Broad horizontal rounded target in upper frame and descending arcs closely repeat accepted C0034; crop and location shift.",
+      "nearest": [
+        "C0050",
+        "C0105",
+        "C0092",
+        "C0034",
+        "C0097"
+      ],
+      "duplicate_concern": true,
+      "technical_issue": null
+    },
+    "C0099": {
+      "decision": "retain",
+      "reason": "Horizontal capsule with visibly broken inner bands and crossings.",
+      "nearest": [
+        "C0019",
+        "C0086",
+        "C0051",
+        "C0035"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0100": {
+      "decision": "retain",
+      "reason": "Two widely spaced dark curved bands cross a mostly open field.",
+      "nearest": [
+        "C0001",
+        "C0105",
+        "C0025",
+        "C0050",
+        "C0093",
+        "C0068",
+        "C0036"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0101": {
+      "decision": "retain",
+      "reason": "Cropped close-up of narrow bands and partial centers in vertical strips.",
+      "nearest": [
+        "C0067",
+        "C0089",
+        "C0014",
+        "C0083",
+        "A-V12",
+        "C0108",
+        "C0005",
+        "C0085"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0102": {
+      "decision": "retain",
+      "reason": "Two tight horizontal centers immersed in dense crosshatched fine rings.",
+      "nearest": [
+        "C0006",
+        "C0092",
+        "C0090",
+        "C0054"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0103": {
+      "decision": "retain",
+      "reason": "Long horizontal capsule intersected by a small upper-right dense oval.",
+      "nearest": [
+        "C0007",
+        "C0106",
+        "C0086",
+        "C0051",
+        "C0109",
+        "C0087"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0104": {
+      "decision": "retain",
+      "reason": "Two soft diagonal eyes connected through heavily rippled broad field.",
+      "nearest": [
+        "C0017",
+        "C0110",
+        "C0016",
+        "C0090",
+        "A-V22",
+        "C0056",
+        "C0024"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0105": {
+      "decision": "retain",
+      "reason": "Three unequal forms with one partial left target and soft right form.",
+      "nearest": [
+        "C0053",
+        "C0098",
+        "C0021",
+        "C0008",
+        "C0096",
+        "C0089",
+        "C0025"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0106": {
+      "decision": "retain",
+      "reason": "Central bold target flanked by two smaller circles and diffuse ripples.",
+      "nearest": [
+        "C0010",
+        "C0090"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0107": {
+      "decision": "retain",
+      "reason": "Three separated circles, one high and two low, with quiet middle.",
+      "nearest": [
+        "C0053",
+        "C0081",
+        "C0009",
+        "C0100",
+        "C0075",
+        "C0102",
+        "C0011"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0108": {
+      "decision": "retain",
+      "reason": "Overlapping dense right ring pair with large soft oval entering upper left.",
+      "nearest": [
+        "C0033",
+        "C0089",
+        "C0074",
+        "C0092",
+        "C0078",
+        "C0101",
+        "C0076",
+        "C0044"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0109": {
+      "decision": "retain",
+      "reason": "Large diagonal ring disc and broad open center cropped at lower left.",
+      "nearest": [
+        "C0056",
+        "C0090",
+        "C0006",
+        "C0102",
+        "C0051",
+        "C0103",
+        "C0061",
+        "C0013"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0110": {
+      "decision": "retain",
+      "reason": "Two horizontal eyes and sweeping diagonal bands; upper eye is much smaller and less dense than C0046.",
+      "nearest": [
+        "C0025",
+        "C0106",
+        "C0090",
+        "C0007",
+        "C0104",
+        "C0046",
+        "C0078"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0111": {
+      "decision": "retain",
+      "reason": "Irregular dark knot with layered bands and rippling edges.",
+      "nearest": [
+        "C0015",
+        "C0019",
+        "C0074"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0112": {
+      "decision": "retain",
+      "reason": "Intersecting thin looping ovals with a tiny central target and open field.",
+      "nearest": [
+        "C0032",
+        "C0050",
+        "C0059"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0113": {
+      "decision": "retain",
+      "reason": "Large cropped diagonal eye with strong rounded rings.",
+      "nearest": [
+        "C0065",
+        "C0005",
+        "C0010",
+        "C0054"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0114": {
+      "decision": "retain",
+      "reason": "Soft rounded rectangular center with broad diagonal bands.",
+      "nearest": [
+        "C0017",
+        "C0034",
+        "C0077"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0115": {
+      "decision": "retain",
+      "reason": "Isolated slim vertical capsule in a spacious field.",
+      "nearest": [
+        "C0051",
+        "C0035",
+        "C0050"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0116": {
+      "decision": "reserve",
+      "reason": "Two sweeping parallel arcs in virtually the same placement as C0036; prefer C0036 for its cleaner spacing.",
+      "nearest": [
+        "C0036",
+        "A-V14"
+      ],
+      "duplicate_concern": true,
+      "technical_issue": null
+    },
+    "C0117": {
+      "decision": "retain",
+      "reason": "Dense cropped arcs and a narrow striated crossing at the left.",
+      "nearest": [
+        "C0014",
+        "C0021",
+        "C0075",
+        "C0015"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0118": {
+      "decision": "retain",
+      "reason": "Two oblique overlapping ring systems form a dark central weave.",
+      "nearest": [
+        "C0054",
+        "C0055",
+        "C0014",
+        "C0074"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0119": {
+      "decision": "retain",
+      "reason": "Broad left eye with two fine, unequal right-hand targets.",
+      "nearest": [
+        "C0071",
+        "C0055",
+        "C0019",
+        "C0016"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0120": {
+      "decision": "retain",
+      "reason": "Elongated horizontal knot of irregular overlapping bands.",
+      "nearest": [
+        "C0008",
+        "A-V13",
+        "C0016",
+        "C0019"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0121": {
+      "decision": "retain",
+      "reason": "Two small separated upper eyes and a cropped lower target over soft ripples.",
+      "nearest": [
+        "C0057",
+        "C0001",
+        "C0032"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0122": {
+      "decision": "retain",
+      "reason": "Horizontal chain of intersecting circles across a stippled field.",
+      "nearest": [
+        "C0074",
+        "C0051",
+        "C0138"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0123": {
+      "decision": "retain",
+      "reason": "Three separated unequal circles make a loose diagonal triangle.",
+      "nearest": [
+        "C0011",
+        "C0057",
+        "C0022",
+        "C0073",
+        "C0107"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0124": {
+      "decision": "reserve",
+      "reason": "Large upper-left eye and two vertically aligned small targets at right closely repeat C0044; prefer C0044 for its crisper dominant eye.",
+      "nearest": [
+        "C0044",
+        "C0065",
+        "C0108"
+      ],
+      "duplicate_concern": true,
+      "technical_issue": null
+    },
+    "C0125": {
+      "decision": "reserve",
+      "reason": "Concentric rounded-square field closely echoes C0061, with a rotated axis and brighter outer lines; prefer C0061 for its more settled rhythm.",
+      "nearest": [
+        "C0061",
+        "C0019",
+        "C0130"
+      ],
+      "duplicate_concern": true,
+      "technical_issue": null
+    },
+    "C0126": {
+      "decision": "retain",
+      "reason": "Broad cropped concentric oval with pronounced dark bands and upper-left focus.",
+      "nearest": [
+        "C0033",
+        "C0054",
+        "C0062",
+        "A-V03"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0127": {
+      "decision": "retain",
+      "reason": "Distorted left eye meets a narrow right eye in a soft horizontal flow.",
+      "nearest": [
+        "C0015",
+        "C0033",
+        "C0074",
+        "C0038"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0128": {
+      "decision": "retain",
+      "reason": "Fine crosshatched field with large low-left eye and several upper-right ovals.",
+      "nearest": [
+        "C0016",
+        "C0054",
+        "C0002"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0129": {
+      "decision": "retain",
+      "reason": "Small vertical oval isolated within a large asymmetric sweep.",
+      "nearest": [
+        "C0001",
+        "C0032",
+        "C0080",
+        "C0075"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0130": {
+      "decision": "retain",
+      "reason": "Cropped diagonal stack of strong rounded rectangles with tiny bright center.",
+      "nearest": [
+        "C0002",
+        "C0019",
+        "C0054",
+        "C0125"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0131": {
+      "decision": "retain",
+      "reason": "Small diagonal capsule crossed by many fine rings within a soft halo.",
+      "nearest": [
+        "C0051",
+        "C0115"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0132": {
+      "decision": "retain",
+      "reason": "Close crop of broad, dark, nearly horizontal curved bands.",
+      "nearest": [
+        "C0068",
+        "C0061",
+        "C0043",
+        "C0062"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0133": {
+      "decision": "retain",
+      "reason": "Two intersecting cropped arc fields, one sharply ribbed and one wavy.",
+      "nearest": [
+        "C0053",
+        "C0061",
+        "C0080",
+        "A-V12"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0134": {
+      "decision": "retain",
+      "reason": "Two adjacent horizontal eyes over textured intersecting waves.",
+      "nearest": [
+        "C0038",
+        "C0047",
+        "C0006",
+        "C0011"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0135": {
+      "decision": "retain",
+      "reason": "Large low oval with a pointed small upper target and tiny side target.",
+      "nearest": [
+        "C0023",
+        "C0046",
+        "C0006"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0136": {
+      "decision": "retain",
+      "reason": "Tangled vertically elongated knot with conspicuous central dark loops.",
+      "nearest": [
+        "C0008",
+        "C0054",
+        "C0120"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0137": {
+      "decision": "retain",
+      "reason": "Large upper dense disc and two lower partial discs connected by mesh.",
+      "nearest": [
+        "C0009",
+        "C0037",
+        "C0107"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0138": {
+      "decision": "reserve",
+      "reason": "Diagonal chain of overlapping circular targets closely repeats C0074; prefer C0074 for its cleaner open background.",
+      "nearest": [
+        "C0074",
+        "C0122"
+      ],
+      "duplicate_concern": true,
+      "technical_issue": null
+    },
+    "C0139": {
+      "decision": "retain",
+      "reason": "Open central field framed by cropped targets along right and lower edges.",
+      "nearest": [
+        "C0075",
+        "C0061",
+        "C0107"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0140": {
+      "decision": "retain",
+      "reason": "Large lower-left oval under two fine upper targets in a sweeping field.",
+      "nearest": [
+        "C0076",
+        "C0033",
+        "C0074",
+        "C0001"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0141": {
+      "decision": "retain",
+      "reason": "Broad horizontal rounded rectangle with fine dark border and an open center; C0013 is diagonal and more tightly framed.",
+      "nearest": [
+        "C0013",
+        "C0076",
+        "C0125"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0142": {
+      "decision": "retain",
+      "reason": "Soft cropped upper-left oval and broad descending light and dark bands.",
+      "nearest": [
+        "C0017",
+        "A-V09",
+        "C0044",
+        "C0046"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0143": {
+      "decision": "retain",
+      "reason": "Small jagged upper knot attached to a soft lower oval in a quiet field.",
+      "nearest": [
+        "C0079",
+        "C0053",
+        "C0010",
+        "C0050"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0144": {
+      "decision": "reserve",
+      "reason": "Two stacked ring targets with an intersecting side strand closely echo C0048; prefer C0048 for its more open lower field.",
+      "nearest": [
+        "C0048",
+        "C0065",
+        "C0054"
+      ],
+      "duplicate_concern": true,
+      "technical_issue": null
+    }
+  },
+  "flagged_pairs": [
+    {
+      "ids": [
+        "C0092",
+        "C0044"
+      ],
+      "finding": "Upper-left eye and two lower-right circles over matching curved bands; local spacing and interference differ. Prefer C0044 cleaner hierarchy, artist decides."
+    },
+    {
+      "ids": [
+        "C0098",
+        "C0034"
+      ],
+      "finding": "Large soft upper horizontal rounded center and lower arc stack; shifted center and crop but same dominant arrangement. Prefer C0034 for more directional asymmetry; artist decides."
+    },
+    {
+      "ids": [
+        "C0083",
+        "C0067"
+      ],
+      "finding": "Very similar vertical capsule center and surrounding bands; C0083 has more compact, higher contrast rings. Artist should compare before retaining both."
+    },
+    {
+      "ids": [
+        "C0116",
+        "C0036"
+      ],
+      "finding": "Near-identical pair of parallel sweeps; prefer C0036 for cleaner spacing."
+    },
+    {
+      "ids": [
+        "C0124",
+        "C0044"
+      ],
+      "finding": "Large upper-left eye and two small right targets; prefer C0044 for crisper dominant eye."
+    },
+    {
+      "ids": [
+        "C0125",
+        "C0061"
+      ],
+      "finding": "Concentric rounded-square compositions; prefer C0061 for its settled rhythm."
+    },
+    {
+      "ids": [
+        "C0138",
+        "C0074"
+      ],
+      "finding": "Diagonal chain of overlapping circles; prefer C0074 for cleaner background."
+    },
+    {
+      "ids": [
+        "C0144",
+        "C0048"
+      ],
+      "finding": "Two stacked rings and crossing side strand; prefer C0048 for its more open lower field."
+    }
+  ],
+  "adaptation_advice": "Continue separated-center, off-edge and varied scale arrangements. For capsule and repeated-target families, change dominant placement, count, interaction and overall field, not just ring density or rotation. Reserve close repeats for artist reconciliation; ordinary family resemblance is acceptable."
+}

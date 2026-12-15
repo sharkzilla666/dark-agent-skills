@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Large broad left ellipse is counterweighted by a tightly ribbed right satellite; enlargement and cropping make a more forceful imbalance than C0231.",
+    "nearest": "C0231",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large tilted eye and small tightly wound disc make a vivid contrast.",
+    "nearest": "C0231",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

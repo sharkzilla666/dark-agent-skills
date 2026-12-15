@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Nested",
+    "reason": "Clean diagonal rectangle family, but its hard black stepped walls are less supple than peer C0354 in essentially the same arrangement.",
+    "nearest": "C0354",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Diagonal nested rounded squares and dark bands form a strong graphic image.",
+    "nearest": "C0178",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

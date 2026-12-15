@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A broad triangular basin and smaller star-like chamber meet through a short bridge, keeping their unequal forms clearly legible.",
+    "nearest": "C0095",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two irregular dark-edged islands, triangular and star-shaped, with soft connecting ripples.",
+    "nearest": [
+      "C0095",
+      "C0143"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

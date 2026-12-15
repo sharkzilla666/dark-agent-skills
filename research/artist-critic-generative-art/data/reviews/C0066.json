@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "reject",
+    "pattern": "Overlapping",
+    "reason": "Broad basin and fine upper satellite repeat the same hierarchy as C0071; prefer C0071 stronger groove contrast and focus.",
+    "nearest": "C0071",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Large lower-left oval and small upper-right target repeat C0023 and C0039; different crop and band scale.",
+    "nearest": [
+      "C0001",
+      "C0061",
+      "C0006",
+      "C0045",
+      "C0055",
+      "C0023",
+      "C0007",
+      "C0039"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reject"
+}

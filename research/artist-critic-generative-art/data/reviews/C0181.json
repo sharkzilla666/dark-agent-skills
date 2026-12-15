@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Cropped incoming families form a tall corridor of broad rounded ribs; the large smooth troughs distinguish it from C0021's finer crowded intersections.",
+    "nearest": "C0021",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Cropped tall arches and stippled vertical seam with no central target.",
+    "nearest": [
+      "C0021",
+      "C0030"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,18 @@
+{
+  "dominant_composition": "Large left-edge sweep meeting two central lobes.",
+  "strongest_feature": "Compelling movement into the frame.",
+  "weakness": "Top crossings remain crowded.",
+  "nearest_visual_neighbor": "V17",
+  "decision": "retain",
+  "rationale": "A convincing dense counterpart to the quieter V14.",
+  "research_recipe": "Interlaced/Edge-led",
+  "public_attributes": {
+    "Pattern": "Overlapping",
+    "Composition": "Full-frame"
+  },
+  "changed_from_blind_pass": false,
+  "critic_first_pass": {
+    "decision": "retain",
+    "finding": "Large loop cluster offset toward right, partial rings entering left; close to V17."
+  }
+}

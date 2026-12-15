@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Closely offset horizontal tracks form a long crisp knot with localized scalloped crossings.",
+    "nearest": "C0035",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Horizontal capsule with visibly broken inner bands and crossings.",
+    "nearest": [
+      "C0019",
+      "C0086",
+      "C0051",
+      "C0035"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

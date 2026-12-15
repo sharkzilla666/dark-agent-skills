@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Large upper target and smaller lower chamber are readable, but the clipped left target and ragged lower crossings crowd the otherwise clear scale contrast.",
+    "nearest": "C0009",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large upper dense disc and two lower partial discs connected by mesh.",
+    "nearest": [
+      "C0009",
+      "C0037",
+      "C0107"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

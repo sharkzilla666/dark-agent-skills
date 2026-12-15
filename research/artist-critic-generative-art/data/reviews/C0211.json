@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "A blunt horizontal capsule has very broad bright shoulders around a narrow dark slit; heavy smooth bands give a distinct compact monumentality.",
+    "nearest": "C0003",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Broad, simple capsule has a strong dark slot and clean mass.",
+    "nearest": "C0019",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,154 @@
+{
+  "id": "C0247",
+  "batch": "B005",
+  "source_version": "034f997015f7375a",
+  "recipe": {
+    "regime": "07_primary_satellite",
+    "seed": 2255993,
+    "recipe_version": "copper300-b004",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          -0.385661218922204,
+          -0.10613870274051698
+        ],
+        "geometry": "ellipse",
+        "aspect": 2.4,
+        "rotation": 0.2685635537086503,
+        "p": 3.4,
+        "length": 0.55,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 2.5,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.0,
+          "floor": 0.1
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 1.0,
+          "secondary_hz": 2.25,
+          "phase": 0.2113723448995897,
+          "pulses": [
+            [
+              0.27346081855601173,
+              0.12,
+              1.0589636150969686
+            ]
+          ],
+          "natural_hz": 1.75,
+          "damping": 0.65,
+          "gain": 0.28,
+          "delay_periods": 0.0,
+          "lowpass_hz": 3.75
+        }
+      },
+      {
+        "center": [
+          0.7991748727019217,
+          -0.4542240887952414
+        ],
+        "geometry": "superellipse",
+        "aspect": 1.8,
+        "rotation": 0.2685635537086503,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.5,
+        "L": 1.05,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.48,
+          "floor": 0.01
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 5.75,
+          "secondary_hz": 6.25,
+          "phase": 5.983726735803095,
+          "pulses": [
+            [
+              0.28497860213321813,
+              0.085,
+              0.9705188738883468
+            ]
+          ],
+          "natural_hz": 6.5,
+          "damping": 0.25,
+          "gain": 0.28,
+          "delay_periods": 0.0,
+          "band_center_hz": 5.75,
+          "band_sigma_hz": 1.0
+        }
+      },
+      {
+        "center": [
+          0.756737340829459,
+          0.8305712473920337
+        ],
+        "geometry": "circle",
+        "aspect": 1.0,
+        "rotation": 0.2685635537086503,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.25,
+        "L": 1.0,
+        "readout_phase": 0.35,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.4,
+          "floor": 0.01
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 5.0,
+          "secondary_hz": 6.25,
+          "phase": 6.0876915698124,
+          "pulses": [
+            [
+              0.2933689618603734,
+              0.085,
+              1.0561981180954418
+            ]
+          ],
+          "natural_hz": 5.25,
+          "damping": 0.4,
+          "gain": 0.28,
+          "delay_periods": 0.0,
+          "lowpass_hz": 6.5
+        }
+      }
+    ],
+    "intended_visual_role": "Large slow basin balanced by smaller faster satellite fields",
+    "composition_choices": {
+      "rhythm": "single_burst",
+      "occupation": "middle",
+      "layout": "established"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

@@ -1,0 +1,935 @@
+{
+  "decisions": {
+    "C0209": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "Small flattened luminous oval sits below a broad upper arc in quiet copper; the spacious low-density treatment has a clear delicate focus.",
+      "nearest": "C0129",
+      "replaces": null
+    },
+    "C0210": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "Bold rounded rectangular steps climb toward an upper-right center; the oblique cropped chamber makes a strong directional basin.",
+      "nearest": "C0002",
+      "replaces": null
+    },
+    "C0211": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "A blunt horizontal capsule has very broad bright shoulders around a narrow dark slit; heavy smooth bands give a distinct compact monumentality.",
+      "nearest": "C0003",
+      "replaces": null
+    },
+    "C0212": {
+      "decision": "retain",
+      "pattern": "Flowing",
+      "reason": "Sparse broad cropped arcs are crossed by a narrow upright seam, creating a quiet angular junction without a central enclosed focus.",
+      "nearest": "C0100",
+      "replaces": null
+    },
+    "C0213": {
+      "decision": "retain",
+      "pattern": "Flowing",
+      "reason": "Fine horizontal streams bend around cropped opposing sources with a rhythmic vertical crossing zone and clear rightward motion.",
+      "nearest": "C0021",
+      "replaces": null
+    },
+    "C0214": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Two vertically stacked circles touch through a short narrow bridge; unequal sizes and clear interiors hold the figure-eight rhythm.",
+      "nearest": "C0054",
+      "replaces": null
+    },
+    "C0215": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "A dense small upper oval grazes a broad polished lower basin; fine diagonal interference lights the larger chamber without hiding its center.",
+      "nearest": "C0023",
+      "replaces": null
+    },
+    "C0216": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Two unequal soft diagonal basins join through rounded molten folds, with a compact outer envelope and distinct local centers.",
+      "nearest": "C0136",
+      "replaces": null
+    },
+    "C0217": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Cropped left rings, a firm upper-right disk and a small low chamber form a steep unequal triangle across a fine mesh.",
+      "nearest": "C0089",
+      "replaces": null
+    },
+    "C0218": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Large low-left fine oval is counterbalanced by two small upper-right centers; the bent grouping retains a clear scale hierarchy.",
+      "nearest": "C0183",
+      "replaces": null
+    },
+    "C0219": {
+      "decision": "reserve",
+      "pattern": "Overlapping",
+      "reason": "Repeats C0059 upper pair and lower isolated chamber; the faint lower basin and tiny right dot weaken the existing court arrangement.",
+      "nearest": "C0059",
+      "replaces": null
+    },
+    "C0220": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "A broad cropped left basin turns toward two fine right-side satellites; its wide horizontal sweep preserves clarity through their dense local crossing.",
+      "nearest": "C0044",
+      "replaces": null
+    },
+    "C0221": {
+      "decision": "reserve",
+      "pattern": "Nested",
+      "reason": "Shares the same tilted horizontal empty annulus and leftward placement as C0237; prefer C0237 for its firmer continuous outer-band rhythm.",
+      "nearest": "C0237",
+      "replaces": null
+    },
+    "C0222": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "A small sharp diagonal oval is isolated inside a huge quiet cropped enclosing field; the strong peripheral rails balance its sparse placement.",
+      "nearest": "C0190",
+      "replaces": null
+    },
+    "C0223": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Large cropped lower-left basin, soft right pocket and small upper star form a lively irregular three-part field with broad polished troughs.",
+      "nearest": "C0172",
+      "replaces": null
+    },
+    "C0224": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Tall left capsule and large lower-right circular basin meet beneath a cropped upper crossbar; longer straight lanes distinguish it from C0016.",
+      "nearest": "C0016",
+      "replaces": null
+    },
+    "C0225": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "A dark oblique eye sits left within widely spaced soft elliptical steps; broad quiet intervals sustain its shallow sweeping depth.",
+      "nearest": "C0001",
+      "replaces": null
+    },
+    "C0226": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "Compact rounded-square core floats high-right inside broad sweeping outer terraces; the tight dark center and spacious perimeter are well balanced.",
+      "nearest": "C0162",
+      "replaces": null
+    },
+    "C0227": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "A tiny nearly horizontal capsule sits in a generous uninterrupted copper field with only a lower edge echo; concise and clearly resolved.",
+      "nearest": "C0115",
+      "replaces": null
+    },
+    "C0228": {
+      "decision": "retain",
+      "pattern": "Flowing",
+      "reason": "Closely spaced broad arcs sweep from lower-left toward upper-right, with a large quiet upper-left interval and clean continuous lanes.",
+      "nearest": "C0100",
+      "replaces": null
+    },
+    "C0229": {
+      "decision": "retain",
+      "pattern": "Flowing",
+      "reason": "Tall opposing cropped fans form a narrow pale vertical corridor; clean fine bands and broad center trough give a coherent directional field.",
+      "nearest": "C0117",
+      "replaces": null
+    },
+    "C0230": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Same diagonal pair as C0150, but complete smooth interiors and a shorter clear connecting bridge strengthen both centers; replace C0150.",
+      "nearest": "C0150",
+      "replaces": "C0150"
+    },
+    "C0231": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Broad flattened left basin meets one fine lower-right satellite; long quiet troughs and separated centers keep the unequal pair legible.",
+      "nearest": "C0103",
+      "replaces": null
+    },
+    "C0232": {
+      "decision": "reserve",
+      "pattern": "Overlapping",
+      "reason": "Closely repeats C0168 diagonal molten pair; the diffuse upper chamber and broad blobs weaken the clearer earlier interlocking rhythm.",
+      "nearest": "C0168",
+      "replaces": null
+    },
+    "C0233": {
+      "decision": "reserve",
+      "pattern": "Overlapping",
+      "reason": "Repeats C0201 triangular field with a larger cropped left basin and small right ring, but softened lower activity leaves a less settled balance.",
+      "nearest": "C0201",
+      "replaces": null
+    },
+    "C0234": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "A vertical sequence of cropped upper loop, slanted middle basin and smaller lower circle creates a clearly staggered chain with open side space.",
+      "nearest": "C0074",
+      "replaces": null
+    },
+    "C0235": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Firm upper-left disk, cropped horizontal right oval and long fine lower basin frame an open center with distinct sizes and orientations.",
+      "nearest": "C0155",
+      "replaces": null
+    },
+    "C0236": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "A tall broad oval is crossed at opposite ends by fine circular satellites; their diagonal separation preserves a clean main enclosing body.",
+      "nearest": "C0044",
+      "replaces": null
+    },
+    "C0237": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "Dense dark horizontal rounded-rectangle rings wrap a quiet low-left aperture; the continuous graded outer lanes give this annulus a firm rhythm.",
+      "nearest": "C0221",
+      "replaces": null
+    },
+    "C0238": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Soft upright left basin and compact fine right oval float within a broad cropped sweep; clearly different textures balance the sparse pair.",
+      "nearest": "C0190",
+      "replaces": null
+    },
+    "C0239": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "One compact star-like center is enclosed by broken molten rounded-square folds; a coherent irregular single focus survives the soft surface.",
+      "nearest": "C0172",
+      "replaces": null
+    },
+    "C0240": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Three separated fine-ring forms combine a tall left capsule, flat upper oval and round lower disk; clear geometric differences hold the compact grouping.",
+      "nearest": "C0048",
+      "replaces": null
+    },
+    "C0241": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "Low-set circular well and broad rising arcs give this a grounded, bowl-like balance, distinct from C0081's flatter diagonal oval.",
+      "nearest": "C0081",
+      "replaces": null
+    },
+    "C0242": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "Compact dark rounded-square core sits left of center inside substantial clean bands; its squared rhythm is appealing beside the softer oblique C0114.",
+      "nearest": "C0114",
+      "replaces": null
+    },
+    "C0243": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "The long diagonal capsule remains legible while small molten interruptions animate both ends; it offers a coherent turbulent counterpart to clean C0179.",
+      "nearest": "C0179",
+      "replaces": null
+    },
+    "C0244": {
+      "decision": "retain",
+      "pattern": "Flowing",
+      "reason": "Strong continuous bands turn through a cropped corner with no visible enclosed center; dense dark channels make an assured graphic sweep.",
+      "nearest": "C0180",
+      "replaces": null
+    },
+    "C0245": {
+      "decision": "retain",
+      "pattern": "Flowing",
+      "reason": "Tall cropped curves and narrow crossing ridges create a forceful metallic curtain; the large right-hand bend gives clearer direction than a uniform line field.",
+      "nearest": "C0117",
+      "replaces": null
+    },
+    "C0246": {
+      "decision": "reserve",
+      "pattern": "Overlapping",
+      "reason": "The stacked circular duet is attractive but repeats C0214's placement with heavier fine interference and a less clean shared waist; prefer C0214.",
+      "nearest": "C0214",
+      "replaces": null
+    },
+    "C0247": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "A soft broad oval, crisp small rounded rectangle and tiny lower disk make a well-balanced three-scale grouping; the shape contrast distinguishes it from C0103.",
+      "nearest": "C0103",
+      "replaces": null
+    },
+    "C0248": {
+      "decision": "reserve",
+      "pattern": "Overlapping",
+      "reason": "The merged oval chambers lose their centers in soft broken highlights; C0056 gives this broad diagonal interaction more readable local shapes.",
+      "nearest": "C0056",
+      "replaces": null
+    },
+    "C0249": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Two deep circular wells and a strongly cropped left island form a convincing triangular field; varied ring widths and the edge cut add useful tension.",
+      "nearest": "C0105",
+      "replaces": null
+    },
+    "C0250": {
+      "decision": "reserve",
+      "pattern": "Overlapping",
+      "reason": "The dark vertical chain is substantial but revisits C0234's repeated overlapped ellipses with denser ladders and a more crowded lower crop; prefer C0234's breathing room.",
+      "nearest": "C0234",
+      "replaces": null
+    },
+    "C0251": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Three separated ring islands and a tiny lower point sit in a spacious light field; the size hierarchy and quiet center make a pleasing sparse arrangement.",
+      "nearest": "C0011",
+      "replaces": null
+    },
+    "C0252": {
+      "decision": "reserve",
+      "pattern": "Overlapping",
+      "reason": "The crowded string of small disks merges into the large diagonal annulus; C0236 preserves the large-versus-small dialogue with cleaner separation.",
+      "nearest": "C0236",
+      "replaces": null
+    },
+    "C0253": {
+      "decision": "reserve",
+      "pattern": "Nested",
+      "reason": "This is a polished diagonal oval, but its centered placement and full surrounding annulus closely repeat C0157; the broader pale center adds little compositional benefit.",
+      "nearest": "C0157",
+      "replaces": null
+    },
+    "C0254": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "A small low-left enclosed eye pulls the surrounding bands into a long ascending teardrop; the strong direction and asymmetric opening give it a distinct silhouette.",
+      "nearest": "C0062",
+      "replaces": null
+    },
+    "C0255": {
+      "decision": "reserve",
+      "pattern": "Overlapping",
+      "reason": "The star chamber and lower oval make an engaging pair, but C0271 gives the same idea a sharper star, clearer lower well and more open surrounding paths.",
+      "nearest": "C0271",
+      "replaces": null
+    },
+    "C0256": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "A thin horizontal capsule presses against a large round lower chamber; the calm broad interior and rippled shared boundary balance geometry with softness.",
+      "nearest": "C0192",
+      "replaces": null
+    },
+    "C0257": {
+      "decision": "reserve",
+      "pattern": "Nested",
+      "reason": "The low diagonal oval and sweeping outer arcs are close to C0081; C0241 supplies a more useful alternate center placement in this batch.",
+      "nearest": "C0081",
+      "replaces": null
+    },
+    "C0258": {
+      "decision": "reserve",
+      "pattern": "Nested",
+      "reason": "The hazy upper rounded square is pleasant but loses the core definition that makes C0242 and C0226 effective; its sparse surround does not compensate.",
+      "nearest": "C0242",
+      "replaces": null
+    },
+    "C0259": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "An upright narrow stadium sits inside broad smooth shoulders, with a crisp dark central slit; its scale and ring-width contrast differ well from C0019's many even bands.",
+      "nearest": "C0019",
+      "replaces": null
+    },
+    "C0260": {
+      "decision": "retain",
+      "pattern": "Flowing",
+      "reason": "Sparse thick ridges enter from the top and bend across the lower field; broad blank channels give a quieter architectural crop than dense C0244.",
+      "nearest": "C0244",
+      "replaces": null
+    },
+    "C0261": {
+      "decision": "retain",
+      "pattern": "Flowing",
+      "reason": "A fine diagonal sheet crosses huge dark curved ridges, creating a coherent woven metallic field; this differs materially from C0245's upright curtain and visible side bend.",
+      "nearest": "C0245",
+      "replaces": null
+    },
+    "C0262": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Two sloping chambers interlock through a broad scalloped bridge; the soft lower basin and darker upper eye make an appealing asymmetric counterpart to C0214's upright circles.",
+      "nearest": "C0214",
+      "replaces": null
+    },
+    "C0263": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "A broad low diagonal ellipse, compact upper disk and tiny right satellite create an effective three-scale triangle; this adds more than a rotation of C0215's two-island arrangement.",
+      "nearest": "C0215",
+      "replaces": null
+    },
+    "C0264": {
+      "decision": "reserve",
+      "pattern": "Overlapping",
+      "reason": "Two soft wells dissolve into a busy quilt of similarly weighted highlights; C0152 holds the same lateral interaction with stronger ridge direction and a clearer primary center.",
+      "nearest": "C0152",
+      "replaces": null
+    },
+    "C0265": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "A large clipped lower-left disk anchors two small distant islands across ample copper space; the stretched connecting arcs make the sparse placement intentional.",
+      "nearest": "C0121",
+      "replaces": null
+    },
+    "C0266": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Two compact touching disks sit low-left in a wide quiet field, with faint halos completing the balance; the modest scale is a worthwhile variant of C0042's larger active pair.",
+      "nearest": "C0042",
+      "replaces": null
+    },
+    "C0267": {
+      "decision": "reserve",
+      "pattern": "Overlapping",
+      "reason": "The three-ring triangular court is clear but familiar beside C0235 and C0091; the enlarged lower crop reduces breathing room without a stronger relationship.",
+      "nearest": "C0235",
+      "replaces": null
+    },
+    "C0268": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "The left-cropped main eye sends broad arcs toward two separated right satellites; the edge entry and vertical spacing create a useful variation on C0220's more enclosed arrangement.",
+      "nearest": "C0220",
+      "replaces": null
+    },
+    "C0269": {
+      "decision": "reserve",
+      "pattern": "Nested",
+      "reason": "A small isolated diagonal oval in a quiet copper field is already well represented by C0205 and C0001; this softer outer halo does not create a stronger composition.",
+      "nearest": "C0205",
+      "replaces": null
+    },
+    "C0270": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "The high-left oval has a deep dark rim and exceptionally broad soft outer basin; its large calm swell makes a convincing counterpart to C0065's tighter repeated rings.",
+      "nearest": "C0065",
+      "replaces": null
+    },
+    "C0271": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "A sharply readable four-point star sits above a smooth oval basin amid open molten paths; the clear hierarchy and varied chamber shapes make this the stronger star-pair variant.",
+      "nearest": "C0255",
+      "replaces": null
+    },
+    "C0272": {
+      "decision": "reserve",
+      "pattern": "Overlapping",
+      "reason": "The top capsule, large lower circle and right upright loop substantially revisit C0208; the crossing lines crowd their interiors without improving the arrangement.",
+      "nearest": "C0208",
+      "replaces": null
+    }
+  },
+  "summary": {
+    "status": "Final primary artist decisions after helper and independent Terra critic reconciliation; approved for application",
+    "reviewed": 64,
+    "counts": {
+      "retain": 48,
+      "reserve": 16,
+      "reject": 0
+    },
+    "review_scope": "Primary artist C0209-C0240; fresh artist helper C0241-C0272. Both inspected all assigned overview, accepted-neighbor and family sheets and peer nominations; primary additionally viewed later overviews and contested cross-half previews. Native-resolution inspection was selective.",
+    "source_version": "034f997015f7375a",
+    "source_notes": [
+      "copper300-B005-artist-partial.json",
+      "copper300-B005-artist-extension.json"
+    ],
+    "retained_pattern_counts": {
+      "Nested": 15,
+      "Flowing": 8,
+      "Overlapping": 25
+    },
+    "replacements": {
+      "C0230": "C0150"
+    },
+    "net_additions": 47,
+    "accepted_before": 175,
+    "projected_accepted": 222,
+    "remaining_to_300": 78,
+    "protected_originals_preserved": 13,
+    "recipes_changed": false,
+    "native_2k_inspection": {
+      "primary": [
+        "C0222",
+        "C0239",
+        "C0230",
+        "C0150"
+      ],
+      "helper": [
+        "C0243",
+        "C0250",
+        "C0255",
+        "C0261",
+        "C0262",
+        "C0271"
+      ]
+    },
+    "limitations": "Artist curation of visible compositions within this collection; not universal novelty, copyright validation or exhaustive pixel certification."
+  },
+  "next_batch": {
+    "count": 64,
+    "candidate_start": 273,
+    "candidate_end": 336,
+    "regimes": [
+      "01_eccentric_basin",
+      "02_rounded_rectangular_basin",
+      "03_elongated_racetrack",
+      "04_tidal_front",
+      "05_offshore_interference",
+      "06_equal_binary",
+      "07_primary_satellite",
+      "08_opposed_saddle",
+      "09_open_triangle",
+      "10_diagonal_chain",
+      "11_peripheral_court",
+      "12_cross_scale_weave",
+      "13_annular_archipelago",
+      "14_bent_lamination",
+      "15_molten_counterpoint",
+      "16_forked_confluence",
+      "01_eccentric_basin",
+      "02_rounded_rectangular_basin",
+      "03_elongated_racetrack",
+      "04_tidal_front",
+      "05_offshore_interference",
+      "06_equal_binary",
+      "07_primary_satellite",
+      "08_opposed_saddle",
+      "09_open_triangle",
+      "10_diagonal_chain",
+      "11_peripheral_court",
+      "12_cross_scale_weave",
+      "13_annular_archipelago",
+      "14_bent_lamination",
+      "15_molten_counterpoint",
+      "16_forked_confluence",
+      "01_eccentric_basin",
+      "02_rounded_rectangular_basin",
+      "03_elongated_racetrack",
+      "04_tidal_front",
+      "05_offshore_interference",
+      "06_equal_binary",
+      "07_primary_satellite",
+      "08_opposed_saddle",
+      "09_open_triangle",
+      "10_diagonal_chain",
+      "11_peripheral_court",
+      "12_cross_scale_weave",
+      "13_annular_archipelago",
+      "14_bent_lamination",
+      "15_molten_counterpoint",
+      "16_forked_confluence",
+      "01_eccentric_basin",
+      "02_rounded_rectangular_basin",
+      "03_elongated_racetrack",
+      "04_tidal_front",
+      "05_offshore_interference",
+      "06_equal_binary",
+      "07_primary_satellite",
+      "08_opposed_saddle",
+      "09_open_triangle",
+      "10_diagonal_chain",
+      "11_peripheral_court",
+      "12_cross_scale_weave",
+      "13_annular_archipelago",
+      "14_bent_lamination",
+      "15_molten_counterpoint",
+      "16_forked_confluence"
+    ],
+    "status": "Approved by primary artist for B006 rendering after B005 final reconciliation; exploratory schedule, no acceptance quota.",
+    "recipe_version": "copper300-b004",
+    "expected_source_version": "034f997015f7375a",
+    "seed_formula": "300000 + candidate_number * 7919",
+    "schedule": [
+      {
+        "id": "C0273",
+        "regime": "01_eccentric_basin",
+        "seed": 2461887
+      },
+      {
+        "id": "C0274",
+        "regime": "02_rounded_rectangular_basin",
+        "seed": 2469806
+      },
+      {
+        "id": "C0275",
+        "regime": "03_elongated_racetrack",
+        "seed": 2477725
+      },
+      {
+        "id": "C0276",
+        "regime": "04_tidal_front",
+        "seed": 2485644
+      },
+      {
+        "id": "C0277",
+        "regime": "05_offshore_interference",
+        "seed": 2493563
+      },
+      {
+        "id": "C0278",
+        "regime": "06_equal_binary",
+        "seed": 2501482
+      },
+      {
+        "id": "C0279",
+        "regime": "07_primary_satellite",
+        "seed": 2509401
+      },
+      {
+        "id": "C0280",
+        "regime": "08_opposed_saddle",
+        "seed": 2517320
+      },
+      {
+        "id": "C0281",
+        "regime": "09_open_triangle",
+        "seed": 2525239
+      },
+      {
+        "id": "C0282",
+        "regime": "10_diagonal_chain",
+        "seed": 2533158
+      },
+      {
+        "id": "C0283",
+        "regime": "11_peripheral_court",
+        "seed": 2541077
+      },
+      {
+        "id": "C0284",
+        "regime": "12_cross_scale_weave",
+        "seed": 2548996
+      },
+      {
+        "id": "C0285",
+        "regime": "13_annular_archipelago",
+        "seed": 2556915
+      },
+      {
+        "id": "C0286",
+        "regime": "14_bent_lamination",
+        "seed": 2564834
+      },
+      {
+        "id": "C0287",
+        "regime": "15_molten_counterpoint",
+        "seed": 2572753
+      },
+      {
+        "id": "C0288",
+        "regime": "16_forked_confluence",
+        "seed": 2580672
+      },
+      {
+        "id": "C0289",
+        "regime": "01_eccentric_basin",
+        "seed": 2588591
+      },
+      {
+        "id": "C0290",
+        "regime": "02_rounded_rectangular_basin",
+        "seed": 2596510
+      },
+      {
+        "id": "C0291",
+        "regime": "03_elongated_racetrack",
+        "seed": 2604429
+      },
+      {
+        "id": "C0292",
+        "regime": "04_tidal_front",
+        "seed": 2612348
+      },
+      {
+        "id": "C0293",
+        "regime": "05_offshore_interference",
+        "seed": 2620267
+      },
+      {
+        "id": "C0294",
+        "regime": "06_equal_binary",
+        "seed": 2628186
+      },
+      {
+        "id": "C0295",
+        "regime": "07_primary_satellite",
+        "seed": 2636105
+      },
+      {
+        "id": "C0296",
+        "regime": "08_opposed_saddle",
+        "seed": 2644024
+      },
+      {
+        "id": "C0297",
+        "regime": "09_open_triangle",
+        "seed": 2651943
+      },
+      {
+        "id": "C0298",
+        "regime": "10_diagonal_chain",
+        "seed": 2659862
+      },
+      {
+        "id": "C0299",
+        "regime": "11_peripheral_court",
+        "seed": 2667781
+      },
+      {
+        "id": "C0300",
+        "regime": "12_cross_scale_weave",
+        "seed": 2675700
+      },
+      {
+        "id": "C0301",
+        "regime": "13_annular_archipelago",
+        "seed": 2683619
+      },
+      {
+        "id": "C0302",
+        "regime": "14_bent_lamination",
+        "seed": 2691538
+      },
+      {
+        "id": "C0303",
+        "regime": "15_molten_counterpoint",
+        "seed": 2699457
+      },
+      {
+        "id": "C0304",
+        "regime": "16_forked_confluence",
+        "seed": 2707376
+      },
+      {
+        "id": "C0305",
+        "regime": "01_eccentric_basin",
+        "seed": 2715295
+      },
+      {
+        "id": "C0306",
+        "regime": "02_rounded_rectangular_basin",
+        "seed": 2723214
+      },
+      {
+        "id": "C0307",
+        "regime": "03_elongated_racetrack",
+        "seed": 2731133
+      },
+      {
+        "id": "C0308",
+        "regime": "04_tidal_front",
+        "seed": 2739052
+      },
+      {
+        "id": "C0309",
+        "regime": "05_offshore_interference",
+        "seed": 2746971
+      },
+      {
+        "id": "C0310",
+        "regime": "06_equal_binary",
+        "seed": 2754890
+      },
+      {
+        "id": "C0311",
+        "regime": "07_primary_satellite",
+        "seed": 2762809
+      },
+      {
+        "id": "C0312",
+        "regime": "08_opposed_saddle",
+        "seed": 2770728
+      },
+      {
+        "id": "C0313",
+        "regime": "09_open_triangle",
+        "seed": 2778647
+      },
+      {
+        "id": "C0314",
+        "regime": "10_diagonal_chain",
+        "seed": 2786566
+      },
+      {
+        "id": "C0315",
+        "regime": "11_peripheral_court",
+        "seed": 2794485
+      },
+      {
+        "id": "C0316",
+        "regime": "12_cross_scale_weave",
+        "seed": 2802404
+      },
+      {
+        "id": "C0317",
+        "regime": "13_annular_archipelago",
+        "seed": 2810323
+      },
+      {
+        "id": "C0318",
+        "regime": "14_bent_lamination",
+        "seed": 2818242
+      },
+      {
+        "id": "C0319",
+        "regime": "15_molten_counterpoint",
+        "seed": 2826161
+      },
+      {
+        "id": "C0320",
+        "regime": "16_forked_confluence",
+        "seed": 2834080
+      },
+      {
+        "id": "C0321",
+        "regime": "01_eccentric_basin",
+        "seed": 2841999
+      },
+      {
+        "id": "C0322",
+        "regime": "02_rounded_rectangular_basin",
+        "seed": 2849918
+      },
+      {
+        "id": "C0323",
+        "regime": "03_elongated_racetrack",
+        "seed": 2857837
+      },
+      {
+        "id": "C0324",
+        "regime": "04_tidal_front",
+        "seed": 2865756
+      },
+      {
+        "id": "C0325",
+        "regime": "05_offshore_interference",
+        "seed": 2873675
+      },
+      {
+        "id": "C0326",
+        "regime": "06_equal_binary",
+        "seed": 2881594
+      },
+      {
+        "id": "C0327",
+        "regime": "07_primary_satellite",
+        "seed": 2889513
+      },
+      {
+        "id": "C0328",
+        "regime": "08_opposed_saddle",
+        "seed": 2897432
+      },
+      {
+        "id": "C0329",
+        "regime": "09_open_triangle",
+        "seed": 2905351
+      },
+      {
+        "id": "C0330",
+        "regime": "10_diagonal_chain",
+        "seed": 2913270
+      },
+      {
+        "id": "C0331",
+        "regime": "11_peripheral_court",
+        "seed": 2921189
+      },
+      {
+        "id": "C0332",
+        "regime": "12_cross_scale_weave",
+        "seed": 2929108
+      },
+      {
+        "id": "C0333",
+        "regime": "13_annular_archipelago",
+        "seed": 2937027
+      },
+      {
+        "id": "C0334",
+        "regime": "14_bent_lamination",
+        "seed": 2944946
+      },
+      {
+        "id": "C0335",
+        "regime": "15_molten_counterpoint",
+        "seed": 2952865
+      },
+      {
+        "id": "C0336",
+        "regime": "16_forked_confluence",
+        "seed": 2960784
+      }
+    ],
+    "source_approval": "B005 retains productive sparse basins, cropped flowing corridors, unequal-scale interactions and clearer compact groups. Visible weak near-repeats can be handled by pair selection and occasional unprotected replacement; current evidence does not justify another sampler change.",
+    "limits": "Four examples per regime are rendering coverage, never acceptance quotas. Visual review of individual results remains required; no universal novelty or copyright validation is claimed."
+  },
+  "critic_reconciliation": {
+    "source": "Experiments/data-signature/copper300-B005-critic.json",
+    "authority": "Primary artist aesthetic judgment is final; descriptor similarity only nominates visual comparisons.",
+    "artist_retains_despite_critic": {
+      "C0213": "Retain despite critic reserve: the crowded crossing supports a strong coherent horizontal flow rather than requiring an isolated focal eye.",
+      "C0217": "Retain despite critic reserve: unequal crops and the small low chamber produce intentional scale tension within the triangle.",
+      "C0225": "Retain despite critic reserve: quiet broad steps and a dark oblique eye make a successful soft basin, even without dramatic density.",
+      "C0228": "Retain despite critic reserve: clean continuous cropped lanes are a worthwhile calm counterpart to the intersecting C0212.",
+      "C0229": "Retain despite critic reserve: the tall pale corridor organizes the fine opposing fans clearly.",
+      "C0230": "Retain replacing unprotected C0150 after opening both native 2K files. The pair is an essentially shared composition; the artist prefers C0230 complete smooth centers and short clear bridge, rather than keeping both.",
+      "C0235": "Retain despite critic reserve after individual comparison to C0155: a compact firm upper disk and long fine lower basin occupy more of the field, while C0155 frames a much emptier court with deeply cropped centers.",
+      "C0259": "Retain despite critic reserve: upright narrow stadium, broad shoulders and crisp central slit provide strong scale and orientation contrast with C0211.",
+      "C0260": "Retain despite critic reserve: the spare thick bend is a resolved quiet crop and need not reproduce C0244 dense graphic rhythm."
+    },
+    "artist_reserves_despite_critic": {
+      "C0219": "Repeats C0059 upper pair and lower isolated chamber; the faint lower basin and tiny right dot weaken the existing court arrangement.",
+      "C0221": "Shares the same tilted horizontal empty annulus and leftward placement as C0237; prefer C0237 for its firmer continuous outer-band rhythm.",
+      "C0232": "Closely repeats C0168 diagonal molten pair; the diffuse upper chamber and broad blobs weaken the clearer earlier interlocking rhythm.",
+      "C0250": "The dark vertical chain is substantial but revisits C0234's repeated overlapped ellipses with denser ladders and a more crowded lower crop; prefer C0234's breathing room.",
+      "C0252": "The crowded string of small disks merges into the large diagonal annulus; C0236 preserves the large-versus-small dialogue with cleaner separation.",
+      "C0255": "The star chamber and lower oval make an engaging pair, but C0271 gives the same idea a sharper star, clearer lower well and more open surrounding paths.",
+      "C0257": "The low diagonal oval and sweeping outer arcs are close to C0081; C0241 supplies a more useful alternate center placement in this batch.",
+      "C0258": "The hazy upper rounded square is pleasant but loses the core definition that makes C0242 and C0226 effective; its sparse surround does not compensate.",
+      "C0264": "Two soft wells dissolve into a busy quilt of similarly weighted highlights; C0152 holds the same lateral interaction with stronger ridge direction and a clearer primary center.",
+      "C0267": "The three-ring triangular court is clear but familiar beside C0235 and C0091; the enlarged lower crop reduces breathing room without a stronger relationship.",
+      "C0269": "A small isolated diagonal oval in a quiet copper field is already well represented by C0205 and C0001; this softer outer halo does not create a stronger composition.",
+      "C0272": "The top capsule, large lower circle and right upright loop substantially revisit C0208; the crossing lines crowd their interiors without improving the arrangement."
+    },
+    "agreements": "Artist and critic reserve C0233/C0246/C0248/C0253; critic and artist differ about which of the near-repeated C0230/C0150 pair is stronger.",
+    "cross_half_resolution": [
+      "Prefer C0214 over C0246 stacked duet.",
+      "Prefer C0234 over C0250 vertical chain.",
+      "Prefer C0237 over C0221 horizontal empty annulus.",
+      "Prefer C0271 over C0255 star-plus-oval pair.",
+      "C0263/C0215 and C0268/C0220 coexist as useful visible changes in scale, edge entry and satellite spacing."
+    ],
+    "technical_issues": "No blocker reported in reviewed views; native inspection remained selective."
+  }
+}

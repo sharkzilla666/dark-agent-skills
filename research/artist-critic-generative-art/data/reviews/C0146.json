@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Large tilted rounded-square chamber pushes into the upper edge; broad dark and bright bands hold a clear off-center hierarchy.",
+    "nearest": "C0002",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Bold diamond-like rounded-square rings, cropped at top and right.",
+    "nearest": [
+      "C0002",
+      "C0015",
+      "C0035"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

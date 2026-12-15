@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Closely spaced broad arcs sweep from lower-left toward upper-right, with a large quiet upper-left interval and clean continuous lanes.",
+    "nearest": "C0100",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Clean cropped arcs but offers less than the intersecting structure in C0212.",
+    "nearest": "C0100",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

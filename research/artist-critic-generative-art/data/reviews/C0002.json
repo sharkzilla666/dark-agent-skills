@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Strong rounded-square chamber with graduated dark bands; prefer its firm inner hierarchy over C0018.",
+    "nearest": "C0018",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Rounded square concentric center; compare directly with C0018.",
+    "nearest": [
+      "A-V14",
+      "C0026",
+      "A-V05",
+      "C0006",
+      "C0018"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  }
+}

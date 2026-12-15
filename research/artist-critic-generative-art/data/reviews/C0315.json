@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "The two upper islands and fine lower basin closely repeat C0235's triangular court; the altered tilt and smaller lower center do not produce a stronger grouping.",
+    "nearest": "C0235",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Three eye locations and crossed ripples closely repeat incumbent; prefer C0235\u2019s more complete lower ring.",
+    "nearest": "C0235",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

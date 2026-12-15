@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Nested",
+    "reason": "The soft horizontal capsule repeats C0211's long central stadium while losing its clear dark slit and strong rim; prefer C0211's more decisive relief.",
+    "nearest": "C0211",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Simple broad rounded bar is restrained and materially convincing.",
+    "nearest": "C0211",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

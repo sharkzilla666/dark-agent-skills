@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Compact dark rounded-square core sits left of center inside substantial clean bands; its squared rhythm is appealing beside the softer oblique C0114.",
+    "nearest": "C0114",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Tight squared target and broad horizontal flow yield strong graphic focus.",
+    "nearest": "C0114",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

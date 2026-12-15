@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "The long diagonal capsule remains legible while small molten interruptions animate both ends; it offers a coherent turbulent counterpart to clean C0179.",
+    "nearest": "C0179",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Capsule is disrupted by a fine inner ring and irregular rippling edge.",
+    "nearest": "C0179",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

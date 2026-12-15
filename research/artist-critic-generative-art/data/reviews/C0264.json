@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Two soft wells dissolve into a busy quilt of similarly weighted highlights; C0152 holds the same lateral interaction with stronger ridge direction and a clearer primary center.",
+    "nearest": "C0152",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Twin glossy eyes joined by dark, flowing folds create a strong horizontal shape.",
+    "nearest": "C0152",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

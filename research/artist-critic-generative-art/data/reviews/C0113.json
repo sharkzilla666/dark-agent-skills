@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "A large diagonal target nearly fills the frame; broad polished steps and the off-center focus give a stronger close-up than the narrower C0065.",
+    "nearest": "C0065",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large cropped diagonal eye with strong rounded rings.",
+    "nearest": [
+      "C0065",
+      "C0005",
+      "C0010",
+      "C0054"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

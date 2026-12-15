@@ -1,0 +1,15 @@
+{
+  "id": "D03-C1",
+  "bank": "D03",
+  "stage": "development",
+  "channels": 1,
+  "composition": "centered",
+  "response_gain": 0.35,
+  "public_pattern": "Concentric",
+  "public_composition": "Centered",
+  "native_size": 4096,
+  "companion_size": 2048,
+  "input_path": "../inputs/D03.json",
+  "file_size_limit_bytes": 50000000,
+  "source_version": "anchors"
+}

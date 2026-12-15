@@ -1,0 +1,25 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Three descending small circles follow a broad upper sweep above a separate low basin; clear scale progression.",
+    "nearest": "C0060",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three small upper targets above a broad lower-left eye.",
+    "nearest": [
+      "C0001",
+      "C0049",
+      "C0032",
+      "C0061",
+      "C0028",
+      "C0060",
+      "C0044"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

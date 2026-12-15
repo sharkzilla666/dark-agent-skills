@@ -1,0 +1,23 @@
+{
+  "dominant_composition": "Three broad clover-like lobes joined by an elongated central weave.",
+  "strongest_feature": "Clear large lobes balance a concentrated intricate crossing.",
+  "weakness": "The central weave is heavy.",
+  "nearest_visual_neighbor": "V13",
+  "other_neighbor": "T03",
+  "decision": "retain",
+  "rationale": "The broad three-lobe rhythm and narrow central overlap create a clear additional arrangement. Strongest held-out image for me.",
+  "predicted_pattern": "Overlapping",
+  "assigned_traits": {
+    "Pattern": "Overlapping",
+    "Composition": "Full-frame"
+  },
+  "trait_match": true,
+  "metric_shortlist_development_neighbor": "V15",
+  "second_pass_evidence": "V15 distributes several unequal pockets; T06 organizes three generous lobes around a narrow central weave. V13 shares a readable broad-loop vocabulary, but T06 has a more concentrated clover-like rhythm. That difference remains clear without magnification.",
+  "native_4k_inspected": true,
+  "native_4k_path": "<RUN_ARCHIVE>/copper-cohort-20261215T002929Z/jobs/H01-C4/art-4096.png",
+  "critic_final": {
+    "decision": "retain",
+    "finding": "Three large intersecting loops with a strong central crossing; related to V13 and V15 but recognizably different."
+  }
+}

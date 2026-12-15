@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "An upright narrow stadium sits inside broad smooth shoulders, with a crisp dark central slit; its scale and ring-width contrast differ well from C0019's many even bands.",
+    "nearest": "C0019",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "A clear capsule but the simpler C0211 has more force and breathing room.",
+    "nearest": "C0019",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

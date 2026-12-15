@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Nested",
+    "nearest": "C0146",
+    "reason": "Direct previews show essentially the same high-right rounded basin, crop and large dark rim as C0146; the slightly smoother corners and small oval core do not strengthen the composition.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Similar diagonal nested form and framing; prefer C0146\u2019s bolder square center.",
+    "nearest": "C0146",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

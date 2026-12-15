@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "A tiny nearly horizontal capsule sits in a generous uninterrupted copper field with only a lower edge echo; concise and clearly resolved.",
+    "nearest": "C0115",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Isolated dark capsule has crisp clarity and a satisfying broad margin.",
+    "nearest": "C0115",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

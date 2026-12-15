@@ -1,0 +1,25 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Two elongated stacked basins closely echo C0046; local surface changes are not yet a stronger alternative.",
+    "nearest": "C0046",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two horizontal eyes and sweeping diagonal bands; upper eye is much smaller and less dense than C0046.",
+    "nearest": [
+      "C0025",
+      "C0106",
+      "C0090",
+      "C0007",
+      "C0104",
+      "C0046",
+      "C0078"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

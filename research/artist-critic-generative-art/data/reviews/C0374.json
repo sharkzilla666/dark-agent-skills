@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two strong round centers on a diagonal meet at a compact woven saddle, with an orderly ripple field around them; broader relief than C0054.",
+    "nearest": "C0054",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two linked elliptical targets and a softly stippled background make a distinct pair.",
+    "nearest": "C0054",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,23 @@
+{
+  "artist": {
+    "decision": "reject",
+    "pattern": "Overlapping",
+    "reason": "Repeats C0044's upper ellipse and lower fine cluster with heavier tangled crossings; keep C0044.",
+    "nearest": "C0044",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Upper-left eye, two lower-right centers and sweeping dark bands closely echo C0044; center separation and textures differ.",
+    "nearest": [
+      "C0044",
+      "C0102",
+      "C0106",
+      "C0087",
+      "C0108"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reject"
+}

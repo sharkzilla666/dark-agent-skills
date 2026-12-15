@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Cropped incoming rings retain a large clear sweep with broader lower ridges than C0005.",
+    "nearest": "C0005",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Cropped arcs over a bright diagonally patterned surface.",
+    "nearest": [
+      "C0001",
+      "C0061",
+      "C0032",
+      "C0059",
+      "C0053",
+      "C0005",
+      "C0069",
+      "C0021"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

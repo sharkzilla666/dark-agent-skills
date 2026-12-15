@@ -1,0 +1,74 @@
+{
+  "id": "C0244",
+  "batch": "B005",
+  "source_version": "034f997015f7375a",
+  "recipe": {
+    "regime": "04_tidal_front",
+    "seed": 2232236,
+    "recipe_version": "copper300-b004",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          0,
+          0
+        ],
+        "geometry": "front",
+        "aspect": 1.0,
+        "rotation": -0.8878567873417996,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.55,
+        "offset": 1.7,
+        "weight": 1.0,
+        "L": 2.1,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 2.2,
+          "floor": 0.3
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 2.5,
+          "secondary_hz": 3.0,
+          "phase": 1.2450110215537142,
+          "pulses": [
+            [
+              0.23129377807177148,
+              0.07142512571143461,
+              1.0
+            ],
+            [
+              0.8312937780717714,
+              0.124992693918544,
+              0.6270248639700193
+            ]
+          ],
+          "natural_hz": 2.75,
+          "damping": 0.4,
+          "gain": 0.46,
+          "delay_periods": 0.0,
+          "lowpass_hz": 3.0
+        }
+      }
+    ],
+    "intended_visual_role": "Centerless curved ridges with an open sweep, displaced shoulder or crossing front",
+    "composition_choices": {
+      "rhythm": "three_intervals",
+      "occupation": "spreading",
+      "layout": "open_sweep"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

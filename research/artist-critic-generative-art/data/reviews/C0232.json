@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Closely repeats C0168 diagonal molten pair; the diffuse upper chamber and broad blobs weaken the clearer earlier interlocking rhythm.",
+    "nearest": "C0168",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Deep diagonal eye and wrinkled linked form read as a muscular whole.",
+    "nearest": "C0168",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

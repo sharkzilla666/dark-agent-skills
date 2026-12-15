@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two stacked basins plus a cropped left source sustain a clear asymmetric three-part rhythm.",
+    "nearest": "C0016",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three centers of different sizes, one cropped at left.",
+    "nearest": [
+      "A-V13",
+      "C0016",
+      "A-V03",
+      "C0006"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

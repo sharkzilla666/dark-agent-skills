@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A soft diagonal central well sits between two crisp small satellites in a spacious horizontal field; the restrained scale and subtle halos distinguish it from C0188's broad interacting rings.",
+    "nearest": "C0188",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Blurred central oval between two sharply wound discs creates engaging scale contrast.",
+    "nearest": "C0188",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

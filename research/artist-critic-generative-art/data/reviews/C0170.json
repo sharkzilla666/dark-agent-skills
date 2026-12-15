@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Small firm upper knot is outweighed by faint detached lower and upper loops; the sparse layout lacks a resolved balance.",
+    "nearest": "C0042",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Tiny upper-left joined pair and large faint lower oval leave a wide open field.",
+    "nearest": [
+      "C0042",
+      "C0143"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

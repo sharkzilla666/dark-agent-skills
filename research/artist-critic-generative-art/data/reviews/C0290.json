@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "nearest": "C0242",
+    "reason": "The rounded square sits low-right beneath a broad upper fan; a pale ghostlike core and softly stepped walls give the compact form an airy counterweight.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Nested square is clean but comparable incumbent has a stronger contrasting center.",
+    "nearest": "C0242",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

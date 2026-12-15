@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "reject",
+    "pattern": "Overlapping",
+    "reason": "Repeats the cropped upper and left source arrangement of C0037 with a busier lower intersection; retain C0037.",
+    "nearest": "C0037",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Cropped dense crossings, including two visible upper and left centers.",
+    "nearest": [
+      "C0016",
+      "C0061",
+      "C0006",
+      "C0062",
+      "C0053",
+      "C0005",
+      "C0021",
+      "C0037"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reject"
+}

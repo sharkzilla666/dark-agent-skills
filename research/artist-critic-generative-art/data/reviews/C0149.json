@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Closely spaced diagonal streams descend from cropped upper-left activity, with clear long lanes and a lively tapered crossing.",
+    "nearest": "C0005",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Cropped diagonally streaming lines cut by a ribbed interruption at left.",
+    "nearest": [
+      "C0005",
+      "C0105"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

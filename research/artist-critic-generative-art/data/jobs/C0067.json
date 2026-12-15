@@ -1,0 +1,73 @@
+{
+  "id": "C0067",
+  "batch": "B002",
+  "source_version": "8090dd738bb10539",
+  "recipe": {
+    "regime": "03_elongated_racetrack",
+    "seed": 830573,
+    "recipe_version": "copper300-b002",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          0.2614945812300341,
+          0.11144767376365061
+        ],
+        "geometry": "capsule",
+        "aspect": 1.0,
+        "rotation": 1.0886118684857615,
+        "p": 3.4,
+        "length": 1.4,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 1.45,
+        "readout_phase": 0.35,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.656,
+          "floor": 0.05
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 1.0,
+          "secondary_hz": 2.25,
+          "phase": 0.9859063169809005,
+          "pulses": [
+            [
+              0.16076378427280927,
+              0.07377303695123319,
+              1.0
+            ],
+            [
+              0.6407637842728092,
+              0.11644030104084531,
+              0.44308907634567896
+            ]
+          ],
+          "natural_hz": 1.75,
+          "damping": 0.25,
+          "gain": 0.36,
+          "delay_periods": 0.0,
+          "lowpass_hz": 3.0
+        }
+      }
+    ],
+    "intended_visual_role": "Long enclosed channel with rounded ends",
+    "composition_choices": {
+      "rhythm": "unequal_pair",
+      "occupation": "compact"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

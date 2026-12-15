@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "reject",
+    "pattern": "Flowing",
+    "reason": "Uniform dark diagonal interference lacks the clean directional pacing of C0030.",
+    "nearest": "C0030",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Dense horizontal crossing strands with centers outside frame.",
+    "nearest": [
+      "A-V13",
+      "C0016",
+      "A-V12",
+      "C0030"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

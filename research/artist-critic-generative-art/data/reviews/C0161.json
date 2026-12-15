@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "A strong small oval sits low-right within widely spaced soft enclosing waves; the broad surrounding rhythm differs from C0129.",
+    "nearest": "C0129",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small dark center surrounded by soft concentric diagonal bands.",
+    "nearest": [
+      "C0129",
+      "C0131"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

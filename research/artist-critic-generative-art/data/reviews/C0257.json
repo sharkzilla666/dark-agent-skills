@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Nested",
+    "reason": "The low diagonal oval and sweeping outer arcs are close to C0081; C0241 supplies a more useful alternate center placement in this batch.",
+    "nearest": "C0081",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Wide oval with a luminous center cuts cleanly across the frame.",
+    "nearest": "C0081",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

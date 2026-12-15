@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "The merged oval chambers lose their centers in soft broken highlights; C0056 gives this broad diagonal interaction more readable local shapes.",
+    "nearest": "C0056",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Molten oval is cohesive but its middle details collapse into a relatively soft mass.",
+    "nearest": "C0056",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

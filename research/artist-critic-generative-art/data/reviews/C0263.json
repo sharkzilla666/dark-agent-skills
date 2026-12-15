@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A broad low diagonal ellipse, compact upper disk and tiny right satellite create an effective three-scale triangle; this adds more than a rotation of C0215's two-island arrangement.",
+    "nearest": "C0215",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three scales of eyes make a graceful diagonal progression across the frame.",
+    "nearest": "C0199",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

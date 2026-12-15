@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "nearest": "C0011",
+    "reason": "Four strongly cropped edge chambers open a wide calm central court; the nearly absent centers and long connecting arcs give a more spacious framing than C0011.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Peripheral ring fragments surround an unusually open center with a clear radial rhythm.",
+    "nearest": "C0011",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

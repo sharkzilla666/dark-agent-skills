@@ -1,0 +1,73 @@
+{
+  "id": "C0062",
+  "batch": "B002",
+  "source_version": "8090dd738bb10539",
+  "recipe": {
+    "regime": "14_bent_lamination",
+    "seed": 790978,
+    "recipe_version": "copper300-b002",
+    "warp": [
+      0.17,
+      0.15,
+      2.0,
+      4.998289568084387,
+      3.946610968239155
+    ],
+    "channels": [
+      {
+        "center": [
+          -0.8528624029362971,
+          -0.07159414541514691
+        ],
+        "geometry": "front",
+        "aspect": 2.5,
+        "rotation": 0.20085810530723447,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.22,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 1.5,
+        "readout_phase": 0.15,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.5,
+          "floor": 0.2
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 2.5,
+          "secondary_hz": 3.75,
+          "phase": 4.051763187293823,
+          "pulses": [
+            [
+              0.2066464344257814,
+              0.075196114836166,
+              1.0
+            ],
+            [
+              0.6866464344257813,
+              0.13491196331413294,
+              0.4716911494576793
+            ]
+          ],
+          "natural_hz": 2.75,
+          "damping": 0.4,
+          "gain": 0.28,
+          "delay_periods": 0.0,
+          "lowpass_hz": 3.75
+        }
+      }
+    ],
+    "intended_visual_role": "Bent directional copper strata with one quiet side",
+    "composition_choices": {
+      "rhythm": "unequal_pair",
+      "occupation": "compact"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

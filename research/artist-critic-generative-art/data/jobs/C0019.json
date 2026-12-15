@@ -1,0 +1,61 @@
+{
+  "id": "C0019",
+  "batch": "B001",
+  "source_version": "7fe09c23543c2cd2",
+  "recipe": {
+    "regime": "03_elongated_racetrack",
+    "seed": 450461,
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          0.28360649661915904,
+          -0.01916650921286761
+        ],
+        "geometry": "capsule",
+        "aspect": 1.0,
+        "rotation": 0.618250769048651,
+        "p": 3.4,
+        "length": 1.05,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 1.45,
+        "readout_phase": 0.15,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.8,
+          "floor": 0.05
+        },
+        "signal": {
+          "mode": "chirp",
+          "frequency_hz": 2.0,
+          "secondary_hz": 2.5,
+          "phase": 5.228196656089502,
+          "pulses": [],
+          "natural_hz": 2.25,
+          "damping": 0.25,
+          "gain": 0.36,
+          "delay_periods": 0.0,
+          "lowpass_hz": 3.75
+        }
+      }
+    ],
+    "intended_visual_role": "Long enclosed channel with rounded ends",
+    "composition_choices": {
+      "rhythm": "continuous",
+      "occupation": "middle"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

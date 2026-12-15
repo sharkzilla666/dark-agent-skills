@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "A high narrow enclosed eye draws long dark bands diagonally through the frame; the sharply pinched wake and side-to-side spacing make the off-center enclosure forceful.",
+    "nearest": "C0254",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Tiny diagonal eye emerges from a field of broad striped ridges.",
+    "nearest": "C0167",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "A broad flowing lane separates cropped left and right ridge masses; the asymmetric space is clear at full size and more open than peer C0357.",
+    "nearest": "C0229",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Interwoven arcs and cropped eye create a tightly framed architectural relief.",
+    "nearest": "C0229",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

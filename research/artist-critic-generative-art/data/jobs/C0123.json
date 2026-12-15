@@ -1,0 +1,157 @@
+{
+  "id": "C0123",
+  "batch": "B003",
+  "source_version": "707d3bc1820777d7",
+  "recipe": {
+    "regime": "11_peripheral_court",
+    "seed": 1274037,
+    "recipe_version": "copper300-b003",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          -0.3676846548385733,
+          -0.875961183270263
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.0,
+        "rotation": -1.9682117362851237,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.8,
+        "L": 2.15,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.59,
+          "floor": 0.015
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 5.0,
+          "secondary_hz": 6.25,
+          "phase": 1.6655247079864561,
+          "pulses": [
+            [
+              0.19802374292732325,
+              0.046625520563043456,
+              1.0
+            ],
+            [
+              0.7980237429273231,
+              0.107501911784746,
+              0.4730551031535219
+            ]
+          ],
+          "natural_hz": 4.75,
+          "damping": 0.35,
+          "gain": 0.42,
+          "delay_periods": 0.0,
+          "lowpass_hz": 8.0
+        }
+      },
+      {
+        "center": [
+          0.934345869370665,
+          0.17174922529658182
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.0,
+        "rotation": 0.1817882637148761,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1,
+        "L": 1.75,
+        "readout_phase": 0.2,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.59,
+          "floor": 0.015
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 5.0,
+          "secondary_hz": 5.5,
+          "phase": 4.034851078111017,
+          "pulses": [
+            [
+              0.3311849319699239,
+              0.085,
+              0.9706499264493407
+            ]
+          ],
+          "natural_hz": 5.75,
+          "damping": 0.25,
+          "gain": 0.48,
+          "delay_periods": 0.0,
+          "lowpass_hz": 6.5
+        }
+      },
+      {
+        "center": [
+          -0.6551580927811497,
+          0.6879446732574985
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.5,
+        "rotation": 2.331788263714876,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.55,
+        "L": 2.15,
+        "readout_phase": 0.35,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.59,
+          "floor": 0.015
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 4.25,
+          "secondary_hz": 5.5,
+          "phase": 1.2429764771806082,
+          "pulses": [
+            [
+              0.3501441191473439,
+              0.055,
+              1.0329025245686394
+            ]
+          ],
+          "natural_hz": 5.0,
+          "damping": 0.65,
+          "gain": 0.28,
+          "delay_periods": 0.0,
+          "lowpass_hz": 8.0
+        }
+      }
+    ],
+    "intended_visual_role": "Quiet central court bordered by separated active regions",
+    "composition_choices": {
+      "rhythm": "three_intervals",
+      "occupation": "spreading"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

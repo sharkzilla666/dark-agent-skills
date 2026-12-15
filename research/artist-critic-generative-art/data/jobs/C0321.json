@@ -1,0 +1,79 @@
+{
+  "id": "C0321",
+  "batch": "B006",
+  "source_version": "034f997015f7375a",
+  "recipe": {
+    "regime": "01_eccentric_basin",
+    "seed": 2841999,
+    "recipe_version": "copper300-b004",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          -0.42582275405596937,
+          -0.48525764510019775
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.5,
+        "rotation": -0.4376999001283814,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 1.5,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.738,
+          "floor": 0.12
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 1.0,
+          "secondary_hz": 3.0,
+          "phase": 0.8574458830826809,
+          "pulses": [
+            [
+              0.17107707610555367,
+              0.045,
+              0.6
+            ],
+            [
+              0.4410770761055537,
+              0.085,
+              1.0
+            ],
+            [
+              0.7910770761055537,
+              0.055,
+              0.35
+            ]
+          ],
+          "natural_hz": 0.75,
+          "damping": 0.4,
+          "gain": 0.46,
+          "delay_periods": 0.0,
+          "lowpass_hz": 2.5
+        }
+      }
+    ],
+    "intended_visual_role": "Displaced elongated basin with a broad quiet shoulder",
+    "composition_choices": {
+      "rhythm": "three_intervals",
+      "occupation": "compact",
+      "layout": "established"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

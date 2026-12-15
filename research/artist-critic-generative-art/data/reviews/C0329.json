@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A clipped left disk and two small distant islands anchor sweeping thin arcs around a broad empty center; the open orbital spacing is an appealing sparse variation.",
+    "nearest": "C0265",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three isolated small circles and broad crossing arcs give airy spatial tension.",
+    "nearest": "C0266",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

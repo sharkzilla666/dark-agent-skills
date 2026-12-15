@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two broad irregular molten chambers remain legible and give expressive rounded-versus-pinched shape contrast.",
+    "nearest": "C0079",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two stacked soft, irregular circular forms in sparse relief.",
+    "nearest": [
+      "C0053",
+      "C0081",
+      "C0054",
+      "C0092",
+      "C0076",
+      "C0108",
+      "C0079",
+      "C0015"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

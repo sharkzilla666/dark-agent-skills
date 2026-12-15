@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Soft round and irregular angular basins interact across a diagonal band; their differing contours give the broad luminous relief a distinct character.",
+    "nearest": "C0287",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Angular large island and smaller round eye stand out in a molten diagonal field.",
+    "nearest": "C0287",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

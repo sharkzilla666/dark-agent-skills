@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Small flattened upper target and large lower circular chamber are linked by long right-hand ridges; clear scale contrast distinguishes it from C0048's open upper oval.",
+    "nearest": "C0048",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Two stacked ring targets with an intersecting side strand closely echo C0048; prefer C0048 for its more open lower field.",
+    "nearest": [
+      "C0048",
+      "C0065",
+      "C0054"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

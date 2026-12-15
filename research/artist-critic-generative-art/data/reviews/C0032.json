@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Slender upper-left track, tiny satellite and faint broad crossings create a clear sparse asymmetric composition.",
+    "nearest": "C0001",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small diagonal capsule and separate dot framed by broad arcs.",
+    "nearest": [
+      "A-V18",
+      "C0001",
+      "A-V07",
+      "C0026"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

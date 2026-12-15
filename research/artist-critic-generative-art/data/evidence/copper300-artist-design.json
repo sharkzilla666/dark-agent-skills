@@ -1,0 +1,480 @@
+{
+  "schema": 1,
+  "status": "Artist design proposal for adaptive visual tests; numerical ranges are starting ranges, not validated aesthetic guarantees",
+  "active_brief": {
+    "target_total": 300,
+    "protected_anchors": 13,
+    "additional_accepts_needed": 287,
+    "family": "Full-square copper relief; recognizable grooves, warm quiet metal, and coherent directional light",
+    "output": "Native 2048 to 4096 pixels; artwork, intermediates and render records on authorized SSD only",
+    "authority": "Artist decides aesthetic disagreements; data integrity and technical defects remain separately reportable",
+    "publication": "None; preserve exact source, parameters, input/sample provenance and SeaDrop-compatible metadata",
+    "retired_constraints": [
+      "Historical 32-image study render limit",
+      "Historical no-source-change rule",
+      "Assumption that every composition must use circular distance and 1/3/6 centers",
+      "Assumption that mathematical novelty proves visible diversity"
+    ],
+    "selection": "Ordinary family resemblance is welcome. Compare close alternatives and retain the stronger; never promote reserves solely to fill a count. Protected 13 remain untouched."
+  },
+  "inspected_baseline": {
+    "run": "<RUN_ARCHIVE>/copper-cohort-20261215T002929Z",
+    "image": "comparison/artist-shortlist.png",
+    "anchors": [
+      "V03",
+      "V05",
+      "V07",
+      "V09",
+      "V12",
+      "V13",
+      "V14",
+      "V18",
+      "V22",
+      "T04",
+      "T06",
+      "T07",
+      "T08"
+    ],
+    "records": [
+      "copper-cohort-summary.json",
+      "copper-cohort-artist-development.json",
+      "copper-cohort-artist-heldout.json"
+    ],
+    "code": [
+      "copper_traits.py",
+      "copper_square.py",
+      "copper_channels.py",
+      "dynamics_base.py",
+      "signature_r01.py"
+    ],
+    "observed_strength": "V18/V07 establish quiet radial pacing; V05/T07 compact knots; V14/T04 asymmetric entry; V13/T06 broad readable lobes; V22 soft molten relief",
+    "observed_limit": "Most image silhouettes arise from identical circular radial maps, similar central layouts and periodic continuation. Texture and local groove changes can leave the same whole-image arrangement."
+  },
+  "implementation": {
+    "preserve": [
+      "Original copper base color, directional light and fine subordinate glints for first comparisons",
+      "No standalone atan2 canvas-origin height term",
+      "Periodic signal interpolation with explicit source timing",
+      "Exact parameter/source hashes and original anchors"
+    ],
+    "coordinate_units": "Existing X,Y domain approximately [-1.4286,1.4286]^2. Center/width/radius values below use those units; angles radians.",
+    "signal_units": "Existing 512 samples at 128 Hz, four-second periodic source. Normalized readout u spans one source period. Geometry scale L replaces existing 1.6 divisor.",
+    "bounded_sum": "Use height=0.17*sum(w_i*part_i)/sqrt(3*sum(w_i^2)); store weights. Keep fixed response scaling per recipe, without output-driven min/max or histogram fitting.",
+    "smooth_geometry": {
+      "ellipse": "Rotate local dx,dy by orientation phi; d=sqrt((q_x/a)^2+(q_y/b)^2+eps^2)-eps, eps=0.015. Start aspect a/b 1.35..2.5 with a*b=1.",
+      "superellipse": "d=((q_x^2+eps^2)^(p/2)+(q_y^2+eps^2)^(p/2))^(1/p)-2^(1/p)*eps, p=2.7..4.2, eps=0.035; apply anisotropy before norm. Smooth rounded-square wavefronts, not sharp diamonds.",
+      "capsule": "Distance to a finite line segment: t=clip(dot(P-A,B-A)/|B-A|^2,0,1), d=|P-(A+t*(B-A))|. The distance has a central medial locus; suppress response smoothly inside d<0.05 if the center becomes a bright seam. Segment length 0.45..1.4.",
+      "curved_front": "d=q_y + curvature*q_x^2 + offset; signed, no absolute-value cusp. Curvature 0.12..0.65, offset 1.2..2.2. Read u=d/L periodically; no need to clamp d to zero.",
+      "smooth_warp": "For a global smooth bend before distance evaluation, P'=(X+A*sin(k*Y+phase),Y+B*sin(k*X+phase2)); A/B 0..0.18, k 1.0..2.2. Keep Jacobian determinant positive everywhere; record minimum. Avoid vortex/angle discontinuities.",
+      "angular_perturbation": "Optional center-relative harmonic perturbation only: d'=d+amp*(1-exp(-(d/0.12)^2))*sin(m*atan2(q_y,q_x)+phase), m integer 2..5, amp 0.015..0.09. Radial fade removes the existing center-direction singularity. Never use noninteger angular frequency."
+    },
+    "signal_extensions": {
+      "filters": "Before the existing periodic oscillator, apply explicit fixed DFT lowpass exp(-(abs(f)/fc)^4), fc 2.5..9 Hz; or smooth bandpass centered 3..8 Hz, sigma 0.6..2.0 Hz. Record transfer function and source channels.",
+      "response": "Oscillator frequency 2.0..7.0 Hz, damping zeta 0.18..1.3, gain 0.22..0.65. Gain is an authored parameter, not normalization by observed output.",
+      "pulses": "Multiply synthetic source by one/two periodic Gaussian envelopes exp(-0.5*(wrapped_time_distance/width)^2), normalized phase width 0.035..0.15. Record synthesis honestly; avoid calling synthetic pulses real measurements.",
+      "coupling": "Create documented mixtures y_i=sum(M_ij*x_j) and delays through periodic Fourier phase. Use common, delayed, complementary-band or independent channels. Store M and exact delays; derived channels do not increase count of independently measured sources.",
+      "readout": "u=d/L+phase; L 1.15..2.5, phase 0..1. Optional monotone chirp u=(d+beta*d^2)/L with beta 0.06..0.25 for d>=0. Record derivatives and avoid local reversal.",
+      "envelopes": "Choose global soft envelope floor+(1-floor)*exp(-0.5*(d/sigma)^4), sigma 0.45..1.6, floor 0..0.35; or broad Gaussian annulus exp(-0.5*((d-r0)/width)^2), r0 0.4..1.2, width 0.15..0.4. Avoid abrupt mask edges.",
+      "broad_scale": "Optional second, lowpass response at 0.6..1.5 Hz, weight 0.15..0.35, adding slow heave beneath finer grooves. It must remain signal-derived."
+    },
+    "metadata": "New geometry may no longer fit historical Pattern=Concentric/Overlapping. Treat regime names as internal recipes. Record actual wavefront and relationship fields in provenance; public categorical traits require visual review and must never be guessed from a seed."
+  },
+  "regimes": [
+    {
+      "id": "01_eccentric_basin",
+      "channels": [
+        1,
+        2
+      ],
+      "geometry": "One displaced ellipse, optional low-amplitude co-centered second response",
+      "centers": "Main within x=-0.65..0.45,y=-0.55..0.55; avoid central tenth",
+      "parameters": {
+        "aspect": [
+          1.5,
+          2.4
+        ],
+        "L": [
+          1.4,
+          2.2
+        ],
+        "damping": [
+          0.35,
+          0.8
+        ],
+        "envelope_sigma": [
+          0.7,
+          1.15
+        ]
+      },
+      "signal": "Lowpass 3..5 Hz with two unequal broad source bursts",
+      "visible_goal": "Tilted elongated basin with a large quiet shoulder; distinct from the near-round anchor targets"
+    },
+    {
+      "id": "02_rounded_rectangular_basin",
+      "channels": [
+        1
+      ],
+      "geometry": "Superellipse p=3.0..4.2, aspect 1.0..1.7",
+      "centers": "Within 0.4 of canvas center, orientation 0.1..0.65",
+      "parameters": {
+        "L": [
+          1.6,
+          2.4
+        ],
+        "envelope_floor": [
+          0.08,
+          0.25
+        ]
+      },
+      "signal": "Lowpass 3..5 Hz; separated low/high amplitude intervals",
+      "visible_goal": "Rounded rectangular chambers and calm corner metal, retaining soft copper relief"
+    },
+    {
+      "id": "03_elongated_racetrack",
+      "channels": [
+        1,
+        2
+      ],
+      "geometry": "Capsule wavefront, segment length 0.75..1.4",
+      "centers": "Segment diagonal or near vertical, midpoint displaced 0.15..0.5",
+      "parameters": {
+        "L": [
+          1.45,
+          2.2
+        ],
+        "envelope_sigma": [
+          0.65,
+          1.0
+        ]
+      },
+      "signal": "Broad pulses with limited high-frequency tail; optional second weight 0.2",
+      "visible_goal": "Long interior channel enclosed by rounded ends, avoiding a circular-target silhouette"
+    },
+    {
+      "id": "04_tidal_front",
+      "channels": [
+        1,
+        2
+      ],
+      "geometry": "Signed curved fronts, curvature 0.15..0.55",
+      "centers": "No visible focal center; orientation -0.8..0.8",
+      "parameters": {
+        "L": [
+          1.3,
+          2.1
+        ],
+        "damping": [
+          0.4,
+          1.1
+        ]
+      },
+      "signal": "Two broad pulse groups separated by low activity; second front if used at 0.2..0.45 weight",
+      "visible_goal": "Flowing ridges traverse frame with one quiet strip; new centerless role beside edge-led anchors"
+    },
+    {
+      "id": "05_offshore_interference",
+      "channels": [
+        2,
+        3
+      ],
+      "geometry": "Circle/ellipse centers outside two adjacent edges",
+      "centers": "Primary (-1.8..-1.5,-0.5..0.6); secondary (-0.7..0.7,-1.9..-1.5)",
+      "parameters": {
+        "L": [
+          1.5,
+          2.4
+        ],
+        "relative_weight": [
+          0.4,
+          0.8
+        ]
+      },
+      "signal": "Complementary low/mid bands and unequal phase",
+      "visible_goal": "Crossing incoming wave fans without familiar central pocket knot"
+    },
+    {
+      "id": "06_equal_binary",
+      "channels": [
+        2
+      ],
+      "geometry": "Two circular or elliptical sources",
+      "centers": "Separation 1.0..1.7, pair rotated 0.2..1.2; midpoint within 0.3",
+      "parameters": {
+        "weight_ratio": [
+          0.8,
+          1.0
+        ],
+        "envelope_sigma": [
+          0.6,
+          1.0
+        ]
+      },
+      "signal": "Common source with delay 0.05..0.22 period, frequencies differ by at least 1 Hz",
+      "visible_goal": "Two legible basins joined by a deliberate narrow interference bridge"
+    },
+    {
+      "id": "07_primary_satellite",
+      "channels": [
+        2,
+        3
+      ],
+      "geometry": "Large ellipse plus compact circular satellite",
+      "centers": "Separation 0.85..1.4, satellite close to an edge",
+      "parameters": {
+        "satellite_weight": [
+          0.25,
+          0.5
+        ],
+        "primary_L": [
+          1.8,
+          2.5
+        ],
+        "satellite_L": [
+          0.85,
+          1.25
+        ]
+      },
+      "signal": "Primary lowpass 2.5..4 Hz; satellite bandpass 5..7 Hz",
+      "visible_goal": "Strong large-small hierarchy rather than equal pocket clutter"
+    },
+    {
+      "id": "08_opposed_saddle",
+      "channels": [
+        2
+      ],
+      "geometry": "Two wide elliptical fields across a diagonal",
+      "centers": "Separation 1.1..1.9, asymmetric offset",
+      "parameters": {
+        "weights": [
+          1,
+          -0.65
+        ],
+        "envelope_floor": [
+          0.15,
+          0.3
+        ],
+        "L": [
+          1.8,
+          2.3
+        ]
+      },
+      "signal": "Related lowpassed channels with polarity inversion, modest gain 0.25..0.4",
+      "visible_goal": "Broad saddle and cancellation corridor with crests on opposite sides"
+    },
+    {
+      "id": "09_open_triangle",
+      "channels": [
+        3
+      ],
+      "geometry": "Unequal triangle of circular/elliptical sources",
+      "centers": "Triangle side lengths 0.8..1.6, one vertex outside image; never equilateral",
+      "parameters": {
+        "weights": [
+          1,
+          0.65,
+          0.4
+        ],
+        "envelope_sigma": [
+          0.55,
+          0.95
+        ]
+      },
+      "signal": "Three complementary bands or independent signals",
+      "visible_goal": "Open three-part counterpoint with quiet interior, unlike centered clover"
+    },
+    {
+      "id": "10_diagonal_chain",
+      "channels": [
+        3,
+        4
+      ],
+      "geometry": "Centers on a gently bowed line",
+      "centers": "Chain spans 1.6..2.4, adjacent separation 0.55..0.85",
+      "parameters": {
+        "weights": [
+          0.5,
+          1,
+          0.65,
+          0.3
+        ],
+        "envelope_sigma": [
+          0.45,
+          0.75
+        ]
+      },
+      "signal": "Progressive exact delays 0.07..0.15 period; alternate wide/narrow bandwidth",
+      "visible_goal": "Beaded or braided diagonal with unequal knots and generous flanking copper"
+    },
+    {
+      "id": "11_peripheral_court",
+      "channels": [
+        3,
+        4
+      ],
+      "geometry": "Centers on irregular partial ring around empty center",
+      "centers": "Radius 0.95..1.45, one angular gap 100..170 degrees",
+      "parameters": {
+        "envelope_sigma": [
+          0.4,
+          0.7
+        ],
+        "envelope_floor": [
+          0,
+          0.08
+        ]
+      },
+      "signal": "Sparse pulse responses and unequal 0.45..1 weights",
+      "visible_goal": "Quiet central court bounded by separate active edge regions; avoid uniform wreath"
+    },
+    {
+      "id": "12_cross_scale_weave",
+      "channels": [
+        3,
+        4
+      ],
+      "geometry": "One broad off-center ellipse plus two/three much smaller sources",
+      "centers": "Broad field at edge; small fields occupy one diagonal half",
+      "parameters": {
+        "broad_L": [
+          2.0,
+          2.5
+        ],
+        "small_L": [
+          0.9,
+          1.3
+        ],
+        "small_weights": [
+          0.25,
+          0.5
+        ]
+      },
+      "signal": "Broad source lowpass 2.5 Hz; fine sources bandpass 5..8 Hz",
+      "visible_goal": "Large sweep remains readable through a localized fine weave, not all-over mesh"
+    },
+    {
+      "id": "13_annular_archipelago",
+      "channels": [
+        1,
+        2
+      ],
+      "geometry": "Ellipse or superellipse with broad annular envelope",
+      "centers": "Off-center 0.2..0.6",
+      "parameters": {
+        "annulus_radius": [
+          0.65,
+          1.15
+        ],
+        "annulus_width": [
+          0.18,
+          0.32
+        ],
+        "L": [
+          1.3,
+          2.0
+        ]
+      },
+      "signal": "Burst-pair source with unequal widths and slow radial chirp",
+      "visible_goal": "Active band encloses still copper and fades outward; avoids repeating V07 through changed wavefront and envelope"
+    },
+    {
+      "id": "14_bent_lamination",
+      "channels": [
+        1,
+        2,
+        3
+      ],
+      "geometry": "Global smooth warp plus long elliptical or curved fronts",
+      "centers": "Visible source far off axis or absent",
+      "parameters": {
+        "warp_amplitude": [
+          0.08,
+          0.18
+        ],
+        "warp_k": [
+          1.0,
+          2.0
+        ],
+        "aspect": [
+          1.8,
+          2.5
+        ]
+      },
+      "signal": "Low/mid band split with unequal sparse amplitudes",
+      "visible_goal": "Bent copper strata with a clear directional fold and quiet side"
+    },
+    {
+      "id": "15_molten_counterpoint",
+      "channels": [
+        2,
+        3
+      ],
+      "geometry": "Unequal overlapping ellipses with low-order smooth perturbation",
+      "centers": "Asymmetric separations 0.55..1.2",
+      "parameters": {
+        "damping": [
+          0.8,
+          1.3
+        ],
+        "lowpass_hz": [
+          2.5,
+          3.5
+        ],
+        "broad_scale_weight": [
+          0.2,
+          0.35
+        ]
+      },
+      "signal": "Slow-response heave beneath only a few stronger contour groups",
+      "visible_goal": "Broad molten depressions with controlled fine engraving, extending V22 without simply repeating its center"
+    },
+    {
+      "id": "16_forked_confluence",
+      "channels": [
+        3,
+        4
+      ],
+      "geometry": "Two elongated upstream capsule/ellipse fields meeting one rounded downstream field",
+      "centers": "Unequal Y topology, branch tips displaced toward distinct edges; junction off-center",
+      "parameters": {
+        "branch_aspect": [
+          1.7,
+          2.4
+        ],
+        "junction_weight": [
+          0.7,
+          1.0
+        ],
+        "branch_weights": [
+          0.35,
+          0.65
+        ]
+      },
+      "signal": "Related sources with unequal delay and band split; medium damping 0.35..0.7",
+      "visible_goal": "Directional fork and confluence rather than centered three-lobe flower"
+    }
+  ],
+  "adaptive_review": {
+    "first_comparison": "Sample each major new distance/topology at modest count; compare ordinary-view image to all 13 anchors before increasing supply. Render at least 2048 for accepted candidates and inspect targeted detail.",
+    "anti_repetition": [
+      "A rotated, translated or slightly resized existing silhouette is a close alternative, not automatically a new keeper.",
+      "For close pairs compare focal topology, relative scale, active-versus-quiet mass, groove rhythm and whole-frame direction; named visible differences matter more than seed or parameter distance.",
+      "Many images may share a regime if their visible arrangement and appeal justify retention. Regimes are exploration prompts, not quotas or rarity buckets.",
+      "If several attempts yield the same image role, change center graph, distance family, source envelope or relative scales before more random sampling.",
+      "All-over density can succeed through intentional large-scale rhythm; reject undirected black mesh that erases copper and pocket hierarchy.",
+      "Sparse work must contain a compelling shape or tension; blank area alone is not quality or diversity."
+    ],
+    "technical_visual_checks": [
+      "No visible atan2 seam, bright medial seam or numerical center spike",
+      "No abrupt envelope boundary",
+      "No excessive high-frequency aliasing at delivery resolution",
+      "No unintended repeated tile rings overwhelming composition"
+    ],
+    "decision_record": "ID, retain/reserve/reject, one visible reason, named nearest retained neighbor, and concise pair verdict when close. Keep technical findings separate.",
+    "stop_or_redirect": "Continue toward 287 new accepts, but redirect failing regimes rather than relaxing review or promoting weak reserves. Report any remaining shortfall honestly."
+  },
+  "workflow_motivation": {
+    "benefit": "The agent coordinates reusable recipes, provenance, comparison against the accumulated collection and explicit artist/critic decisions, removing repetitive render bookkeeping and neighbor assembly.",
+    "alternatives": "A standalone script can render the same mathematics and exports with the same fees and compute cost. Manual curation remains viable; web art tools may offer faster generic effects but do not automatically preserve this generator's source-to-image chain. Existing scheduled automation is sufficient for fixed batches; the intended added value here is adaptive visual selection and consistent decision records.",
+    "limits": "No demonstrated speed, price or safety improvement is claimed. Rendering, storage, review and generator maintenance remain real costs. Human aesthetic judgment and exact-text/publication approvals are not replaced."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A soft broad oval, crisp small rounded rectangle and tiny lower disk make a well-balanced three-scale grouping; the shape contrast distinguishes it from C0103.",
+    "nearest": "C0103",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Giant soft oval, rectangular fine island and tiny dot make a compelling scale hierarchy.",
+    "nearest": "C0103",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

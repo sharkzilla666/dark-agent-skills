@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Large round basin and fine upper-right satellite have strong dark-to-light scale contrast; prefer over C0066.",
+    "nearest": "C0066",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Large lower-left eye and small upper-right fine target repeat the main relation of C0007; new scale and angle.",
+    "nearest": [
+      "C0006",
+      "C0061",
+      "C0016",
+      "C0074",
+      "C0055",
+      "C0007",
+      "C0039",
+      "C0023"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

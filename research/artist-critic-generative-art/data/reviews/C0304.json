@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "nearest": "C0256",
+    "reason": "The large lower basin, top horizontal oval and narrow right loop substantially repeat C0256; the incumbent keeps its major capsule and lower center more separate.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Three intersecting fields closely echo incumbent; prefer C0304\u2019s clearer top eye if replacing C0256.",
+    "nearest": "C0256",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

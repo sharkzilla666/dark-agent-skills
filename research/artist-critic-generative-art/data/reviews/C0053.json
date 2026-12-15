@@ -1,0 +1,27 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Sparse crossing edge sweeps leave a broad open field and strong asymmetry.",
+    "nearest": "C0005",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Very sparse broad arcs and central crossing, distinct from dense C0005.",
+    "nearest": [
+      "C0001",
+      "C0049",
+      "C0032",
+      "C0074",
+      "C0005",
+      "C0069",
+      "C0021",
+      "C0037",
+      "C0042"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

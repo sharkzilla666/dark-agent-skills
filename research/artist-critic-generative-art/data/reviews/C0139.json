@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Large cropped right chambers and two small lower circles frame a broad quiet middle; the edge-led arrangement differs from C0075's central open oval.",
+    "nearest": "C0075",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Open central field framed by cropped targets along right and lower edges.",
+    "nearest": [
+      "C0075",
+      "C0061",
+      "C0107"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

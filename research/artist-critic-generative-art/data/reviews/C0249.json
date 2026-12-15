@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two deep circular wells and a strongly cropped left island form a convincing triangular field; varied ring widths and the edge cut add useful tension.",
+    "nearest": "C0105",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three cropped fields interact through sharply textured interference.",
+    "nearest": "C0105",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

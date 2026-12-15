@@ -1,0 +1,175 @@
+{
+  "id": "C0362",
+  "batch": "B007",
+  "source_version": "034f997015f7375a",
+  "recipe": {
+    "regime": "10_diagonal_chain",
+    "seed": 3166678,
+    "recipe_version": "copper300-b004",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          -0.7461642398387996,
+          0.3555494900039038
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.0,
+        "rotation": -0.3835229902334104,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.5,
+        "L": 2.0,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.649,
+          "floor": 0.025
+        },
+        "signal": {
+          "mode": "sustained",
+          "frequency_hz": 5.0,
+          "secondary_hz": 6.25,
+          "phase": 2.5556338320922136,
+          "pulses": [],
+          "natural_hz": 5.25,
+          "damping": 0.4,
+          "gain": 0.36,
+          "delay_periods": 0.0,
+          "lowpass_hz": 5.0,
+          "source_group": "shared_main"
+        }
+      },
+      {
+        "center": [
+          -0.27686984378722657,
+          0.048756432985676806
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.5,
+        "rotation": -0.3835229902334104,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1,
+        "L": 2.0,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.649,
+          "floor": 0.025
+        },
+        "signal": {
+          "mode": "sustained",
+          "frequency_hz": 5.0,
+          "secondary_hz": 6.25,
+          "phase": 2.5556338320922136,
+          "pulses": [],
+          "natural_hz": 5.25,
+          "damping": 0.25,
+          "gain": 0.36,
+          "delay_periods": 0.07,
+          "lowpass_hz": 5.0,
+          "source_group": "shared_main"
+        }
+      },
+      {
+        "center": [
+          0.23317382554158875,
+          -0.1570479775054448
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.0,
+        "rotation": -0.3835229902334104,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.65,
+        "L": 1.6,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.649,
+          "floor": 0.025
+        },
+        "signal": {
+          "mode": "sustained",
+          "frequency_hz": 5.0,
+          "secondary_hz": 6.25,
+          "phase": 2.5556338320922136,
+          "pulses": [],
+          "natural_hz": 5.25,
+          "damping": 0.65,
+          "gain": 0.36,
+          "delay_periods": 0.22,
+          "lowpass_hz": 5.0,
+          "source_group": "shared_main"
+        }
+      },
+      {
+        "center": [
+          0.7839667681476462,
+          -0.261863741469461
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.5,
+        "rotation": -0.3835229902334104,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.3,
+        "L": 2.0,
+        "readout_phase": 0.15,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.649,
+          "floor": 0.025
+        },
+        "signal": {
+          "mode": "sustained",
+          "frequency_hz": 5.0,
+          "secondary_hz": 6.25,
+          "phase": 2.5556338320922136,
+          "pulses": [],
+          "natural_hz": 5.25,
+          "damping": 0.25,
+          "gain": 0.36,
+          "delay_periods": 0.21000000000000002,
+          "lowpass_hz": 5.0,
+          "source_group": "shared_main"
+        }
+      }
+    ],
+    "intended_visual_role": "Unequal knots arranged as a bowed chain, elbow or separated groups",
+    "composition_choices": {
+      "rhythm": "continuous",
+      "occupation": "spreading",
+      "layout": "bowed_chain"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

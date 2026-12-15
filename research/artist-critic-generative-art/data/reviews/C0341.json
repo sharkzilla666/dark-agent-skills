@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "nearest": "C0053",
+    "reason": "A bold cropped upper-left eye sends wide arcs toward a steep fine crossing band; the large quiet lower-right interval gives the junction room to breathe.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Cropped broad arcs crossed by fine filaments have strong visual movement.",
+    "nearest": "C0053",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

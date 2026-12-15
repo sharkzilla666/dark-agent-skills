@@ -1,0 +1,15 @@
+{
+  "id": "D02-C4",
+  "bank": "D02",
+  "stage": "development",
+  "channels": 6,
+  "composition": "centered",
+  "response_gain": 0.35,
+  "public_pattern": "Woven",
+  "public_composition": "Distributed",
+  "native_size": 4096,
+  "companion_size": 2048,
+  "input_path": "../inputs/D02.json",
+  "file_size_limit_bytes": 50000000,
+  "source_version": "anchors"
+}

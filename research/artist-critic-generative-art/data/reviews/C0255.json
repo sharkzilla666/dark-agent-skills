@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "The star chamber and lower oval make an engaging pair, but C0271 gives the same idea a sharper star, clearer lower well and more open surrounding paths.",
+    "nearest": "C0271",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Star-like hollow sits above a second crumpled eye in a continuous molten shape.",
+    "nearest": "C0111",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

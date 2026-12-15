@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Large open lower-left oval supports a small diamond-like upper target and isolated right satellite; three sharply different scales make a clear composition.",
+    "nearest": "C0023",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large low oval with a pointed small upper target and tiny side target.",
+    "nearest": [
+      "C0023",
+      "C0046",
+      "C0006"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,481 @@
+{
+  "scope": "Independent visual review of all 64 candidates C0209\u2013C0272 using B005 overview, nearest and family sheets, with supplied accepted nominees and batch peers visible. Sheet-level visual review; no exhaustive native-resolution or pixel certification, no source or render modifications. Neighbor IDs identify visible comparators, not asserted mathematically closest matches. No technical issues observed at sheet scale.",
+  "decisions": {
+    "C0209": {
+      "decision": "retain",
+      "reason": "Small luminous eye and spacious sweeping arc hold tension.",
+      "nearest": "C0129",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0210": {
+      "decision": "retain",
+      "reason": "Diagonal rectangular rings press confidently against the frame.",
+      "nearest": "C0002",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0211": {
+      "decision": "retain",
+      "reason": "Broad, simple capsule has a strong dark slot and clean mass.",
+      "nearest": "C0019",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0212": {
+      "decision": "retain",
+      "reason": "Cropping and intersecting vertical seam make the arcs feel architectural.",
+      "nearest": "C0100",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0213": {
+      "decision": "reserve",
+      "reason": "Lively interference but the crowded cropped arcs compete for focus.",
+      "nearest": "C0021",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0214": {
+      "decision": "retain",
+      "reason": "Two clean circular centers meet at a legible pinched bridge.",
+      "nearest": "C0054",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0215": {
+      "decision": "retain",
+      "reason": "Tiny dense island touches the larger soft elliptical field beautifully.",
+      "nearest": "C0023",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0216": {
+      "decision": "retain",
+      "reason": "Paired molten eyes and their irregular bridge create a cohesive diagonal.",
+      "nearest": "C0152",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0217": {
+      "decision": "reserve",
+      "reason": "Three cropped ring fields have energy but the lower eye feels incidental.",
+      "nearest": "C0089",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0218": {
+      "decision": "retain",
+      "reason": "Dark overlapping ellipses gather into a dramatic low sweeping cluster.",
+      "nearest": "C0183",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0219": {
+      "decision": "retain",
+      "reason": "Top pair, faint lower island and tiny dot provide an airy asymmetry.",
+      "nearest": "C0059",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0220": {
+      "decision": "retain",
+      "reason": "Broad cropped wave against two tiny interacting circles gives strong scale contrast.",
+      "nearest": "C0044",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0221": {
+      "decision": "retain",
+      "reason": "Broad hollow rectangular center and off-frame sweep are assured.",
+      "nearest": "C0061",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0222": {
+      "decision": "retain",
+      "reason": "Tiny tilted eye in a broad diagonal corridor is quietly compelling.",
+      "nearest": "C0190",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0223": {
+      "decision": "retain",
+      "reason": "Star, diamond and side loop produce a lively uneven constellation.",
+      "nearest": "C0172",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0224": {
+      "decision": "retain",
+      "reason": "Long narrow left loop locks against the dominant round right eye.",
+      "nearest": "C0016",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0225": {
+      "decision": "reserve",
+      "reason": "Soft single eye and broad arc are pleasant but less arresting than nearby sparse entries.",
+      "nearest": "C0001",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0226": {
+      "decision": "retain",
+      "reason": "Small squared core against open copper and edge bands has good spatial rhythm.",
+      "nearest": "C0162",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0227": {
+      "decision": "retain",
+      "reason": "Isolated dark capsule has crisp clarity and a satisfying broad margin.",
+      "nearest": "C0115",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0228": {
+      "decision": "reserve",
+      "reason": "Clean cropped arcs but offers less than the intersecting structure in C0212.",
+      "nearest": "C0100",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0229": {
+      "decision": "reserve",
+      "reason": "Dense cut-off bands and secondary left disturbance feel crowded.",
+      "nearest": "C0117",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0230": {
+      "decision": "reject",
+      "reason": "Nearly repeats the same diagonal touching double-ellipse layout; incumbent is cleaner and stronger.",
+      "nearest": "C0150",
+      "duplicate_concern": true,
+      "technical_issue": null
+    },
+    "C0231": {
+      "decision": "retain",
+      "reason": "A large glossy oval and fine tiny satellite create effective scale contrast.",
+      "nearest": "C0103",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0232": {
+      "decision": "retain",
+      "reason": "Deep diagonal eye and wrinkled linked form read as a muscular whole.",
+      "nearest": "C0168",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0233": {
+      "decision": "reserve",
+      "reason": "Similar three-island crop; softer left and smaller right center are less decisive than incumbent.",
+      "nearest": "C0201",
+      "duplicate_concern": true,
+      "technical_issue": null
+    },
+    "C0234": {
+      "decision": "retain",
+      "reason": "Vertical offset pair with an intricate overlapping upper ellipse reads distinctly.",
+      "nearest": "C0074",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0235": {
+      "decision": "reserve",
+      "reason": "Same three peripheral islands and empty central field, with subtler spacing differences.",
+      "nearest": "C0155",
+      "duplicate_concern": true,
+      "technical_issue": null
+    },
+    "C0236": {
+      "decision": "retain",
+      "reason": "Two fine satellites flank a huge upright field, a striking vertical composition.",
+      "nearest": "C0044",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0237": {
+      "decision": "retain",
+      "reason": "Dark horizontal field around an open rounded rectangle is confident and controlled.",
+      "nearest": "C0013",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0238": {
+      "decision": "retain",
+      "reason": "Soft large eye and compact hard-edged neighbor balance across the diagonal.",
+      "nearest": "C0190",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0239": {
+      "decision": "retain",
+      "reason": "Single distorted star enclosed in molten rounded rings feels cohesive.",
+      "nearest": "C0172",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0240": {
+      "decision": "retain",
+      "reason": "Three contrasting forms form an engaging elbow around the dominant circle.",
+      "nearest": "C0048",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0241": {
+      "decision": "retain",
+      "reason": "Low centered eye and large simple nested arcs are bold and readable.",
+      "nearest": "C0081",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0242": {
+      "decision": "retain",
+      "reason": "Tight squared target and broad horizontal flow yield strong graphic focus.",
+      "nearest": "C0114",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0243": {
+      "decision": "retain",
+      "reason": "Capsule is disrupted by a fine inner ring and irregular rippling edge.",
+      "nearest": "C0179",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0244": {
+      "decision": "retain",
+      "reason": "Enlarged concentric bends sweep out of frame with a strong directional turn.",
+      "nearest": "C0180",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0245": {
+      "decision": "retain",
+      "reason": "Crowded vertical bands have an expressive dark pinch and soft interference.",
+      "nearest": "C0117",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0246": {
+      "decision": "reserve",
+      "reason": "Two stacked circular centers are orderly but C0214 has a clearer bridge and stronger rhythm.",
+      "nearest": "C0054",
+      "duplicate_concern": true,
+      "technical_issue": null
+    },
+    "C0247": {
+      "decision": "retain",
+      "reason": "Giant soft oval, rectangular fine island and tiny dot make a compelling scale hierarchy.",
+      "nearest": "C0103",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0248": {
+      "decision": "reserve",
+      "reason": "Molten oval is cohesive but its middle details collapse into a relatively soft mass.",
+      "nearest": "C0056",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0249": {
+      "decision": "retain",
+      "reason": "Three cropped fields interact through sharply textured interference.",
+      "nearest": "C0105",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0250": {
+      "decision": "retain",
+      "reason": "Tall dense double mass has a vivid woven waist and diagonal pressure.",
+      "nearest": "C0074",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0251": {
+      "decision": "retain",
+      "reason": "Four widely spaced islands across a quiet surface have an appealing lightness.",
+      "nearest": "C0011",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0252": {
+      "decision": "retain",
+      "reason": "Three fine satellites ride a large high-contrast diagonal oval.",
+      "nearest": "C0044",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0253": {
+      "decision": "reserve",
+      "reason": "Very close diagonal pill of nested lines; blank center is calmer but incumbent has richer focus.",
+      "nearest": "C0157",
+      "duplicate_concern": true,
+      "technical_issue": null
+    },
+    "C0254": {
+      "decision": "retain",
+      "reason": "Long banded flow hooks tightly into a little eye at the lower left.",
+      "nearest": "C0062",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0255": {
+      "decision": "retain",
+      "reason": "Star-like hollow sits above a second crumpled eye in a continuous molten shape.",
+      "nearest": "C0111",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0256": {
+      "decision": "retain",
+      "reason": "Horizontal capsule and circular lower field intersect in a lively angular scaffold.",
+      "nearest": "C0144",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0257": {
+      "decision": "retain",
+      "reason": "Wide oval with a luminous center cuts cleanly across the frame.",
+      "nearest": "C0081",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0258": {
+      "decision": "retain",
+      "reason": "Soft blocky rings and off-center pale core make an unusually quiet crop.",
+      "nearest": "C0162",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0259": {
+      "decision": "reserve",
+      "reason": "A clear capsule but the simpler C0211 has more force and breathing room.",
+      "nearest": "C0019",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0260": {
+      "decision": "reserve",
+      "reason": "Smooth cropping and sparse bends feel less resolved than C0244.",
+      "nearest": "C0180",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0261": {
+      "decision": "retain",
+      "reason": "Extremely fine bands fold into a large shadowed corner, creating dense texture.",
+      "nearest": "C0117",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0262": {
+      "decision": "retain",
+      "reason": "Overlapped vertical ovals contain a distinctive woven central knot.",
+      "nearest": "C0054",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0263": {
+      "decision": "retain",
+      "reason": "Three scales of eyes make a graceful diagonal progression across the frame.",
+      "nearest": "C0199",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0264": {
+      "decision": "retain",
+      "reason": "Twin glossy eyes joined by dark, flowing folds create a strong horizontal shape.",
+      "nearest": "C0152",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0265": {
+      "decision": "retain",
+      "reason": "Sparse small circles and a cropped large corner field define an airy diagonal.",
+      "nearest": "C0121",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0266": {
+      "decision": "retain",
+      "reason": "Two touching tiny rings sit in a spacious field with faint long arcs.",
+      "nearest": "C0042",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0267": {
+      "decision": "retain",
+      "reason": "Three large centers make a balanced triangular rhythm with varied textures.",
+      "nearest": "C0091",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0268": {
+      "decision": "retain",
+      "reason": "Large cropped eye and two detached fine circles make a forceful asymmetric arrangement.",
+      "nearest": "C0044",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0269": {
+      "decision": "retain",
+      "reason": "Compact dark ellipse surrounded by soft halos has a quiet, centered presence.",
+      "nearest": "C0205",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0270": {
+      "decision": "retain",
+      "reason": "Oversized soft eye cropped at the top gives broad, luminous negative space.",
+      "nearest": "C0065",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0271": {
+      "decision": "retain",
+      "reason": "Bright four-point star and lower oval stand out in a rippling molten surround.",
+      "nearest": "C0015",
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0272": {
+      "decision": "retain",
+      "reason": "Strong capsule at top and round center below intersect with a fine right-hand loop.",
+      "nearest": "C0144",
+      "duplicate_concern": false,
+      "technical_issue": null
+    }
+  },
+  "preferred_close_pairs": [
+    {
+      "prefer": "C0150",
+      "over": "C0230",
+      "reason": "Same touching diagonal pair; incumbent cleaner."
+    },
+    {
+      "prefer": "C0201",
+      "over": "C0233",
+      "reason": "Similar three-island arrangement, incumbent clearer."
+    },
+    {
+      "prefer": "C0155",
+      "over": "C0235",
+      "reason": "Similar peripheral three-island composition; incumbent has stronger tonal separation."
+    },
+    {
+      "prefer": "C0157",
+      "over": "C0253",
+      "reason": "Near-identical diagonal nested pill; incumbent has a more engaging core."
+    },
+    {
+      "prefer": "C0214",
+      "over": "C0246",
+      "reason": "The former has a clearer waist and stronger balance."
+    }
+  ],
+  "focused_advice": "Preserve the large-to-tiny scale contrasts and open fields alongside dense woven structures. Ordinary family resemblance is welcome; resolve unusually close repeated layouts by visual strength rather than a distance threshold. C0212, C0222, C0240, C0247, C0254 and C0266 are particularly useful for their clear spacing or direction. Protected owner selections remain immutable; artist has final aesthetic discretion."
+}

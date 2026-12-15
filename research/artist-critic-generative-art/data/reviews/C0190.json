@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two small unequal centers float inside a large cropped sweep; generous quiet copper and broad edge ridges give a restrained alternative to C0046.",
+    "nearest": "C0046",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two separated soft eyes under an upper arc and above a lower sweep.",
+    "nearest": [
+      "C0046",
+      "C0050"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

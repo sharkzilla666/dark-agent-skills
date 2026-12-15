@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Broad winding fan joins two fine round centers along the right edge; strong sweeping direction and contrasting ridge densities distinguish it from C0220.",
+    "nearest": "C0220",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Fine ring satellites interact with thick left-entering arcs in an energetic composition.",
+    "nearest": "C0220",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

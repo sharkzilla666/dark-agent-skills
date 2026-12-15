@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Same diagonal pair as C0150, but complete smooth interiors and a shorter clear connecting bridge strengthen both centers; replace C0150.",
+    "nearest": "C0150",
+    "replaces": "C0150"
+  },
+  "critic": {
+    "decision": "reject",
+    "reason": "Nearly repeats the same diagonal touching double-ellipse layout; incumbent is cleaner and stronger.",
+    "nearest": "C0150",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

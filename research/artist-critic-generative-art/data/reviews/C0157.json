@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Dense diagonal oval bands fill the frame around a softly lit small center; the long axis and cropped ring field are coherent.",
+    "nearest": "C0061",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Diagonal concentric rounded rectangle with dark outer stripes and a small eye.",
+    "nearest": [
+      "C0061",
+      "C0002"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

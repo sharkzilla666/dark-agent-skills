@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two close horizontal eyes share a rounded saddle amid broad diagonal ridges; the balanced pair is distinct from C0056's unequal open chambers.",
+    "nearest": "C0056",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two soft horizontal eyes touch through a bright broken central seam.",
+    "nearest": [
+      "C0056",
+      "C0047"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

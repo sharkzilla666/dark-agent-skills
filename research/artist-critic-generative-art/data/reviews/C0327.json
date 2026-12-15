@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A huge upright capsule enters from the top while a small sharp capsule clips the lower edge; the strong scale difference and faint crossing halos give the composition tension.",
+    "nearest": "C0215",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Long vertical bar and miniature capsule at edge make strong cross-scale geometry.",
+    "nearest": "C0214",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

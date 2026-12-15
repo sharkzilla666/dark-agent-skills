@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "nearest": "C0003",
+    "reason": "A short dark slit sits inside thick enclosing oval-rectangular rings; the compact near-horizontal body and alternating broad channels have a strong sculptural rhythm.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Central narrow dark bar adds focus to the broader nested rounded rectangle.",
+    "nearest": "C0003",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

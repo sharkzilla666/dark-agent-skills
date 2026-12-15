@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "reject",
+    "pattern": "Nested",
+    "reason": "A nearly blank field and faint cropped contour do not provide a sufficiently resolved focal structure.",
+    "nearest": "C0032",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Extremely faint arcs leave nearly the entire field unarticulated; aesthetic concern rather than confirmed technical failure.",
+    "nearest": [
+      "C0032",
+      "C0097",
+      "C0037",
+      "C0084",
+      "C0006",
+      "C0099",
+      "C0061",
+      "C0109"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reject"
+}

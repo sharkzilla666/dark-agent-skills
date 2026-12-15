@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two vertically separated fine disks graze the right side of a much broader cropped basin, preserving breathing space and scale contrast.",
+    "nearest": "C0124",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two small fine circles aligned at right of a cropped upper-left broad oval; more open than C0124.",
+    "nearest": [
+      "C0124",
+      "C0089"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

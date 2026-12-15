@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "nearest": "C0162",
+    "reason": "A rounded square floats high-right in a broad quiet basin; soft heavy shoulders and cornerward placement create an appealing compact focus.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Soft stepped square, tilted and cropped, makes a calm sculptural corner.",
+    "nearest": "C0242",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

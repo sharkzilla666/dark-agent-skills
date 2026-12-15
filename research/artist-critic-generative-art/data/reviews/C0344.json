@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "nearest": "C0184",
+    "reason": "The horizontal double eye and molten connecting bridge closely revisit C0184 and C0335; its simpler soft surroundings do not make the pair more convincing.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Same two-eyed horizontal grouping; prefer the cleaner, more deliberate C0344 if replacing unprotected C0184.",
+    "nearest": "C0184",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

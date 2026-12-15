@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A long dark left eye presses into a pale upper-right chamber through an irregular bright seam; the stretched silhouette and clear directional ridges keep the soft interaction legible.",
+    "nearest": "C0015",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Strong dark oval with molten interference across its right half has character.",
+    "nearest": "C0134",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

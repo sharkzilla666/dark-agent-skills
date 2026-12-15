@@ -1,0 +1,27 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Cleaner two-center fine cluster improves the broad upper ellipse composition; replace the unprotected C0028 crowded three-center variant.",
+    "nearest": "C0028",
+    "replaces": "C0028"
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Large upper-left oval and two lower-right centers closely repeat C0028; texture and precise positions differ.",
+    "nearest": [
+      "C0016",
+      "C0062",
+      "C0006",
+      "C0061",
+      "C0028",
+      "C0060",
+      "C0076",
+      "C0045",
+      "C0059"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

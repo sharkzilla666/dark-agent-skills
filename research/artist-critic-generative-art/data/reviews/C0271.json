@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A sharply readable four-point star sits above a smooth oval basin amid open molten paths; the clear hierarchy and varied chamber shapes make this the stronger star-pair variant.",
+    "nearest": "C0255",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Bright four-point star and lower oval stand out in a rippling molten surround.",
+    "nearest": "C0015",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

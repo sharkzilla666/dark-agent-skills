@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Three unequal lobes organize a dense weave; stronger triangular circulation than a uniform mesh.",
+    "nearest": "C0009",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three crowded centers with a cropped left oval and upper eye.",
+    "nearest": [
+      "A-V13",
+      "C0006",
+      "A-V12",
+      "C0030"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

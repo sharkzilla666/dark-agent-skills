@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "nearest": "C0188",
+    "reason": "A tall liquid oval is bracketed by fine circular satellites at the top and bottom; its vertical scale contrast and soft reflective interior produce an elegant hovering group.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large vertical oval with fine rings at both ends creates dramatic scale tension.",
+    "nearest": "C0188",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

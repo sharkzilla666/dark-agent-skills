@@ -1,0 +1,118 @@
+{
+  "signature": "cda6a9bd1f1ed942",
+  "removals": [],
+  "pattern_updates": {},
+  "decision": "Retain the complete audited selection of 300: all 13 protected owner originals and 287 new works. No replacement or reserve promotion is warranted by this audit.",
+  "review_scope": {
+    "primary_artist": {
+      "family_sheets": [
+        "families-1.png",
+        "families-2.png",
+        "families-3.png",
+        "families-4.png",
+        "families-5.png",
+        "families-6.png",
+        "families-7.png"
+      ],
+      "family_images": 168,
+      "pair_sheets": [
+        "pairs-1.png",
+        "pairs-2.png",
+        "pairs-3.png",
+        "pairs-4.png",
+        "pairs-5.png"
+      ],
+      "nominated_pairs": 60,
+      "native_art_opened": [
+        "C0136",
+        "C0262",
+        "C0366",
+        "C0334"
+      ]
+    },
+    "artist_helper": {
+      "family_sheets": [
+        "families-8.png",
+        "families-9.png",
+        "families-10.png",
+        "families-11.png",
+        "families-12.png",
+        "families-13.png"
+      ],
+      "family_images": 132,
+      "pair_sheets": [
+        "pairs-6.png",
+        "pairs-7.png",
+        "pairs-8.png",
+        "pairs-9.png",
+        "pairs-10.png"
+      ],
+      "nominated_pairs": 59,
+      "native_art_opened": [
+        "C0366",
+        "C0334",
+        "C0048",
+        "C0144"
+      ]
+    },
+    "combined_artist_coverage": {
+      "selected_images": 300,
+      "family_sheets": 13,
+      "nominated_pairs": 119,
+      "pair_sheets": 10,
+      "unique_native_source_images_opened": 6,
+      "protected_originals": 13,
+      "coverage_validated_against": "comparison/audit-cda6a9bd1f1ed942/audit.json family_gallery_order and pairs; exact coverage, no missing selected IDs"
+    },
+    "independent_critic": "Independently reviewed all 300 thumbnails in 13 family sheets and all 119 nominated comparisons in 10 pair sheets, then the ledger.",
+    "limitations": "Whole-selection thumbnail and nominated-pair audit with selected native source views. Not an exhaustive comparison of all 44,850 pairs, pixel certification, universal novelty claim or copyright review. Source artwork and ledger were not changed."
+  },
+  "critic_reconciliation": {
+    "critic_record": "Experiments/data-signature/copper300-audit-critic.json",
+    "independent_critic_recommended_removals": [],
+    "independent_critic_pattern_flags": [],
+    "final_artist_response": "Agree. No overlooked essentially repeated weaker composition, clear rendering failure or clear broad Pattern-label error was established. Ordinary family resemblance and minor variation are expected. Metric proximity alone did not warrant removal.",
+    "known_prior_disagreements": [
+      {
+        "ids": [
+          "C0019",
+          "C0163"
+        ],
+        "resolution": "Retain both. Clean racetrack versus locally buckled ends is a documented prior taste disagreement; no new defect overturns the artist decision."
+      },
+      {
+        "ids": [
+          "C0048",
+          "C0144"
+        ],
+        "resolution": "Retain both. Helper native inspection substantiates open upper oval/large sparse lower field versus flattened target/more occupied lower chamber and upright side strand."
+      },
+      {
+        "ids": [
+          "C0366"
+        ],
+        "resolution": "Preserve Nested. The small eye within traversing ridges permits a Flowing reading, but this exact ambiguity was explicitly resolved in B007 final. Current review adds no evidence to reopen that judgment."
+      }
+    ],
+    "additional_close_pair": [
+      {
+        "ids": [
+          "C0136",
+          "C0262"
+        ],
+        "resolution": "Retain both. Native views distinguish the compact repeated ladder from the wider scalloped bridge and quieter lower basin."
+      }
+    ]
+  },
+  "documentation_note": {
+    "id": "C0366",
+    "issue": "Retained artist reason still reflects the earlier Flowing interpretation, although B007 final deliberately chose Nested. This is stale explanatory wording, not an artwork or metadata-label defect.",
+    "suggested_reason": "Broad diagonal ridges sweep across the frame around a small enclosed eye; the interrupted ridges give the anchoring enclosure an unusual pinched wake.",
+    "scope": "Optional reason-only consistency cleanup; no Pattern or image change."
+  },
+  "supporting_records": [
+    "Experiments/data-signature/copper300-audit-artist-partial.json",
+    "Experiments/data-signature/copper300-audit-artist-extension.json",
+    "Experiments/data-signature/copper300-audit-critic.json"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Unequal open-centered rings form a sparse rising chain, distinct from C0010's denser closed centers.",
+    "nearest": "C0010",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three centers linked by large circular sweeps; different relation from C0010.",
+    "nearest": [
+      "C0001",
+      "C0049",
+      "C0032",
+      "C0079",
+      "C0074",
+      "C0058",
+      "C0010",
+      "C0053"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

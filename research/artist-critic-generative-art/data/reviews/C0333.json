@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "A broad hollow diagonal stadium is wrapped in relatively few thick ridges; its clear empty center and substantial border differ usefully from C0077's fine dense oval annulus.",
+    "nearest": "C0077",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Rounded rectangular hollow at diagonal has bold smooth, widely spaced rings.",
+    "nearest": "C0077",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

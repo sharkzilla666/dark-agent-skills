@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Shallow horizontal undulations give the dense bands a clear continuous rhythm, distinct from C0030 diagonal flow.",
+    "nearest": "C0030",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Horizontal wavy parallel fronts, center off-frame.",
+    "nearest": [
+      "C0016",
+      "C0061",
+      "C0006",
+      "C0064",
+      "C0030",
+      "C0014",
+      "C0078",
+      "C0046"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

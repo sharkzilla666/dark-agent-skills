@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Long diagonal bands converge on a small right-hand basin, giving the directional field a legible focal interruption.",
+    "nearest": "C0030",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Long diagonal field with a compressed small central eye.",
+    "nearest": [
+      "A-V13",
+      "C0030",
+      "A-V12",
+      "C0016"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

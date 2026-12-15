@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Compact tilted ring core and broad quiet annulus are crisp; distinct scale and occupancy from A-V18 and C0017.",
+    "nearest": "A-V18",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small tilted center with broad quiet field and fine outer ripples.",
+    "nearest": [
+      "A-V18",
+      "C0032",
+      "A-V07",
+      "C0026"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

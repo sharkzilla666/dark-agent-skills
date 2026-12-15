@@ -1,0 +1,133 @@
+{
+  "id": "C0150",
+  "batch": "B004",
+  "source_version": "034f997015f7375a",
+  "recipe": {
+    "regime": "06_equal_binary",
+    "seed": 1487850,
+    "recipe_version": "copper300-b004",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          -0.4408393900307771,
+          0.2646896903872389
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.8,
+        "rotation": -0.7762747542651987,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 1.4,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.615,
+          "floor": 0.06
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 3.5,
+          "secondary_hz": 4.0,
+          "phase": 1.1934350478390439,
+          "pulses": [
+            [
+              0.17485800929475814,
+              0.045,
+              0.6
+            ],
+            [
+              0.44485800929475816,
+              0.085,
+              1.0
+            ],
+            [
+              0.7948580092947581,
+              0.055,
+              0.35
+            ]
+          ],
+          "natural_hz": 3.25,
+          "damping": 0.65,
+          "gain": 0.46,
+          "delay_periods": 0.0,
+          "lowpass_hz": 5.0,
+          "source_group": "shared_main"
+        }
+      },
+      {
+        "center": [
+          0.4408393900307771,
+          -0.2646896903872389
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.8,
+        "rotation": -0.7762747542651987,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.8,
+        "L": 1.4,
+        "readout_phase": 0.15,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.615,
+          "floor": 0.06
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 3.5,
+          "secondary_hz": 4.0,
+          "phase": 1.1934350478390439,
+          "pulses": [
+            [
+              0.17485800929475814,
+              0.045,
+              0.6
+            ],
+            [
+              0.44485800929475816,
+              0.085,
+              1.0
+            ],
+            [
+              0.7948580092947581,
+              0.055,
+              0.35
+            ]
+          ],
+          "natural_hz": 4.25,
+          "damping": 0.65,
+          "gain": 0.46,
+          "delay_periods": 0.22,
+          "lowpass_hz": 5.0,
+          "source_group": "shared_main"
+        }
+      }
+    ],
+    "intended_visual_role": "Two legible basins linked by a narrow interference bridge",
+    "composition_choices": {
+      "rhythm": "three_intervals",
+      "occupation": "compact",
+      "layout": "established"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

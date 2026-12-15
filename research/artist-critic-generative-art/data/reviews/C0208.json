@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A long horizontal upper rail caps a firm lower-left disk and strong right oval; the 2K view confirms clearer geometric separation than C0176's angled, softer version.",
+    "nearest": "C0176",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Fine horizontal capsule spans above a large lower disc and smaller right oval.",
+    "nearest": [
+      "C0016",
+      "A-V03"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

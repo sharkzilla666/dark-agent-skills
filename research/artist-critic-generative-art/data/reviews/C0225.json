@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "A dark oblique eye sits left within widely spaced soft elliptical steps; broad quiet intervals sustain its shallow sweeping depth.",
+    "nearest": "C0001",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Soft single eye and broad arc are pleasant but less arresting than nearby sparse entries.",
+    "nearest": "C0001",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

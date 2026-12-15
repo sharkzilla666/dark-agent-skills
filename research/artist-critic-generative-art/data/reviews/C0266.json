@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two compact touching disks sit low-left in a wide quiet field, with faint halos completing the balance; the modest scale is a worthwhile variant of C0042's larger active pair.",
+    "nearest": "C0042",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two touching tiny rings sit in a spacious field with faint long arcs.",
+    "nearest": "C0042",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

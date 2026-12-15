@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "nearest": "C0263",
+    "reason": "The lower-left oval, fine upper disk and smaller lower-right ring closely repeat C0263 three-scale arrangement; the incumbent has the more decisive hierarchy.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Same large left eye, fine upper disc and small right disc; prefer C0263\u2019s freer sweeping arcs.",
+    "nearest": "C0263",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A small bead leads into a dark oval and progressively fainter overlapping rings; the uneven density gives this compact chain a pleasing fading rhythm.",
+    "nearest": "C0074",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Chain of differently scaled rings moves across open copper, with a fading right edge.",
+    "nearest": "C0074",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

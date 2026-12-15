@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Broad left rings are attractive, but the fine right cluster crowds the composition; C0028 organizes the similar scale contrast more clearly.",
+    "nearest": "C0028",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Broad left eye intersected by compressed right cluster.",
+    "nearest": [
+      "A-V13",
+      "C0016",
+      "A-V14",
+      "C0006"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

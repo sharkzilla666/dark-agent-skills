@@ -1,0 +1,99 @@
+{
+  "id": "C0071",
+  "batch": "B002",
+  "source_version": "8090dd738bb10539",
+  "recipe": {
+    "regime": "07_primary_satellite",
+    "seed": 862249,
+    "recipe_version": "copper300-b002",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          -0.29603484105342814,
+          0.21180975634392182
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.4,
+        "rotation": -0.3427463314493286,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 2.2,
+        "readout_phase": 0.15,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.18,
+          "floor": 0.1
+        },
+        "signal": {
+          "mode": "sustained",
+          "frequency_hz": 1.0,
+          "secondary_hz": 2.25,
+          "phase": 0.9940585671380827,
+          "pulses": [],
+          "natural_hz": 1.25,
+          "damping": 0.4,
+          "gain": 0.36,
+          "delay_periods": 0.0,
+          "lowpass_hz": 3.0
+        }
+      },
+      {
+        "center": [
+          0.7300254889624331,
+          -0.6321097890913892
+        ],
+        "geometry": "circle",
+        "aspect": 1.0,
+        "rotation": -0.3427463314493286,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.3,
+        "L": 1.05,
+        "readout_phase": 0.35,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.5663999999999999,
+          "floor": 0.01
+        },
+        "signal": {
+          "mode": "beating",
+          "frequency_hz": 6.75,
+          "secondary_hz": 8.0,
+          "phase": 1.3452222851759337,
+          "pulses": [],
+          "natural_hz": 6.5,
+          "damping": 0.65,
+          "gain": 0.36,
+          "delay_periods": 0.0,
+          "band_center_hz": 6.75,
+          "band_sigma_hz": 1.5
+        }
+      }
+    ],
+    "intended_visual_role": "Large slow basin balanced by a small faster satellite",
+    "composition_choices": {
+      "rhythm": "continuous",
+      "occupation": "spreading"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Sparse thick ridges enter from the top and bend across the lower field; broad blank channels give a quieter architectural crop than dense C0244.",
+    "nearest": "C0244",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Smooth cropping and sparse bends feel less resolved than C0244.",
+    "nearest": "C0180",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

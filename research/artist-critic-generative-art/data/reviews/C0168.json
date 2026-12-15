@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two long diagonal chambers fuse through rounded central crossings; the molten join remains legible against clean outer lanes.",
+    "nearest": "C0024",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two unequal diagonal oval centers joined by a thick textured interruption.",
+    "nearest": [
+      "C0024",
+      "C0006"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "superseded",
+  "superseded_by": "C0376"
+}

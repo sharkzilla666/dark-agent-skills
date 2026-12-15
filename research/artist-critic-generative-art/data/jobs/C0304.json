@@ -1,0 +1,173 @@
+{
+  "id": "C0304",
+  "batch": "B006",
+  "source_version": "034f997015f7375a",
+  "recipe": {
+    "regime": "16_forked_confluence",
+    "seed": 2707376,
+    "recipe_version": "copper300-b004",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          -0.21705394014546425,
+          0.40667872708973757
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.25,
+        "rotation": 0.7089298835940998,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 2.3,
+        "readout_phase": 0.35,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.78,
+          "floor": 0.06
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 3.5,
+          "secondary_hz": 5.5,
+          "phase": 3.127365735360897,
+          "pulses": [
+            [
+              0.2791846959423474,
+              0.052900275279172286,
+              1.0
+            ],
+            [
+              0.8791846959423474,
+              0.1409331389740901,
+              0.5208458237653159
+            ]
+          ],
+          "natural_hz": 4.25,
+          "damping": 0.4,
+          "gain": 0.36,
+          "delay_periods": 0.0,
+          "lowpass_hz": 5.0,
+          "source_group": "shared_main"
+        }
+      },
+      {
+        "center": [
+          -0.10277521929239275,
+          -0.8785995983947412
+        ],
+        "geometry": "ellipse",
+        "aspect": 2.4,
+        "rotation": 0.10892988359409983,
+        "p": 3.4,
+        "length": 0.85,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.65,
+        "L": 1.3,
+        "readout_phase": 0.35,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.62,
+          "floor": 0.025
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 3.5,
+          "secondary_hz": 5.5,
+          "phase": 3.127365735360897,
+          "pulses": [
+            [
+              0.2791846959423474,
+              0.052900275279172286,
+              1.0
+            ],
+            [
+              0.8791846959423474,
+              0.1409331389740901,
+              0.5208458237653159
+            ]
+          ],
+          "natural_hz": 4.25,
+          "damping": 0.4,
+          "gain": 0.36,
+          "delay_periods": 0.1,
+          "source_group": "shared_main",
+          "band_center_hz": 3.5,
+          "band_sigma_hz": 1.5
+        }
+      },
+      {
+        "center": [
+          0.818899268007103,
+          0.043634720778651825
+        ],
+        "geometry": "ellipse",
+        "aspect": 2.1,
+        "rotation": 1.4089298835940998,
+        "p": 3.4,
+        "length": 0.55,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.4,
+        "L": 1.65,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.62,
+          "floor": 0.025
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 3.5,
+          "secondary_hz": 5.5,
+          "phase": 3.127365735360897,
+          "pulses": [
+            [
+              0.2791846959423474,
+              0.052900275279172286,
+              1.0
+            ],
+            [
+              0.8791846959423474,
+              0.1409331389740901,
+              0.5208458237653159
+            ]
+          ],
+          "natural_hz": 4.25,
+          "damping": 0.4,
+          "gain": 0.36,
+          "delay_periods": 0.24,
+          "source_group": "shared_main",
+          "band_center_hz": 5.0,
+          "band_sigma_hz": 1.5
+        }
+      }
+    ],
+    "intended_visual_role": "Two elongated branches converging on an off-center chamber",
+    "composition_choices": {
+      "rhythm": "unequal_pair",
+      "occupation": "middle",
+      "layout": "established"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

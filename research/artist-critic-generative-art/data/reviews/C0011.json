@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Separated edge chambers leave an open central court; crisp right focus gives the dispersed field hierarchy.",
+    "nearest": "C0027",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Four separated centers around a largely open middle.",
+    "nearest": [
+      "A-V18",
+      "C0001",
+      "A-V14",
+      "C0032"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

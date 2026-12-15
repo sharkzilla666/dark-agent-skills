@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Large cropped lower-left basin, soft right pocket and small upper star form a lively irregular three-part field with broad polished troughs.",
+    "nearest": "C0172",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Star, diamond and side loop produce a lively uneven constellation.",
+    "nearest": "C0172",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

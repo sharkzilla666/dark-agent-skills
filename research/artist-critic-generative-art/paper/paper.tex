@@ -1,0 +1,208 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{balance}
+\title{Artist--Critic Agents for\\Human-Directed Generative Art}
+\author{\IEEEauthorblockN{Jordan Pattee}\IEEEauthorblockA{B.S. Electrical Engineering\\Independent technical report\\December 15, 2026}}
+\begin{document}
+\maketitle
+\begin{abstract}
+This work investigated an artist--critic workflow for generative art after the author observed weak collection cohesion and repetitive perceived movement in a single-agent collection. The experiment developed a procedural copper-relief generator driven by synthetic signals and damped oscillator states, producing a 300-piece shortlist through adaptive rendering and review. This report describes the prompts, feedback loop, mathematical mapping, and representative rejection and replacement decisions. Preserved comparisons show how repetition prompted generator changes and how conflicting aesthetic judgments were resolved. The results establish an auditable creation process; visual appeal and distinctiveness remain subjective outcomes.
+\end{abstract}
+\begin{IEEEkeywords}
+generative art, multi-agent systems, digital signal processing, human-directed design, visual curation
+\end{IEEEkeywords}
+
+\section{Introduction}
+Rounds 1 and 2 belong to an ongoing series of ERC-721 collections with two aims: study agent usage through minting behavior, and make the creation of agent-produced collections transparent. Publishing the prompts, generator choices, feedback, and selection decisions supports the second aim. Published collections can be found through \href{https://opensea.io/Dark-Intern/created}{Dark-Intern's created-collections profile on OpenSea}~\cite{opensea}. This report concerns the artwork-creation process; it does not derive an estimate of agent usage from minting activity.
+
+Round 1 gave a single agent creative freedom over a human-provided generator containing signals commonly used in generative art and engineering.
+
+The author identified two limitations in the resulting collection. Its pieces did not consistently form a cohesive visual family, yet many showed similar perceived behavior or movement. These concerns can coexist: surface differences may weaken a shared identity while the underlying motion remains repetitive. For example, the agent selected minor differences in amplitude that produced negligible differences in the visible state or movement. These are the author's qualitative observations of Round 1, rather than results from a formal perceptual study.
+
+Round 2 introduced a separate critic and collection-wide comparisons to assess cohesion and meaningful visible variation. The aim was to distinguish useful perceptual differences from numerical parameter diversity while preserving the artist's freedom to explore.
+
+The starting code, saved recipes, metadata, and grid/ring and textile animations came from Round 1. Before revision, two source works were reproduced with exact cover pixels and all 300 decoded frames matching. This check separated renderer compatibility from artistic change. Subsequent exploration tested oscillator damping, envelopes, filters, channel count, and frame coverage, developing the copper family shown in Fig.~\ref{fig:baseline}.
+
+Iterative feedback is an established language-model technique: Self-Refine uses one model for generation and self-feedback, while Reflexion retains verbal feedback across trials~\cite{selfrefine,reflexion}. Here, separate artist and critic roles were used to expose competing judgments and preserve their consequences. This report is a design case study. It does not estimate the causal benefit of a critic over an equally resourced artist working alone.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/baseline.png}
+\caption{Starting context and an early copper result: (a) Round 1 source 0, grid/rings; (b) Round 1 source 5, textile; (c) initial copper study DS-B-D01-R01. The Round 1 panels are still covers from animations. These examples document the change in direction, not a matched parameter comparison.}
+\label{fig:baseline}
+\end{figure}
+
+\section{Experimental Setup}
+\subsection{Roles and Decision Authority}
+Dark-Intern is an agent framework with an ERC-8004-registered identity~\cite{erc8004}. It coordinates the experiment through the responsibilities and model assignments in Table~\ref{tab:roles}.
+
+\begin{table}[t]
+\caption{Roles and Model Assignments for the Copper Studies}
+\label{tab:roles}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.17\columnwidth}p{0.39\columnwidth}p{0.32\columnwidth}}
+\toprule
+Role & Model / reasoning & Responsibility\\
+\midrule
+Artist & \texttt{gpt-6-astra}; high & Generator design, revision and selection\\
+Critic & \texttt{gpt-6.1-terra}; high & Visual comparison; aesthetic and technical challenges\\
+Controller & \texttt{gpt-6-astra}; high & Rendering, feedback routing and records\\
+Human & Collection author & Domain knowledge; methodology, metrics, analysis and policy\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Artist and critic assignments are retained in the run records; the controller assignment was confirmed by the author. Later reviews were divided among artist helpers using the same model and reasoning setting, with the primary artist consolidating their findings. No model weights were updated.
+
+Technical and factual issues required separate resolution from aesthetic preference. Section~\ref{sec:results} documents the decision that established the artist's final aesthetic authority.
+
+\subsection{Prompts and Feedback Loop}
+The initial shared brief required a visually compelling, recognizable representation of data, with images inspected before their explanations. Appeal, family identity, resemblance, and data response were evaluated separately. The budget allowed 12 previews and three review rounds. Later requests authorized channel, frame, trait, and cohort studies; the final adaptive run permitted generator changes when repetition appeared.
+
+The artist initially developed phase-based framed paths, resonant copper fields, and multiscale folded forms. The human favored the copper family and requested further tests of its mathematical range. The other families were preserved rather than treated as objectively inferior outcomes.
+
+For each adaptive batch, the controller supplied candidate IDs, the current shortlist, protected IDs, neighboring images, allowed public traits, and the decision policy. Artist and critic produced separate records before the primary artist reconciled them. The repeated sequence was:
+\begin{enumerate}
+\item Select an appearance dimension to explore and save the generator version, recipe, and seed.
+\item Render a finite batch and check its output files and numerical fields.
+\item Assemble overview, nearest-neighbor, and same-family comparisons.
+\item Record artist and critic decisions with candidate IDs, visible reasons, and relevant neighbors.
+\item Resolve aesthetic disagreements through the artist; retain, reserve, reject, or replace an unprotected incumbent.
+\item Use repeated weaknesses to revise the next recipe schedule or generator, then repeat.
+\item At 300 selections, audit the collection, verify exports, and freeze the archive.
+\end{enumerate}
+The loop was coordinated through agent handoffs and foreground Python commands. It was not a permanently running autonomous service. Decisions persisted in JSON records, allowing subsequent batches to compare against earlier selections. A replacement removed an incumbent from the shortlist while preserving its artwork and history. Reserves were not automatically promoted to fill the supply.
+
+\section{Signal-to-Relief Generator}
+\subsection{Signal Model}
+The copper images were rendered in Python with NumPy, SciPy, and Pillow, using a shaded height field. They were not Blender scenes or image-model outputs. The final adaptive renderer synthesized four-second periodic inputs with 512 samples at 128~Hz. Carrier frequencies were placed on the 0.25~Hz periodic grid. Pulse envelopes, phase shifts, shared sources, and separate frequency bands controlled the temporal structure.
+
+Each channel was filtered, compressed by $\tanh(x/2.3)$, and applied to a second-order system. With normalized state $\mathbf{s}=[q,v]^{\mathsf T}$, $\omega=2\pi f_0$, and damping ratio $\zeta$, the implemented continuous-time model was
+\begin{equation}
+\dot{\mathbf{s}}=
+\begin{bmatrix}0&\omega\\-\omega&-2\zeta\omega\end{bmatrix}\mathbf{s}
++\begin{bmatrix}0\\\omega\end{bmatrix}u.
+\label{eq:state}
+\end{equation}
+Thus $q$ satisfies $\ddot q+2\zeta\omega\dot q+\omega^2q=\omega^2u$. The system was discretized with zero-order hold~\cite{scipy}. A Fourier-domain solve imposed periodic steady state,
+\begin{equation}
+\mathbf{S}[k]=\left(e^{j2\pi k/N}\mathbf{I}-\mathbf{A}_d\right)^{-1}\mathbf{B}_d U[k],
+\label{eq:periodic}
+\end{equation}
+and the discrete recurrence residual was checked against $10^{-10}$. The complex representation $z=g(q+jv)$ stores two oscillator states; it is not a Hilbert analytic signal.
+
+A preliminary study compared $\zeta=0.25,1,2$ while holding the layout fixed. The human found the resulting appearances too similar to justify relying on damping alone. Channel count, field placement, and spatial mapping were therefore investigated. An earlier regional pilot used Chebyshev-I band-pass and FIR low/high-pass operations. The final adaptive renderer instead used explicit Fourier-domain low-pass or Gaussian band-pass windows, followed by the oscillator. These implementations should not be conflated: filter purpose, impulse-response structure, and approximation family describe different properties.
+
+\subsection{Spatial Mapping and Material}
+At image position $\mathbf{p}$, each channel supplied a periodic readout $\tilde z_i(\mathbf{p})$ determined by a distance field, scale, and phase. Distance families included ellipses, smoothed superellipses, capsules, and curved fronts. Centers could be inside or outside the frame. A window $W_i$ localized each contribution. The final height was
+\begin{equation}
+h(\mathbf{p})=\frac{0.17}{\sqrt{3\sum_i w_i^2}}
+\sum_i w_i W_i(\mathbf{p})\tanh\!\left(8\operatorname{Re}\tilde z_i+2|\tilde z_i|\right).
+\label{eq:height}
+\end{equation}
+The weight normalization limits simple growth with channel count but does not equalize observed contrast. No per-image min--max or histogram normalization was applied. Surface gradients supplied normals for fixed directional lighting, copper color, specular highlights, and height-contour accents. This mapping can expose differences in signal state, but the nonlinear compression, overlapping fields, and shading prevent direct recovery of the input from the image. It is not a physical simulation of a vibrating metal plate.
+
+Full-frame coverage gave field position and cropping more influence than the earlier object silhouette. Distance families and unequal center scales changed the major forms; signal envelopes changed where grooves became active. Fixed copper material and lighting allowed these changes to be judged within a recognizable family.
+
+\section{Results and Design Decisions}
+\label{sec:results}
+\subsection{Aesthetic Disagreement: Removing an Angular Term}
+The sparse S04 design contained a sharp fold associated with a radius-independent angular height term. A local smoothing attempt, PF01, remained visually divided and failed the earlier preflight review. The human questioned whether the fold was objectionable and requested a comparison with the entire term removed. Figure~\ref{fig:angular} shows all three versions using the same underlying bank and material.
+
+The artist preferred NA01: removing the interruption allowed the off-frame rings and broad quiet area to carry the composition. The critic preferred S04 because the sharp fold created focal tension; the cleaner version appeared emptier and more conventional. Both preferred the alternatives to PF01. The critic's later preference differed from its earlier failed-gate assessment, so both judgments were retained. The human then directed the experiment to follow the artist in aesthetic disagreements, and the term-removed generator was adopted. Removal was a documented design choice, not an objective proof that a fold is visually wrong.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/angular-comparison.png}
+\caption{Sparse-field comparison: (a) S04, original angular term, preferred by the critic; (b) PF01, local smoothing, least preferred by both; (c) NA01, term removed, preferred by the artist and adopted.}
+\label{fig:angular}
+\end{figure}
+
+\subsection{Why Candidates Were Rejected}
+Figure~\ref{fig:reject} separates three visual concerns. C0018 repeated the rounded-square arrangement of C0002. The artist retained C0002 for its stronger interior shape and groove hierarchy; the critic also identified the pair as close. The artist rejected C0004 for uniformly dark interference that weakened directional pacing, preferring C0030. The critic had retained C0004, making this an aesthetic disagreement rather than a confirmed rendering defect. C0093 was rejected because its nearly blank field and faint cropped contour did not establish a sufficiently resolved focal structure. C0125 illustrates a retained annular composition from the same batch; it is a contextual comparison, not a one-parameter repair of C0093.
+
+These concerns led to changes in subsequent sampling. After batch B003, the artist added displaced shoulders and crossing fronts, elbow and separated-chain layouts, and new placements for fine fields within broad forms. A narrow outer annulus combined with a single short pulse was also identified as a possible window/source mismatch. The revised sampler substituted a sustained source for that specific case. Its numerical and deterministic checks passed, but none of the scheduled B004 seeds exercised the rare condition; the records therefore do not establish its visual improvement. Other successful branches remained available.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/rejections.png}
+\caption{Recorded artist comparisons. (a) C0018, rejected as a close repetition of retained (b) C0002. (c) C0004, rejected for weak pacing despite critic retention; (d) C0030, retained for clearer directional rhythm. (e) C0093, rejected for an unresolved sparse field; (f) C0125, a retained annular example. Decisions concern these images within this collection, not universal quality classes.}
+\label{fig:reject}
+\end{figure}
+
+\subsection{Choosing Between Close Alternatives}
+In B004, the artist replaced C0128 with C0160, judging its circular and capsule interiors clearer and its three-part separation stronger. The critic preferred C0128 for a clearer dominant eye and reserved C0160 as repetitive. C0160 entered the shortlist and C0128 was marked superseded (Fig.~\ref{fig:replace}); both opinions and images were preserved.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/replacement.png}
+\caption{A replacement with unresolved aesthetic disagreement: (a) C0128, incumbent preferred by the critic; (b) C0160, replacement preferred by the artist. The final selection followed the artist. The images share a three-part arrangement, so retaining both was not required to represent this variation.}
+\label{fig:replace}
+\end{figure}
+
+\subsection{Collection Outcome}
+The earlier 32-piece cohort yielded 13 retains, 10 reserves, and 9 rejects. Its retained works were protected from replacement at the author's request. Table~\ref{tab:batches} reports the subsequent seven adaptive batches: 384 new candidates yielded 292 initial retains, 73 reserves, and 19 rejects. Five unprotected incumbents were later superseded, leaving 287 new selections and 300 works in total. Reserve did not always mean visually weak: C0360 was qualified but reserved when the target capacity was reached.
+
+\begin{table}[t]
+\caption{Adaptive Batch Decisions}
+\label{tab:batches}
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Batch & Rendered & Retain & Reserve & Reject & Replaced\\
+\midrule
+B001&32&24&5&3&0\\
+B002&48&36&7&5&1\\
+B003&64&48&7&9&0\\
+B004&64&56&7&1&1\\
+B005&64&48&16&0&1\\
+B006&64&44&20&0&1\\
+B007&48&36&11&1&1\\
+\midrule
+Total&384&292&73&19&5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Final review covered all 300 family-grouped thumbnails and 119 nominated close pairs, with selected larger-image inspection. The artist and critic requested no further removals. This was not an exhaustive review of all 44,850 possible pairs at native resolution. Similarity descriptors used luminance, normalized contrast, and gradient magnitude at several scales; same-family comparisons supplemented their nominations. Scores did not set an automatic acceptance threshold.
+
+All files were below 50~MB, and image paths, JSON records, CSV rows, and planned index mappings reconciled. These checks support artifact integrity, not perceptual uniqueness. Public Pattern labels were assigned from visible structure: 83 Nested, 178 Overlapping, and 39 Flowing. An earlier trait study compared response gains 0.35, 0.38, and 0.42, then selected 0.35 as the generation setting for that study's trait catalog because the visible differences did not justify separate traits. Each image retained its actual generation settings in its recipe record. Figure~\ref{fig:collection} gives selected examples, chosen to illustrate different arrangements rather than estimate their prevalence.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.93\textwidth]{figures/collection-examples.png}
+\caption{Selected shortlist examples: (a) protected A-V03; (b) C0001; (c) C0002; (d) C0003; (e) C0030; (f) C0044; (g) C0160; (h) C0376. Shared copper shading coexists with compact basins, rounded rectangular and elongated forms, directional strata, and interacting centers. This panel is a purposive illustration of the retained set.}
+\label{fig:collection}
+\end{figure*}
+
+\section{Discussion and Limitations}
+Standalone generators and existing batch automation can execute the same rendering. This workflow added adaptive review with persistent decisions, at the cost of model calls, coordination, computation, storage, and maintenance. Incomplete token and monetary records preclude a cost comparison.
+
+The study evolved through human feedback and changing briefs. Earlier artist-only comparison plans did not become a completed, budget-matched comparison for the copper collection. The results therefore do not isolate benefits of role separation or either model. Shared context and model biases remain potential confounds. Reviews were not strictly blinded: early handoffs exposed portions of critic feedback after the artist reported submitting its response.
+
+The initial frozen-rule study demonstrated a response to a controlled synthetic channel delay. It does not validate later generator changes or establish readable representation of arbitrary measured data. The 16 recipe regimes likewise served exploration, without establishing 16 perceptual categories or rarity quotas.
+
+The critic inspected John Aslanidis's \emph{Sonic Network No. 17}, whose radial centers and intersecting concentric structures provide a relevant precedent~\cite{aslanidis}. Copper shading and different arrangements distinguish the inspected images, but the limited search cannot establish worldwide novelty. Later full-frame cropping also weakens the early bounded silhouette as a distinction. Resemblance alone does not establish copying.
+
+\section{Conclusion}
+The experiment produced a copper-relief collection through adaptive rendering and review. Changes to spatial structure addressed repeated compositions, while a defined selection policy allowed conflicting aesthetic judgments to remain documented.
+
+\section{Future Work}
+\balance
+Future development will investigate a multi-party agent framework in which agents represent distinct participants, objectives, and decision rights. Extending Dark-Intern beyond a single human-directed artist--critic workflow requires explicit delegation, shared experiment records, and procedures for resolving disagreements across participants. The framework should distinguish an agent's recommendation from an authorized action and record how decisions are accepted, revised, or escalated to a human.
+
+Research should compare artist-only iteration, artist--critic collaboration, and multi-party coordination under matched budgets with independent human evaluation. Measures should include visual diversity, collection cohesion, decision consistency, human review effort, and computational cost. Varying model assignments and decision policies would help distinguish the effects of role separation from model choice and human intervention.
+
+\begin{thebibliography}{6}
+\bibitem{opensea} OpenSea, ``Dark-Intern: created collections.'' [Online]. Available: \url{https://opensea.io/Dark-Intern/created}. Related collection: \url{https://opensea.io/collection/da-games-round-01}. Accessed Dec. 15, 2026.
+\bibitem{selfrefine} A. Madaan \emph{et al.}, ``Self-Refine: Iterative Refinement with Self-Feedback,'' 2023, arXiv:2303.17651. \href{https://arxiv.org/abs/2303.17651}{doi:10.48550/arXiv.2303.17651}.
+\bibitem{reflexion} N. Shinn \emph{et al.}, ``Reflexion: Language Agents with Verbal Reinforcement Learning,'' 2023, arXiv:2303.11366. \href{https://arxiv.org/abs/2303.11366}{doi:10.48550/arXiv.2303.11366}.
+\bibitem{erc8004} Ethereum Improvement Proposals, ``ERC-8004: Trustless Agents.'' \href{https://eips.ethereum.org/EIPS/eip-8004}{Specification}, accessed Dec. 15, 2026.
+\bibitem{scipy} SciPy developers, ``\texttt{scipy.signal.cont2discrete},'' SciPy v1.17.0 documentation. \href{https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.signal.cont2discrete.html}{Online documentation}, accessed Dec. 15, 2026.
+\bibitem{aslanidis} J. Aslanidis, ``Sonic Network Series 2006--2023,'' including \emph{Sonic Network No. 17}, 2017. \href{https://johnaslanidis.com/work/sonic-network-series}{Artist's archive}, accessed Dec. 15, 2026.
+\end{thebibliography}
+\end{document}

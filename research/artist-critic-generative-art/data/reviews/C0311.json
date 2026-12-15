@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "The long upper-left oval and two right/lower satellites closely repeat C0087's arrangement; reduced central detail does not improve its already clear balance.",
+    "nearest": "C0087",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Large diagonal eye and two smaller right-side rings closely echo incumbent; prefer C0087\u2019s defined center.",
+    "nearest": "C0087",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

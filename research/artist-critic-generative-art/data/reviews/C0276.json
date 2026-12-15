@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "nearest": "C0324",
+    "reason": "Deep cropped arcs descend through a field of fine transverse ridges, with a broad open lower-right channel; C0324 instead makes a denser enclosing corner sweep.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Cropped crossing arcs make a bold metallic architectural field.",
+    "nearest": "C0185",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

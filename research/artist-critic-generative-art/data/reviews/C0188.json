@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Broad central ellipse is bracketed by separated fine targets at opposite sides; localized fine rings preserve the main basin's depth and direction.",
+    "nearest": "C0140",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Broad diagonal eye flanked by small targets on both sides.",
+    "nearest": [
+      "C0140",
+      "C0042"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

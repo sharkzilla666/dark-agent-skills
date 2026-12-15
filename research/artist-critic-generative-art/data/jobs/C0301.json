@@ -1,0 +1,65 @@
+{
+  "id": "C0301",
+  "batch": "B006",
+  "source_version": "034f997015f7375a",
+  "recipe": {
+    "regime": "13_annular_archipelago",
+    "seed": 2683619,
+    "recipe_version": "copper300-b004",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          -0.38956711088120655,
+          0.10362174539964923
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.35,
+        "rotation": 0.2591736787171568,
+        "p": 3.6,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 1.6,
+        "readout_phase": 0.15,
+        "beta": 0.24,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.3,
+          "floor": 0.0,
+          "annulus_radius": 0.9,
+          "annulus_width": 0.18
+        },
+        "signal": {
+          "mode": "chirp",
+          "frequency_hz": 4.25,
+          "secondary_hz": 5.5,
+          "phase": 0.7445961335308902,
+          "pulses": [],
+          "natural_hz": 4.5,
+          "damping": 0.65,
+          "gain": 0.36,
+          "delay_periods": 0.0,
+          "lowpass_hz": 8.0
+        }
+      }
+    ],
+    "intended_visual_role": "Active annular chamber surrounding still copper",
+    "composition_choices": {
+      "rhythm": "continuous",
+      "occupation": "compact",
+      "layout": "established"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

@@ -1,0 +1,23 @@
+{
+  "dominant_composition": "Compact three-lobe cluster inside a broad quiet surrounding ring.",
+  "strongest_feature": "Readable compact silhouette and warm open copper.",
+  "weakness": "Soft highlights blur some small interior divisions.",
+  "nearest_visual_neighbor": "V05",
+  "other_neighbor": "T04",
+  "decision": "retain",
+  "rationale": "The concentrated small cluster and encircling quiet band differ visibly from V05\u2019s larger, more elaborate crossing system.",
+  "predicted_pattern": "Overlapping",
+  "assigned_traits": {
+    "Pattern": "Overlapping",
+    "Composition": "Full-frame"
+  },
+  "trait_match": true,
+  "metric_shortlist_development_neighbor": "V14",
+  "second_pass_evidence": "T07 shares fine structure and copper treatment with T04, but its compact three-lobe silhouette and encircling quiet band make a distinct enclosed composition. V14 opens toward an edge; V05 has larger, more elaborate crossings. Retain the small enclosed cluster.",
+  "native_4k_inspected": true,
+  "native_4k_path": "<RUN_ARCHIVE>/copper-cohort-20261215T002929Z/jobs/H01-C2/art-4096.png",
+  "critic_final": {
+    "decision": "retain",
+    "finding": "Compact three-lobed cluster surrounded by quiet space; close to T04 but its distinct left lobe and centered framing are visible."
+  }
+}

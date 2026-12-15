@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Upper-left dark oval, central open bowl and cropped lower satellite create a lively asymmetry; the open bowl changes the visual weight from C0057.",
+    "nearest": "C0057",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three contrasting targets and rippled field create a balanced dispersed composition.",
+    "nearest": "C0057",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

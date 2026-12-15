@@ -1,0 +1,24 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Long left track and small right circle repeat C0080's arrangement; preference unresolved against its stronger balanced proportions.",
+    "nearest": "C0080",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Tall narrow left capsule and a much smaller right eye with upper crossing; compare C0080, whose right eye is much larger.",
+    "nearest": [
+      "C0080",
+      "C0105",
+      "C0104",
+      "C0079",
+      "C0082",
+      "C0032"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

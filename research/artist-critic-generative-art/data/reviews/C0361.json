@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Three unequal oval centers establish a descending diagonal; the pale middle basin and dense cropped lower circle distinguish it from C0009.",
+    "nearest": "C0009",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three contrasting ring fields overlap with lively textured interference.",
+    "nearest": "C0009",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

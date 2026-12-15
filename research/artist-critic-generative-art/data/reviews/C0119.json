@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Broad left basin meets two unequal fine targets along the right edge; the three scales remain legible through their intersections.",
+    "nearest": "C0071",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Broad left eye with two fine, unequal right-hand targets.",
+    "nearest": [
+      "C0071",
+      "C0055",
+      "C0019",
+      "C0016"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

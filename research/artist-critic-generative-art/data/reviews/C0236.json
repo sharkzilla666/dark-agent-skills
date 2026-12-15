@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A tall broad oval is crossed at opposite ends by fine circular satellites; their diagonal separation preserves a clean main enclosing body.",
+    "nearest": "C0044",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two fine satellites flank a huge upright field, a striking vertical composition.",
+    "nearest": "C0044",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

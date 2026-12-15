@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Three widely cropped peripheral basins surround an open copper court, with distinct orientation and scale at each edge.",
+    "nearest": "C0011",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Partial targets enter from three edges around a largely open center.",
+    "nearest": [
+      "C0011",
+      "C0091",
+      "C0139"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

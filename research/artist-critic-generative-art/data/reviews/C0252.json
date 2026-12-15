@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "The crowded string of small disks merges into the large diagonal annulus; C0236 preserves the large-versus-small dialogue with cleaner separation.",
+    "nearest": "C0236",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three fine satellites ride a large high-contrast diagonal oval.",
+    "nearest": "C0044",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

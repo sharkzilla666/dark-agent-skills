@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Large low-left fine oval is counterbalanced by two small upper-right centers; the bent grouping retains a clear scale hierarchy.",
+    "nearest": "C0183",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Dark overlapping ellipses gather into a dramatic low sweeping cluster.",
+    "nearest": "C0183",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

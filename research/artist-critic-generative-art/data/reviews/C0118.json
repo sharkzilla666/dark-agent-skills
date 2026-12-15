@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two elongated diagonal targets interlock in a dark central mesh, with clear end chambers; a tighter and more directional arrangement than C0054.",
+    "nearest": "C0054",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two oblique overlapping ring systems form a dark central weave.",
+    "nearest": [
+      "C0054",
+      "C0055",
+      "C0014",
+      "C0074"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

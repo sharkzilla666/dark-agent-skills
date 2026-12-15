@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "nearest": "C0335",
+    "reason": "A thick soft squared chamber dissolves into an elongated lower-right pocket; the molten boxlike upper lip and irregular shared wall create an expressive unequal pair.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Angular molten well wrapped in soft tilted curves reads as a cohesive relief.",
+    "nearest": "C0328",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

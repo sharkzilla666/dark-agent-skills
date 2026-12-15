@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Broad asymmetric elliptical steps expand from the upper-left core into a large lower-right sweep; strong dark troughs make this a convincing close-up.",
+    "nearest": "C0033",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Broad cropped concentric oval with pronounced dark bands and upper-left focus.",
+    "nearest": [
+      "C0033",
+      "C0054",
+      "C0062",
+      "A-V03"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

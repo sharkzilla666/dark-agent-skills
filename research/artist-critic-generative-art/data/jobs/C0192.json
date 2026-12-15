@@ -1,0 +1,158 @@
+{
+  "id": "C0192",
+  "batch": "B004",
+  "source_version": "034f997015f7375a",
+  "recipe": {
+    "regime": "16_forked_confluence",
+    "seed": 1820448,
+    "recipe_version": "copper300-b004",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          -0.22498152064256638,
+          0.4023472571912955
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.25,
+        "rotation": 0.7285270953856257,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 2.3,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.9204,
+          "floor": 0.06
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 4.25,
+          "secondary_hz": 4.75,
+          "phase": 2.6081503407117452,
+          "pulses": [
+            [
+              0.3089692263041005,
+              0.085,
+              1.088747424673896
+            ]
+          ],
+          "natural_hz": 5.0,
+          "damping": 0.25,
+          "gain": 0.28,
+          "delay_periods": 0.0,
+          "lowpass_hz": 8.0,
+          "source_group": "shared_main"
+        }
+      },
+      {
+        "center": [
+          -0.08553848414925408,
+          -0.8804448692163795
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.7,
+        "rotation": 0.12852709538562568,
+        "p": 3.4,
+        "length": 1.1,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.65,
+        "L": 2.0,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.7315999999999999,
+          "floor": 0.025
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 4.25,
+          "secondary_hz": 4.75,
+          "phase": 2.6081503407117452,
+          "pulses": [
+            [
+              0.3089692263041005,
+              0.085,
+              1.088747424673896
+            ]
+          ],
+          "natural_hz": 5.0,
+          "damping": 0.25,
+          "gain": 0.28,
+          "delay_periods": 0.1,
+          "source_group": "shared_main",
+          "band_center_hz": 3.5,
+          "band_sigma_hz": 1.5
+        }
+      },
+      {
+        "center": [
+          0.8178869594862557,
+          0.05967345726810208
+        ],
+        "geometry": "capsule",
+        "aspect": 1.7,
+        "rotation": 1.4285270953856255,
+        "p": 3.4,
+        "length": 0.85,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.4,
+        "L": 1.3,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.7315999999999999,
+          "floor": 0.025
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 4.25,
+          "secondary_hz": 4.75,
+          "phase": 2.6081503407117452,
+          "pulses": [
+            [
+              0.3089692263041005,
+              0.085,
+              1.088747424673896
+            ]
+          ],
+          "natural_hz": 5.0,
+          "damping": 0.25,
+          "gain": 0.28,
+          "delay_periods": 0.24,
+          "source_group": "shared_main",
+          "band_center_hz": 5.0,
+          "band_sigma_hz": 1.5
+        }
+      }
+    ],
+    "intended_visual_role": "Two elongated branches converging on an off-center chamber",
+    "composition_choices": {
+      "rhythm": "single_burst",
+      "occupation": "spreading",
+      "layout": "established"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

@@ -1,0 +1,157 @@
+{
+  "id": "C0064",
+  "batch": "B002",
+  "source_version": "8090dd738bb10539",
+  "recipe": {
+    "regime": "16_forked_confluence",
+    "seed": 806816,
+    "recipe_version": "copper300-b002",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          0.41028138823174454,
+          0.2101646556170484
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.25,
+        "rotation": -0.8787317003931944,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 1.9,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.9204,
+          "floor": 0.06
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 4.25,
+          "secondary_hz": 5.5,
+          "phase": 0.7273581344296971,
+          "pulses": [
+            [
+              0.3144230002730717,
+              0.085,
+              1.06522175301008
+            ]
+          ],
+          "natural_hz": 4.5,
+          "damping": 0.25,
+          "gain": 0.36,
+          "delay_periods": 0.0,
+          "lowpass_hz": 8.0,
+          "source_group": "shared_main"
+        }
+      },
+      {
+        "center": [
+          -0.8767413999463443,
+          0.11757770885726776
+        ],
+        "geometry": "capsule",
+        "aspect": 2.1,
+        "rotation": -1.4787317003931943,
+        "p": 3.4,
+        "length": 1.1,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.65,
+        "L": 1.3,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.7315999999999999,
+          "floor": 0.025
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 4.25,
+          "secondary_hz": 5.5,
+          "phase": 0.7273581344296971,
+          "pulses": [
+            [
+              0.3144230002730717,
+              0.085,
+              1.06522175301008
+            ]
+          ],
+          "natural_hz": 4.5,
+          "damping": 0.25,
+          "gain": 0.36,
+          "delay_periods": 0.1,
+          "source_group": "shared_main",
+          "band_center_hz": 3.5,
+          "band_sigma_hz": 1.5
+        }
+      },
+      {
+        "center": [
+          0.02981822320828209,
+          -0.8195186840851776
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.7,
+        "rotation": -0.17873170039319441,
+        "p": 3.4,
+        "length": 0.55,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.4,
+        "L": 1.3,
+        "readout_phase": 0.15,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.7315999999999999,
+          "floor": 0.025
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 4.25,
+          "secondary_hz": 5.5,
+          "phase": 0.7273581344296971,
+          "pulses": [
+            [
+              0.3144230002730717,
+              0.085,
+              1.06522175301008
+            ]
+          ],
+          "natural_hz": 4.5,
+          "damping": 0.25,
+          "gain": 0.36,
+          "delay_periods": 0.24,
+          "source_group": "shared_main",
+          "band_center_hz": 5.0,
+          "band_sigma_hz": 1.5
+        }
+      }
+    ],
+    "intended_visual_role": "Two elongated branches converging on an off-center chamber",
+    "composition_choices": {
+      "rhythm": "single_burst",
+      "occupation": "spreading"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

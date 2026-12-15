@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "nearest": "C0183",
+    "reason": "Several broken local loops gather into a compact molten knot, with a broad lower ring enclosing a flowing irregular interior; the loose bright pockets keep the center lively.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Thick rounded concentric core with irregular side bulge has tactile force.",
+    "nearest": "C0183",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

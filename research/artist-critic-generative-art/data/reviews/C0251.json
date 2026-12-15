@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Three separated ring islands and a tiny lower point sit in a spacious light field; the size hierarchy and quiet center make a pleasing sparse arrangement.",
+    "nearest": "C0011",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Four widely spaced islands across a quiet surface have an appealing lightness.",
+    "nearest": "C0011",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

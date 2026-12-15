@@ -1,0 +1,119 @@
+{
+  "id": "C0021",
+  "batch": "B001",
+  "source_version": "7fe09c23543c2cd2",
+  "recipe": {
+    "regime": "05_offshore_interference",
+    "seed": 466299,
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          -1.9445282341287335,
+          -0.5297543098984312
+        ],
+        "geometry": "ellipse",
+        "aspect": 2.0,
+        "rotation": 0.7123234877996829,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 2.1,
+        "readout_phase": 0.35,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.5,
+          "floor": 0.3
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 2.5,
+          "secondary_hz": 3.0,
+          "phase": 2.5453820087024437,
+          "pulses": [
+            [
+              0.15280751932586287,
+              0.0490505383324243,
+              1.0
+            ],
+            [
+              0.7528075193258628,
+              0.11892932913165884,
+              0.5320814569181592
+            ]
+          ],
+          "natural_hz": 2.75,
+          "damping": 0.65,
+          "gain": 0.46,
+          "delay_periods": 0.0,
+          "lowpass_hz": 3.75
+        }
+      },
+      {
+        "center": [
+          -0.08609767800896173,
+          -1.6031933312721085
+        ],
+        "geometry": "circle",
+        "aspect": 1.0,
+        "rotation": 0.7123234877996829,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.65,
+        "L": 1.4,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.5,
+          "floor": 0.28
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 2.75,
+          "secondary_hz": 3.25,
+          "phase": 5.7657868845544815,
+          "pulses": [
+            [
+              0.23111976806855145,
+              0.06609650953584445,
+              1.0
+            ],
+            [
+              0.7111197680685514,
+              0.11246988395223505,
+              0.5661954412275357
+            ]
+          ],
+          "natural_hz": 3.0,
+          "damping": 0.25,
+          "gain": 0.36,
+          "delay_periods": 0.0,
+          "lowpass_hz": 5.0
+        }
+      }
+    ],
+    "intended_visual_role": "Two incoming wave fans crossing without a central knot",
+    "composition_choices": {
+      "rhythm": "unequal_pair",
+      "occupation": "compact"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

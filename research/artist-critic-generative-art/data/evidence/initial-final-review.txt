@@ -1,0 +1,44 @@
+# Iteration 03 — final review
+
+- **DS-A-V01-R03:** Ivory angular loop sits low, supporting a lifted triangular coral and teal fan; separation and opposing diagonals give it poised motion.
+- **DS-A-V02-R03:** The same ivory lower structure surrounds a tiny coral knot and short teal loop; the broad empty upper field feels spare but lopsided.
+- **DS-B-V01-R03:** Three copper wells and nested ridges converge into a dark central fold; lighting and an irregular edge create a tactile object.
+- **DS-B-V02-R03:** The metallic oval keeps its family identity while interior arcs sweep into a larger right-hand well and a tighter center.
+
+## A
+
+**Appeal:** A-V01 has an engaging suspended fan and negative space. A-V02 is unusually quiet but its small central knot feels less resolved. Retain A-D01-R01 and A-V01-R03 as individually appealing; A-D02-R01 has a distinctive dense cage and remains a candidate, not an owner-approved choice.
+
+**Family identity:** Warm ground, three opaque colors, tilted view and ivory framed curves connect all four, although saturation and fixed view contribute strongly to that identity.
+
+**Specific resemblance:** Inspected Laposky Oscillon reproduction shares oscillatory crossings; its white luminous central crossing, upper loop and diagonal streak differ from the colored opaque rails and spacious pale ground. This narrow reference check cannot establish novelty.
+
+**Data response:** V01's lifted coral/teal fan shrinks to a small knot/loop in V02, while the ivory spatial form persists. This is a conspicuous visual response to the single-channel timing intervention, consistent with both changed pair products and the identical third pair; occlusion can affect visible pixels. It is not a calibrated display of phase alone.
+
+**Prediction comparison:** Predicted shared palette, framing, and changed coral/teal crossings and voids are visible; unchanged ivory is numerically supported. The strength and direction of collapse were not predicted.
+
+## B
+
+**Appeal:** B-D01-R01 remains compelling for its contrasting smooth wells and etched ridges; B-V01-R03 has an expressive central fold and broad glints; B-V02-R03 has a pleasing open right-hand well. B-D02-R01 is energetic but crowded.
+
+**Family identity:** Warm copper, dark ground, bounded irregular object and multiple overlapping ridge fields persist across all four. Promising coherent family, though fixed material and radial scaffolding contribute strongly.
+
+**Specific resemblance:** Inspected John Aslanidis Sonic Network No. 17 is a substantial structural precedent: multiple centers and intersecting concentric check patterns evoke B's fields. Its multicolored rectangular edge-to-edge optical painting and center arrangement differ from B's bounded, lighted copper relief. Shared grammar is not proof of copying; closer works may exist.
+
+**Data response:** The delay rearranges the relief: the lower and right pockets and ridge crossings shift while copper silhouette remains. Numerically the two unaffected resonators are unchanged and the third is a circularly shifted history. The composite is nonlinear and this appearance is not a physical plate simulation.
+
+**Prediction comparison:** Predicted persistent relief identity and rearranged pockets/ridges are visible. Differences are spatially distributed rather than simply a rigid rotation; exact outlines change somewhat as expected from aggregate-envelope masking.
+
+**C:** Preserve DS-C-D01-R01 and DS-C-D02-R01 as appealing and materially responsive; defer the family because its fixed spiral and repeated blades dominate. No held-out validation was performed for C.
+
+**A R02:** Unselected after paired comparison; preserve both radial-compression images as historical evidence. Rounding removed the angular frame but yielded less distinctive loop bundles in this critic's judgment.
+
+V02 circularly shifts channel 1 by 48 samples (.375 seconds at 128 Hz); channels 0 and 2 are identical, with maximum per-channel Fourier magnitude error 2.84e-14. Checks report unchanged A pair 2 product exactly and unchanged resonators 0/2; channel 1 resonator shift error 8.78e-17. Pair-product and image differences establish a response for this intervention, not perceptual interpretability, artistic merit, or real-world generalization.
+
+Retain A and B as promising distinct families and retain named strong individual images; neither is declared a winner. Results support meaningful response to a controlled synthetic timing shift, not worldwide originality, a readable instrument, or generalization to arbitrary real-world data.
+
+Inspected references: [Laposky Oscillon](https://digitalartmuseum.org/laposky/images/blz7boven.jpg), [Aslanidis Sonic Network No. 17](https://johnaslanidis.com/work/sonic-network-series), [Nervous System Floraform](https://n-e-r-v-o-u-s.com/blog/?p=6721). Reference search is limited; worldwide novelty cannot be certified.
+
+Early artist and critic reviews were procedurally separated; approval-prefix notifications exposed portions of critic text to artist after the artist reported its response submitted. Do not claim a double-blind review. Owner's question about A-D02 was inquiry, not approval.
+
+The twelve-image budget and three-review limit are exhausted. No further tuning, renders, final 2K, publication or production approval follows.

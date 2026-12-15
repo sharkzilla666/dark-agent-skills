@@ -1,0 +1,24 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Long capsule basin meets a fine flattened satellite, giving a clear broad-versus-fine horizontal relationship.",
+    "nearest": "C0007",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Long horizontal capsule intersected by a small upper-right dense oval.",
+    "nearest": [
+      "C0007",
+      "C0106",
+      "C0086",
+      "C0051",
+      "C0109",
+      "C0087"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

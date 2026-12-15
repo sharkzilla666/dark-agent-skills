@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "nearest": "C0324",
+    "reason": "A dense curved ripple front descends from the upper-left across oblique molten ridges; its compressed evenly spaced sweep gives a forceful edge-to-edge rhythm.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Cropped arcs interrupted by molten bead-like ridges give vivid close-up texture.",
+    "nearest": "C0324",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

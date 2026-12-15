@@ -1,0 +1,25 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Strong upper oval and lower circles counterbalance a faint cropped left chamber; open center gives the group breathing space.",
+    "nearest": "C0059",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Four separated centers clustered on the right with an open left circle.",
+    "nearest": [
+      "C0001",
+      "C0049",
+      "C0032",
+      "C0061",
+      "C0011",
+      "C0043",
+      "C0059"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

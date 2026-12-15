@@ -1,0 +1,18 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Cropped left rings, a firm upper-right disk and a small low chamber form a steep unequal triangle across a fine mesh.",
+    "nearest": "C0089",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Three cropped ring fields have energy but the lower eye feels incidental.",
+    "nearest": "C0089",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "superseded",
+  "superseded_by": "C0281"
+}

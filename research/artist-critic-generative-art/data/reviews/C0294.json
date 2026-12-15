@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "nearest": "C0006",
+    "reason": "Two narrow oblique centers interlock through a tight scalloped bridge; the compressed diagonal silhouette gives the binary motif a compelling woven density.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two diagonally linked centers and broken copper ribs create energetic texture.",
+    "nearest": "C0006",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

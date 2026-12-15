@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "nearest": "C0014",
+    "reason": "Fine dark parallel ridges traverse the full frame on a steep diagonal with only a subtle bend; the continuous band field works through material rhythm without a central aperture.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Stripes dominate this cropped image; tiny disruption feels more spare than C0014.",
+    "nearest": "C0014",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

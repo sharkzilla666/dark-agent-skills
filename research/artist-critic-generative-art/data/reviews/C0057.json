@@ -1,0 +1,27 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Strong central oval, small upper circle and fine lower-left satellite produce clear unequal three-part movement.",
+    "nearest": "C0009",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small upper-left and large lower-right eye plus cropped corner ripple.",
+    "nearest": [
+      "C0001",
+      "C0074",
+      "C0032",
+      "C0045",
+      "C0073",
+      "C0009",
+      "C0041",
+      "C0025",
+      "C0049"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A tiny fine-ring satellite meets a large soft diagonal capsule, making a clean extreme scale contrast.",
+    "nearest": "C0135",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large diagonal capsule meets a tiny free-standing target across open space.",
+    "nearest": [
+      "C0135",
+      "C0129",
+      "C0068"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

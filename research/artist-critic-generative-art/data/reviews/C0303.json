@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "nearest": "C0287",
+    "reason": "A compact angular lower-left well touches a soft triangular upper-right pocket in open copper; the unequal shapes and spare surrounding field make the pair legible and expressive.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Asymmetric angular double islands feel like a single molten form.",
+    "nearest": "C0079",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

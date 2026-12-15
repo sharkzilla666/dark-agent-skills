@@ -1,0 +1,23 @@
+{
+  "artist": {
+    "decision": "reject",
+    "pattern": "Nested",
+    "reason": "Same soft upper rectangular focus and broad outer steps as C0034; keep C0034's larger, more assured chamber.",
+    "nearest": "C0034",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Broad horizontal rounded target in upper frame and descending arcs closely repeat accepted C0034; crop and location shift.",
+    "nearest": [
+      "C0050",
+      "C0105",
+      "C0092",
+      "C0034",
+      "C0097"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reject"
+}

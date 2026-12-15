@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "The top capsule, large lower circle and right upright loop substantially revisit C0208; the crossing lines crowd their interiors without improving the arrangement.",
+    "nearest": "C0208",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Strong capsule at top and round center below intersect with a fine right-hand loop.",
+    "nearest": "C0144",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

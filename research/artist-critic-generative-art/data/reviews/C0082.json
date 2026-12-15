@@ -1,0 +1,24 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Compact stretched rectangular chamber sits high and left inside generous quiet copper.",
+    "nearest": "C0034",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Compact horizontal rectangle inset amid broad open space.",
+    "nearest": [
+      "C0079",
+      "C0093",
+      "C0090",
+      "C0096",
+      "C0034",
+      "C0050"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,535 @@
+{
+  "status": "Approved by primary artist for B004 rendering",
+  "recipe_version": "copper300-b004",
+  "expected_source_version_with_current_renderer": "034f997015f7375a",
+  "scope": "Only sampler recipe branches and this note; no controller, renderer, SSD or accepted-ledger mutations",
+  "evidence_files": [
+    "copper300-B003-artist-partial.json",
+    "copper300-B003-artist-extension.json"
+  ],
+  "changes": [
+    {
+      "regime": "04_tidal_front",
+      "evidence": "C0116 repeats C0036 paired U-band placement; C0084/C0100/C0132 demonstrate successful open sweeps worth preserving.",
+      "implementation": "Keep open_sweep. Add edge_shoulder with displaced bend and narrower occupied width; add cross_current with two unequal fronts at distinct centers and angles.",
+      "branches": [
+        "open_sweep",
+        "edge_shoulder",
+        "cross_current"
+      ]
+    },
+    {
+      "regime": "10_diagonal_chain",
+      "evidence": "C0138 repeats C0074 four-center diagonal chain, while C0090/C0106/C0122 show useful compact hierarchy variations.",
+      "implementation": "Keep bowed_chain. Add elbow and two_islands arrangements; change centers, orientations, unequal weights and envelope widths together. Shared input-carrier fields remain identical within each source group; authored delays and response differences remain intact.",
+      "branches": [
+        "bowed_chain",
+        "elbow",
+        "two_islands"
+      ]
+    },
+    {
+      "regime": "12_cross_scale_weave",
+      "evidence": "C0092 repeats C0044 broad oval plus fine cluster; C0108 has weak hierarchy. C0124/C0140 preserve useful tall or diagonal variations.",
+      "implementation": "Keep bowl_cluster. Add opposite_rims, grazing_fan and capsule_crossbar: relocate broad geometry and both small centers, use two subordinate local fine envelopes with low floors.",
+      "branches": [
+        "bowl_cluster",
+        "opposite_rims",
+        "grazing_fan",
+        "capsule_crossbar"
+      ]
+    },
+    {
+      "regime": "13_annular_archipelago",
+      "evidence": "C0093 is nearly blank with a single short packet, radius 1.15 and width .18; C0125/C0141 have resolved multi-packet annuli. Primary artist identified possible packet/window mismatch.",
+      "implementation": "Only single_burst + annulus_radius > 1 + annulus_width < .25 becomes an explicitly recorded sustained source with no pulses. Original envelope and all multi-packet settings stay intact. No guessed lag correction, output normalization or chronological reinterpretation.",
+      "branches": [
+        "established",
+        "sustained_outer_annulus"
+      ]
+    }
+  ],
+  "preservation": "Separate deterministic layout RNG leaves untouched regimes and established branches with exactly the original B003 channels. Geometry family, copper shading, native size, signal solver and public Pattern classification are unchanged. Layout labels are internal recipe metadata only.",
+  "validation": {
+    "cases": 16000,
+    "seeds_per_regime": 1000,
+    "determinism": "passed; repeated generation and unchanged global RNG",
+    "finite_json": "passed",
+    "renderer_parameter_ranges": "passed; existing geometry, response, envelope ranges",
+    "positive_jacobian": "passed",
+    "unchanged_channel_cases": 13858,
+    "shared_carrier_checks": 6514,
+    "targeted_annulus_cases": 33,
+    "annulus_regressions": {
+      "C0093": "sustained source with original annular envelope",
+      "C0125": "original channels preserved",
+      "C0141": "original channels preserved"
+    },
+    "seconds": 6.669,
+    "observed_bounds": {
+      "sigma": [
+        0.39359999999999995,
+        2.4
+      ],
+      "L": [
+        0.85,
+        2.5
+      ],
+      "weight": [
+        -0.65,
+        1.0
+      ],
+      "natural_hz": [
+        0.75,
+        8.25
+      ]
+    },
+    "layout_coverage": {
+      "04_tidal_front": {
+        "open_sweep": 326,
+        "cross_current": 337,
+        "edge_shoulder": 337
+      },
+      "10_diagonal_chain": {
+        "bowed_chain": 326,
+        "two_islands": 337,
+        "elbow": 337
+      },
+      "12_cross_scale_weave": {
+        "opposite_rims": 257,
+        "bowl_cluster": 239,
+        "capsule_crossbar": 246,
+        "grazing_fan": 258
+      },
+      "13_annular_archipelago": {
+        "established": 967,
+        "sustained_outer_annulus": 33
+      }
+    }
+  },
+  "limitations": [
+    "Recipe validation establishes deterministic finite inputs and accepted parameter ranges, not improved visual quality. B004 images still require artist and critic inspection.",
+    "The 64 scheduled seeds cover every new layout in regimes 04/10/12. None happens to enter the rare annulus guard; the guard was checked across 33 generic seeds and against C0093 explicitly.",
+    "Existing layouts remain possible intentionally; individual weak near-repeats must still be removed by visual curation."
+  ],
+  "workflow_motivation": "The deterministic sampler makes repeated artist-led comparisons and source retention reproducible. A standalone script or scheduled renderer can use these exact recipes at the same rendering cost. This framework adds accumulated review evidence and explicit next-batch version approval; it does not establish faster rendering, lower fees or guaranteed novelty. Visual review remains the quality gate, and additional branches carry curation and maintenance cost.",
+  "batch_plan": {
+    "batch": "B004",
+    "count": 64,
+    "candidate_start": 145,
+    "candidate_end": 208,
+    "seed_formula": "300000 + candidate_number * 7919",
+    "schedule_policy": "Four examples of each existing regime for controlled comparisons, not acceptance quotas. Standard cycle with candidate-slot swaps 195/196, 183/186 and 172/175 ensures every new 04/10/12 layout appears.",
+    "regime_counts": {
+      "01_eccentric_basin": 4,
+      "02_rounded_rectangular_basin": 4,
+      "03_elongated_racetrack": 4,
+      "04_tidal_front": 4,
+      "05_offshore_interference": 4,
+      "06_equal_binary": 4,
+      "07_primary_satellite": 4,
+      "08_opposed_saddle": 4,
+      "09_open_triangle": 4,
+      "10_diagonal_chain": 4,
+      "11_peripheral_court": 4,
+      "12_cross_scale_weave": 4,
+      "13_annular_archipelago": 4,
+      "14_bent_lamination": 4,
+      "15_molten_counterpoint": 4,
+      "16_forked_confluence": 4
+    },
+    "regimes_cli": "01_eccentric_basin,02_rounded_rectangular_basin,03_elongated_racetrack,04_tidal_front,05_offshore_interference,06_equal_binary,07_primary_satellite,08_opposed_saddle,09_open_triangle,10_diagonal_chain,11_peripheral_court,12_cross_scale_weave,13_annular_archipelago,14_bent_lamination,15_molten_counterpoint,16_forked_confluence,01_eccentric_basin,02_rounded_rectangular_basin,03_elongated_racetrack,04_tidal_front,05_offshore_interference,06_equal_binary,07_primary_satellite,08_opposed_saddle,09_open_triangle,10_diagonal_chain,11_peripheral_court,15_molten_counterpoint,13_annular_archipelago,14_bent_lamination,12_cross_scale_weave,16_forked_confluence,01_eccentric_basin,02_rounded_rectangular_basin,03_elongated_racetrack,04_tidal_front,05_offshore_interference,06_equal_binary,10_diagonal_chain,08_opposed_saddle,09_open_triangle,07_primary_satellite,11_peripheral_court,12_cross_scale_weave,13_annular_archipelago,14_bent_lamination,15_molten_counterpoint,16_forked_confluence,01_eccentric_basin,02_rounded_rectangular_basin,04_tidal_front,03_elongated_racetrack,05_offshore_interference,06_equal_binary,07_primary_satellite,08_opposed_saddle,09_open_triangle,10_diagonal_chain,11_peripheral_court,12_cross_scale_weave,13_annular_archipelago,14_bent_lamination,15_molten_counterpoint,16_forked_confluence",
+    "schedule": [
+      {
+        "id": "C0145",
+        "regime": "01_eccentric_basin",
+        "seed": 1448255,
+        "layout": "established"
+      },
+      {
+        "id": "C0146",
+        "regime": "02_rounded_rectangular_basin",
+        "seed": 1456174,
+        "layout": "established"
+      },
+      {
+        "id": "C0147",
+        "regime": "03_elongated_racetrack",
+        "seed": 1464093,
+        "layout": "established"
+      },
+      {
+        "id": "C0148",
+        "regime": "04_tidal_front",
+        "seed": 1472012,
+        "layout": "cross_current"
+      },
+      {
+        "id": "C0149",
+        "regime": "05_offshore_interference",
+        "seed": 1479931,
+        "layout": "established"
+      },
+      {
+        "id": "C0150",
+        "regime": "06_equal_binary",
+        "seed": 1487850,
+        "layout": "established"
+      },
+      {
+        "id": "C0151",
+        "regime": "07_primary_satellite",
+        "seed": 1495769,
+        "layout": "established"
+      },
+      {
+        "id": "C0152",
+        "regime": "08_opposed_saddle",
+        "seed": 1503688,
+        "layout": "established"
+      },
+      {
+        "id": "C0153",
+        "regime": "09_open_triangle",
+        "seed": 1511607,
+        "layout": "established"
+      },
+      {
+        "id": "C0154",
+        "regime": "10_diagonal_chain",
+        "seed": 1519526,
+        "layout": "bowed_chain"
+      },
+      {
+        "id": "C0155",
+        "regime": "11_peripheral_court",
+        "seed": 1527445,
+        "layout": "established"
+      },
+      {
+        "id": "C0156",
+        "regime": "12_cross_scale_weave",
+        "seed": 1535364,
+        "layout": "capsule_crossbar"
+      },
+      {
+        "id": "C0157",
+        "regime": "13_annular_archipelago",
+        "seed": 1543283,
+        "layout": "established"
+      },
+      {
+        "id": "C0158",
+        "regime": "14_bent_lamination",
+        "seed": 1551202,
+        "layout": "established"
+      },
+      {
+        "id": "C0159",
+        "regime": "15_molten_counterpoint",
+        "seed": 1559121,
+        "layout": "established"
+      },
+      {
+        "id": "C0160",
+        "regime": "16_forked_confluence",
+        "seed": 1567040,
+        "layout": "established"
+      },
+      {
+        "id": "C0161",
+        "regime": "01_eccentric_basin",
+        "seed": 1574959,
+        "layout": "established"
+      },
+      {
+        "id": "C0162",
+        "regime": "02_rounded_rectangular_basin",
+        "seed": 1582878,
+        "layout": "established"
+      },
+      {
+        "id": "C0163",
+        "regime": "03_elongated_racetrack",
+        "seed": 1590797,
+        "layout": "established"
+      },
+      {
+        "id": "C0164",
+        "regime": "04_tidal_front",
+        "seed": 1598716,
+        "layout": "open_sweep"
+      },
+      {
+        "id": "C0165",
+        "regime": "05_offshore_interference",
+        "seed": 1606635,
+        "layout": "established"
+      },
+      {
+        "id": "C0166",
+        "regime": "06_equal_binary",
+        "seed": 1614554,
+        "layout": "established"
+      },
+      {
+        "id": "C0167",
+        "regime": "07_primary_satellite",
+        "seed": 1622473,
+        "layout": "established"
+      },
+      {
+        "id": "C0168",
+        "regime": "08_opposed_saddle",
+        "seed": 1630392,
+        "layout": "established"
+      },
+      {
+        "id": "C0169",
+        "regime": "09_open_triangle",
+        "seed": 1638311,
+        "layout": "established"
+      },
+      {
+        "id": "C0170",
+        "regime": "10_diagonal_chain",
+        "seed": 1646230,
+        "layout": "two_islands"
+      },
+      {
+        "id": "C0171",
+        "regime": "11_peripheral_court",
+        "seed": 1654149,
+        "layout": "established"
+      },
+      {
+        "id": "C0172",
+        "regime": "15_molten_counterpoint",
+        "seed": 1662068,
+        "layout": "established"
+      },
+      {
+        "id": "C0173",
+        "regime": "13_annular_archipelago",
+        "seed": 1669987,
+        "layout": "established"
+      },
+      {
+        "id": "C0174",
+        "regime": "14_bent_lamination",
+        "seed": 1677906,
+        "layout": "established"
+      },
+      {
+        "id": "C0175",
+        "regime": "12_cross_scale_weave",
+        "seed": 1685825,
+        "layout": "grazing_fan"
+      },
+      {
+        "id": "C0176",
+        "regime": "16_forked_confluence",
+        "seed": 1693744,
+        "layout": "established"
+      },
+      {
+        "id": "C0177",
+        "regime": "01_eccentric_basin",
+        "seed": 1701663,
+        "layout": "established"
+      },
+      {
+        "id": "C0178",
+        "regime": "02_rounded_rectangular_basin",
+        "seed": 1709582,
+        "layout": "established"
+      },
+      {
+        "id": "C0179",
+        "regime": "03_elongated_racetrack",
+        "seed": 1717501,
+        "layout": "established"
+      },
+      {
+        "id": "C0180",
+        "regime": "04_tidal_front",
+        "seed": 1725420,
+        "layout": "cross_current"
+      },
+      {
+        "id": "C0181",
+        "regime": "05_offshore_interference",
+        "seed": 1733339,
+        "layout": "established"
+      },
+      {
+        "id": "C0182",
+        "regime": "06_equal_binary",
+        "seed": 1741258,
+        "layout": "established"
+      },
+      {
+        "id": "C0183",
+        "regime": "10_diagonal_chain",
+        "seed": 1749177,
+        "layout": "elbow"
+      },
+      {
+        "id": "C0184",
+        "regime": "08_opposed_saddle",
+        "seed": 1757096,
+        "layout": "established"
+      },
+      {
+        "id": "C0185",
+        "regime": "09_open_triangle",
+        "seed": 1765015,
+        "layout": "established"
+      },
+      {
+        "id": "C0186",
+        "regime": "07_primary_satellite",
+        "seed": 1772934,
+        "layout": "established"
+      },
+      {
+        "id": "C0187",
+        "regime": "11_peripheral_court",
+        "seed": 1780853,
+        "layout": "established"
+      },
+      {
+        "id": "C0188",
+        "regime": "12_cross_scale_weave",
+        "seed": 1788772,
+        "layout": "opposite_rims"
+      },
+      {
+        "id": "C0189",
+        "regime": "13_annular_archipelago",
+        "seed": 1796691,
+        "layout": "established"
+      },
+      {
+        "id": "C0190",
+        "regime": "14_bent_lamination",
+        "seed": 1804610,
+        "layout": "established"
+      },
+      {
+        "id": "C0191",
+        "regime": "15_molten_counterpoint",
+        "seed": 1812529,
+        "layout": "established"
+      },
+      {
+        "id": "C0192",
+        "regime": "16_forked_confluence",
+        "seed": 1820448,
+        "layout": "established"
+      },
+      {
+        "id": "C0193",
+        "regime": "01_eccentric_basin",
+        "seed": 1828367,
+        "layout": "established"
+      },
+      {
+        "id": "C0194",
+        "regime": "02_rounded_rectangular_basin",
+        "seed": 1836286,
+        "layout": "established"
+      },
+      {
+        "id": "C0195",
+        "regime": "04_tidal_front",
+        "seed": 1844205,
+        "layout": "edge_shoulder"
+      },
+      {
+        "id": "C0196",
+        "regime": "03_elongated_racetrack",
+        "seed": 1852124,
+        "layout": "established"
+      },
+      {
+        "id": "C0197",
+        "regime": "05_offshore_interference",
+        "seed": 1860043,
+        "layout": "established"
+      },
+      {
+        "id": "C0198",
+        "regime": "06_equal_binary",
+        "seed": 1867962,
+        "layout": "established"
+      },
+      {
+        "id": "C0199",
+        "regime": "07_primary_satellite",
+        "seed": 1875881,
+        "layout": "established"
+      },
+      {
+        "id": "C0200",
+        "regime": "08_opposed_saddle",
+        "seed": 1883800,
+        "layout": "established"
+      },
+      {
+        "id": "C0201",
+        "regime": "09_open_triangle",
+        "seed": 1891719,
+        "layout": "established"
+      },
+      {
+        "id": "C0202",
+        "regime": "10_diagonal_chain",
+        "seed": 1899638,
+        "layout": "bowed_chain"
+      },
+      {
+        "id": "C0203",
+        "regime": "11_peripheral_court",
+        "seed": 1907557,
+        "layout": "established"
+      },
+      {
+        "id": "C0204",
+        "regime": "12_cross_scale_weave",
+        "seed": 1915476,
+        "layout": "bowl_cluster"
+      },
+      {
+        "id": "C0205",
+        "regime": "13_annular_archipelago",
+        "seed": 1923395,
+        "layout": "established"
+      },
+      {
+        "id": "C0206",
+        "regime": "14_bent_lamination",
+        "seed": 1931314,
+        "layout": "established"
+      },
+      {
+        "id": "C0207",
+        "regime": "15_molten_counterpoint",
+        "seed": 1939233,
+        "layout": "established"
+      },
+      {
+        "id": "C0208",
+        "regime": "16_forked_confluence",
+        "seed": 1947152,
+        "layout": "established"
+      }
+    ]
+  },
+  "primary_artist_approval": {
+    "approved": true,
+    "scheduled_recipe_checks": 64,
+    "decision_file": "Experiments/data-signature/copper300-B003-artist-final.json",
+    "basis": "Source and evidence review; all 64 scheduled recipes reproduce the documented layouts deterministically and serialize as finite JSON. Visual quality remains subject to the B004 image review."
+  }
+}

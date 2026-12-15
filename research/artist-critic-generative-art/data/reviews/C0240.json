@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Three separated fine-ring forms combine a tall left capsule, flat upper oval and round lower disk; clear geometric differences hold the compact grouping.",
+    "nearest": "C0048",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three contrasting forms form an engaging elbow around the dominant circle.",
+    "nearest": "C0048",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "The three-ring triangular court is clear but familiar beside C0235 and C0091; the enlarged lower crop reduces breathing room without a stronger relationship.",
+    "nearest": "C0235",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three large centers make a balanced triangular rhythm with varied textures.",
+    "nearest": "C0091",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

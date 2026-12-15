@@ -1,0 +1,25 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Broad left basin and narrow right basin meet in a bent ladder of ridges; coherent cross-scale flow.",
+    "nearest": "C0046",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Tilted broad left eye and tall narrow ring mass crossing right.",
+    "nearest": [
+      "C0016",
+      "C0062",
+      "C0006",
+      "C0061",
+      "C0030",
+      "C0014",
+      "C0046"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

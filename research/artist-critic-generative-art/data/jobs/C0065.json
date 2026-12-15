@@ -1,0 +1,120 @@
+{
+  "id": "C0065",
+  "batch": "B002",
+  "source_version": "8090dd738bb10539",
+  "recipe": {
+    "regime": "01_eccentric_basin",
+    "seed": 814735,
+    "recipe_version": "copper300-b002",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          -0.3403167204279022,
+          -0.2767391005933153
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.95,
+        "rotation": 1.1055805635750937,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 1.5,
+        "readout_phase": 0.35,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.062,
+          "floor": 0.12
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 1.5,
+          "secondary_hz": 2.75,
+          "phase": 0.7315058843653399,
+          "pulses": [
+            [
+              0.2342576676824483,
+              0.0628123857496585,
+              1.0
+            ],
+            [
+              0.7142576676824482,
+              0.14085590730993414,
+              0.7242725421369205
+            ]
+          ],
+          "natural_hz": 1.75,
+          "damping": 0.8,
+          "gain": 0.28,
+          "delay_periods": 0.0,
+          "lowpass_hz": 2.5
+        }
+      },
+      {
+        "center": [
+          -0.3403167204279022,
+          -0.2767391005933153
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.95,
+        "rotation": 1.1055805635750937,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.22,
+        "L": 1.0499999999999998,
+        "readout_phase": 0.35,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.05,
+          "floor": 0.05
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 4.25,
+          "secondary_hz": 6.25,
+          "phase": 0.5712476615609435,
+          "pulses": [
+            [
+              0.17662591230806052,
+              0.08316453168315768,
+              1.0
+            ],
+            [
+              0.7766259123080604,
+              0.09649392798549312,
+              0.6031877205191081
+            ]
+          ],
+          "natural_hz": 4.0,
+          "damping": 0.65,
+          "gain": 0.36,
+          "delay_periods": 0.0,
+          "lowpass_hz": 8.0
+        }
+      }
+    ],
+    "intended_visual_role": "Displaced elongated basin with a broad quiet shoulder",
+    "composition_choices": {
+      "rhythm": "unequal_pair",
+      "occupation": "spreading"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "nearest": "C0054",
+    "reason": "The interlocked vertical figure eight and dense diamond mesh repeat C0054; the incumbent has clearer centers and better separation of the paired fields.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Two vertically aligned centers with crossing rings strongly echo C0054; prefer C0054\u2019s clearer spacing.",
+    "nearest": "C0054",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

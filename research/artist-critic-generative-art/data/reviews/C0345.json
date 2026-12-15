@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "nearest": "C0025",
+    "reason": "Three circular fields occupy the same bent triangular layout as C0025; the dense uniformly rippled ground and cropped lower center weaken the incumbent clarity.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three ring fields and a rippled mesh create dense variation across the frame.",
+    "nearest": "C0025",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

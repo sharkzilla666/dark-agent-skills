@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "nearest": "C0209",
+    "reason": "A tiny dark oval floats inside a huge faint elliptical border; the extreme scale difference and generous blank copper give the simple composition a clear suspended focus.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Tiny isolated eye inside a huge lightly bounded oval makes effective negative space.",
+    "nearest": "C0209",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Dense rounded rectangular bands surround a broad calm center; strong diagonal sweep and clear geometry.",
+    "nearest": "C0019",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large tilted rectangular aperture with dense contour stack.",
+    "nearest": [
+      "A-V13",
+      "C0016",
+      "A-V12",
+      "C0030"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

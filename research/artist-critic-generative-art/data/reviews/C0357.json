@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Flowing",
+    "nearest": "C0373",
+    "reason": "The two cropped flanking fields and central trough closely parallel C0373; after direct comparison prefer C0373 broader, clearer central flowing lane and more organized junction.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Intersecting large cropped discs and fine strands make a dynamic metallic close-up.",
+    "nearest": "C0229",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

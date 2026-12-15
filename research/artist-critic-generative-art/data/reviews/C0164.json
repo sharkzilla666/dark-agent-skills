@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Flowing",
+    "reason": "Closely repeats C0068 paired cropped U-band placement; narrower lower bands and extra empty center do not improve the composition.",
+    "nearest": "C0068",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two large cropped U-shaped sweeps across a clear central field.",
+    "nearest": [
+      "C0068",
+      "C0053"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Flowing",
+    "reason": "Clean full-frame curved bands are attractive but closely revisit C0228's cropped diagonal sweep; the steeper turn and narrow spacing do not materially strengthen it.",
+    "nearest": "C0228",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Abstract curved bands fill the frame with confident graphic rhythm.",
+    "nearest": "C0195",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "nearest": "C0256",
+    "reason": "The long upper capsule, lower round basin and narrow right loop repeat C0256 familiar arrangement; the incumbent retains more dimensional separation and a stronger lower chamber.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Horizontal bar above a bold disc gives a strong two-part architecture.",
+    "nearest": "C0144",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

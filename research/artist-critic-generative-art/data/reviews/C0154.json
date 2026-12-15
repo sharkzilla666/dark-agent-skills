@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Compact central oval is interrupted by two lobed satellite fields; quiet surrounding copper sharpens the dense small knot.",
+    "nearest": "C0106",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Dense oval with a small overlapping right center on a quiet field.",
+    "nearest": [
+      "C0106",
+      "C0090"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

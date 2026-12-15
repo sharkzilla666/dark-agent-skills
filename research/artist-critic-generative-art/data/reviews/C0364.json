@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Broad pale capsule and two fine circular endpoints create a strong contrast of scale and relief, with readable intersections.",
+    "nearest": "C0188",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Broad pill with two fine ring satellites is clear and satisfying.",
+    "nearest": "C0188",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

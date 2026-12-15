@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "nearest": "C0198",
+    "reason": "Two tiny unequal dark jewels sit far apart within broad faint intersecting halos; the restrained circular scaffolding and ample copper space form an unusually airy pair.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small asymmetric paired eyes and intersecting wide rings keep an airy balance.",
+    "nearest": "C0198",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Soft diagonal rectangular chamber sits low and right within broad enclosing steps; its placement and elongated recession differ from C0162's upper horizontal basin.",
+    "nearest": "C0162",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Soft diagonal rounded-rectangle center in broad sparse nested bands.",
+    "nearest": [
+      "C0034",
+      "C0002",
+      "C0114"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

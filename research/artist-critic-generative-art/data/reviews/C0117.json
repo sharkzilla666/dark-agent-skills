@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Fine cropped arcs sweep across the whole surface without a visible center; a small left-side disturbance gives the dense field directional tension.",
+    "nearest": "C0021",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Dense cropped arcs and a narrow striated crossing at the left.",
+    "nearest": [
+      "C0014",
+      "C0021",
+      "C0075",
+      "C0015"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

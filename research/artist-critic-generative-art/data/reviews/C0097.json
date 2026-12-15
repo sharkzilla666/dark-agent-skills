@@ -1,0 +1,25 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Small horizontal basin floats above a distant cropped lower band; effective sparse spacing.",
+    "nearest": "C0001",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small horizontal eye in upper field over a broad lower curved band.",
+    "nearest": [
+      "C0001",
+      "C0093",
+      "C0051",
+      "C0106",
+      "C0023",
+      "C0098",
+      "C0017"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

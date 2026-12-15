@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "reject",
+    "pattern": "Nested",
+    "reason": "Broad upper-left basin follows the same expanding sweep as C0126 but with softer center and weaker troughs; prefer C0126's clearer sculptural steps.",
+    "nearest": "C0126",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Soft cropped upper-left oval and broad descending light and dark bands.",
+    "nearest": [
+      "C0017",
+      "A-V09",
+      "C0044",
+      "C0046"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reject"
+}

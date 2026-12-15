@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "A small low-left enclosed eye pulls the surrounding bands into a long ascending teardrop; the strong direction and asymmetric opening give it a distinct silhouette.",
+    "nearest": "C0062",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Long banded flow hooks tightly into a little eye at the lower left.",
+    "nearest": "C0062",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

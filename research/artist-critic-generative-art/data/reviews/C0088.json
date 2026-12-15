@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Soft lower basin is attractive, but the faint upper chamber and blurred join leave a weak hierarchy.",
+    "nearest": "C0056",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Soft warped diagonal eye and broad wavy material.",
+    "nearest": [
+      "C0079",
+      "C0095",
+      "C0006",
+      "C0090",
+      "C0046",
+      "C0110",
+      "C0056",
+      "C0104"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

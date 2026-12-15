@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "A small dark rounded-square center sits low-left within a large softly squared enclosure; the wide quiet moat and thin outer framing make a balanced variation on C0082.",
+    "nearest": "C0082",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small dark square-like eye against surrounding large corner curves is well balanced.",
+    "nearest": "C0079",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

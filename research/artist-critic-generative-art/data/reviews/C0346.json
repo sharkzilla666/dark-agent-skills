@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "nearest": "C0090",
+    "reason": "A large round central field meets a wide right ellipse and tiny left loop; the strongly unequal three-part horizontal grouping remains legible inside the dense woven surface.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two strong concentric fields and a textured overlap make a forceful horizontal composition.",
+    "nearest": "C0090",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

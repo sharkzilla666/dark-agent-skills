@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Nested",
+    "reason": "This is a polished diagonal oval, but its centered placement and full surrounding annulus closely repeat C0157; the broader pale center adds little compositional benefit.",
+    "nearest": "C0157",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Very close diagonal pill of nested lines; blank center is calmer but incumbent has richer focus.",
+    "nearest": "C0157",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

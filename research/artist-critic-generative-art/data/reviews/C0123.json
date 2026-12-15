@@ -1,0 +1,23 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Three separated unequal targets form an open triangle; the small lower-left oval offsets two larger circles without crowding the copper field.",
+    "nearest": "C0011",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three separated unequal circles make a loose diagonal triangle.",
+    "nearest": [
+      "C0011",
+      "C0057",
+      "C0022",
+      "C0073",
+      "C0107"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

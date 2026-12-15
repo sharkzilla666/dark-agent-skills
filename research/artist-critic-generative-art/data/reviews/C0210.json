@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Bold rounded rectangular steps climb toward an upper-right center; the oblique cropped chamber makes a strong directional basin.",
+    "nearest": "C0002",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Diagonal rectangular rings press confidently against the frame.",
+    "nearest": "C0002",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

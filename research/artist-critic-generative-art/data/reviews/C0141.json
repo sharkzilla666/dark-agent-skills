@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Wide horizontal rounded-rectangle annulus encloses a generous empty center; strong left cropping and dense lower-right ridges give an effective variation on C0013.",
+    "nearest": "C0013",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Broad horizontal rounded rectangle with fine dark border and an open center; C0013 is diagonal and more tightly framed.",
+    "nearest": [
+      "C0013",
+      "C0076",
+      "C0125"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,90 @@
+{
+  "timestamp": "2026-12-15T15:32:24.962533+00:00",
+  "operation": "Use existing 2K companion exports",
+  "fresh_render": false,
+  "changed": [
+    {
+      "index": 0,
+      "candidate": "A-V03",
+      "source": "anchors/A-V03/art-2048.png",
+      "preserved_original": "anchors/A-V03/art-4096.png"
+    },
+    {
+      "index": 1,
+      "candidate": "A-V05",
+      "source": "anchors/A-V05/art-2048.png",
+      "preserved_original": "anchors/A-V05/art-4096.png"
+    },
+    {
+      "index": 2,
+      "candidate": "A-V07",
+      "source": "anchors/A-V07/art-2048.png",
+      "preserved_original": "anchors/A-V07/art-4096.png"
+    },
+    {
+      "index": 3,
+      "candidate": "A-V09",
+      "source": "anchors/A-V09/art-2048.png",
+      "preserved_original": "anchors/A-V09/art-4096.png"
+    },
+    {
+      "index": 4,
+      "candidate": "A-V12",
+      "source": "anchors/A-V12/art-2048.png",
+      "preserved_original": "anchors/A-V12/art-4096.png"
+    },
+    {
+      "index": 5,
+      "candidate": "A-V13",
+      "source": "anchors/A-V13/art-2048.png",
+      "preserved_original": "anchors/A-V13/art-4096.png"
+    },
+    {
+      "index": 6,
+      "candidate": "A-V14",
+      "source": "anchors/A-V14/art-2048.png",
+      "preserved_original": "anchors/A-V14/art-4096.png"
+    },
+    {
+      "index": 7,
+      "candidate": "A-V18",
+      "source": "anchors/A-V18/art-2048.png",
+      "preserved_original": "anchors/A-V18/art-4096.png"
+    },
+    {
+      "index": 8,
+      "candidate": "A-V22",
+      "source": "anchors/A-V22/art-2048.png",
+      "preserved_original": "anchors/A-V22/art-4096.png"
+    },
+    {
+      "index": 9,
+      "candidate": "A-T04",
+      "source": "anchors/A-T04/art-2048.png",
+      "preserved_original": "anchors/A-T04/art-4096.png"
+    },
+    {
+      "index": 10,
+      "candidate": "A-T06",
+      "source": "anchors/A-T06/art-2048.png",
+      "preserved_original": "anchors/A-T06/art-4096.png"
+    },
+    {
+      "index": 11,
+      "candidate": "A-T07",
+      "source": "anchors/A-T07/art-2048.png",
+      "preserved_original": "anchors/A-T07/art-4096.png"
+    },
+    {
+      "index": 12,
+      "candidate": "A-T08",
+      "source": "anchors/A-T08/art-2048.png",
+      "preserved_original": "anchors/A-T08/art-4096.png"
+    }
+  ],
+  "verified_images": 300,
+  "unchanged_other_images": 287,
+  "original_4k_preserved": true,
+  "metadata_attributes_changed": false,
+  "publication_or_mint": false
+}

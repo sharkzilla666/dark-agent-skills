@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Nested",
+    "reason": "The high-left nested oval closely repeats C0289's placement and large surrounding basin; prefer C0289's more sustained dark ring rhythm and clearer inner center.",
+    "nearest": "C0289",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Soft offset eye and broad arcs make a warm, quiet composition.",
+    "nearest": "A-V18",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Three similarly weighted circular islands form a clear balanced triangular court in open copper; the large low-left disk gives a different visual cadence from C0123 tiny third satellite.",
+    "nearest": "C0123",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three separated round targets make a clean triangular composition.",
+    "nearest": "C0123",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

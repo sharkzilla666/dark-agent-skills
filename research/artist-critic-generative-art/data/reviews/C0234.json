@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A vertical sequence of cropped upper loop, slanted middle basin and smaller lower circle creates a clearly staggered chain with open side space.",
+    "nearest": "C0074",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Vertical offset pair with an intricate overlapping upper ellipse reads distinctly.",
+    "nearest": "C0074",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

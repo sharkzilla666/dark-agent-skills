@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Small isolated capsule with very few broad ridges has a clear quiet silhouette; its scale and empty surrounding field distinguish it from the fuller C0051 and C0339.",
+    "nearest": "C0051",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Single horizontal bar floats in an unusually clean, open field.",
+    "nearest": "C0051",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

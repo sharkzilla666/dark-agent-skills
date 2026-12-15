@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Dense dark horizontal rounded-rectangle rings wrap a quiet low-left aperture; the continuous graded outer lanes give this annulus a firm rhythm.",
+    "nearest": "C0221",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Dark horizontal field around an open rounded rectangle is confident and controlled.",
+    "nearest": "C0013",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

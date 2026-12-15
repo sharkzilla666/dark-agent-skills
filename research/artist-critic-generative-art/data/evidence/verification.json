@@ -1,0 +1,50 @@
+{
+  "accepted": 300,
+  "protected": 13,
+  "new": 287,
+  "unique_image_hashes": 300,
+  "all_dimensions_2k_or_4k": true,
+  "all_images_below_50mb": true,
+  "metadata_paths_resolve": true,
+  "exact_target_mapping_unverified": true,
+  "reviews": 7,
+  "reviewed_candidates": 384,
+  "replacements": [
+    {
+      "old": "C0028",
+      "new": "C0044",
+      "batch": "B002",
+      "reason": "Cleaner two-center fine cluster improves the broad upper ellipse composition; replace the unprotected C0028 crowded three-center variant."
+    },
+    {
+      "old": "C0128",
+      "new": "C0160",
+      "batch": "B004",
+      "reason": "Same three-part fork as C0128, but clearer smooth circular and capsule interiors and stronger separation improve its hierarchy; replace C0128."
+    },
+    {
+      "old": "C0150",
+      "new": "C0230",
+      "batch": "B005",
+      "reason": "Same diagonal pair as C0150, but complete smooth interiors and a shorter clear connecting bridge strengthen both centers; replace C0150."
+    },
+    {
+      "old": "C0217",
+      "new": "C0281",
+      "batch": "B006",
+      "reason": "Prefer this version of the three-edge arrangement: the lower circular basin is firmer and more readable, and the connecting field is smoother than C0217. Replace the unprotected incumbent after direct 2K comparison."
+    },
+    {
+      "old": "C0168",
+      "new": "C0376",
+      "batch": "B007",
+      "reason": "Two broad diagonal oval wells join through a compact molten bridge; compared directly with C0168, the local centers and dark enclosing rims are clearer and more forceful. Replace the unprotected incumbent with this stronger rendition."
+    }
+  ],
+  "numpy": "2.4.6",
+  "python": "3.11.10 (main, Oct 12 2024, 19:26:54) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "all_dimensions_2048": true,
+  "export_resolution_counts": {
+    "2048x2048": 300
+  }
+}

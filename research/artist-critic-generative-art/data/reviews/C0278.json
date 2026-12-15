@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "nearest": "C0054",
+    "reason": "The vertically stacked interlocked circles substantially repeat C0054; the incumbent has a stronger balanced figure-eight and cleaner distinction between its two centers.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reject",
+    "reason": "Stacked overlapping two-ring mesh repeats incumbent strongly; prefer C0054\u2019s clearer balance.",
+    "nearest": "C0054",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

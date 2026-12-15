@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Soft upright left basin and compact fine right oval float within a broad cropped sweep; clearly different textures balance the sparse pair.",
+    "nearest": "C0190",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Soft large eye and compact hard-edged neighbor balance across the diagonal.",
+    "nearest": "C0190",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

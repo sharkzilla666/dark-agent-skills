@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "completed_on": "2026-12-12",
+  "ssd_run_directory": "<EXPERIMENT_ARCHIVE>/runs/baseline-20261212T191700108712Z",
+  "run_artifact_bytes": 25364895,
+  "status": "passed",
+  "works": [
+    {
+      "source_id": 0,
+      "round_1_nft_id": 1,
+      "generator": "signals_v2",
+      "cover": {
+        "pixel_exact": true,
+        "mean_absolute_error_0_255": 0.0,
+        "maximum_channel_error": 0
+      },
+      "decoded_rgb_frames": {
+        "original_count": 300,
+        "reproduced_count": 300,
+        "all_exact": true,
+        "different_indices": []
+      },
+      "video_format_matches": true,
+      "video_format": {
+        "width": 1446,
+        "height": 1446,
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p",
+        "nb_frames": "300",
+        "avg_frame_rate": "30/1",
+        "duration_seconds": 10.0
+      },
+      "raw_loop_endpoint_mae_0_255": 0.0,
+      "video_file_exact": true,
+      "render_seconds": 96.23,
+      "render_and_verification_seconds": 103.84,
+      "passed": true
+    },
+    {
+      "source_id": 5,
+      "round_1_nft_id": 6,
+      "generator": "textile",
+      "cover": {
+        "pixel_exact": true,
+        "mean_absolute_error_0_255": 0.0,
+        "maximum_channel_error": 0
+      },
+      "decoded_rgb_frames": {
+        "original_count": 300,
+        "reproduced_count": 300,
+        "all_exact": true,
+        "different_indices": []
+      },
+      "video_format_matches": true,
+      "video_format": {
+        "width": 1446,
+        "height": 1446,
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p",
+        "nb_frames": "300",
+        "avg_frame_rate": "30/1",
+        "duration_seconds": 10.0
+      },
+      "raw_loop_endpoint_mae_0_255": 0.0,
+      "video_file_exact": true,
+      "render_seconds": 127.97,
+      "render_and_verification_seconds": 138.72,
+      "passed": true
+    }
+  ],
+  "confinement": "macOS sandbox denies network and filesystem writes outside this SSD run (except /dev/null); source write-open denied.",
+  "limitation": "Only these two recipes were reproduced; this is not validation of all 1000 works or an artistic quality judgment.",
+  "original_source_integrity": {
+    "checked": 108,
+    "changed_paths": [],
+    "elapsed_seconds": 252.03
+  }
+}

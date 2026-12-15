@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Three unequal ring objects form a readable diagonal chain with quiet flanks.",
+    "nearest": "C0026",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three overlapping centers in a clear rising diagonal.",
+    "nearest": [
+      "A-V05",
+      "C0006",
+      "A-V14",
+      "C0026"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

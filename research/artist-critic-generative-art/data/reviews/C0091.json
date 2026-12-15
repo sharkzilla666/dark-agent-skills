@@ -1,0 +1,24 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Three separated ellipses with differing orientation leave a clear open central field.",
+    "nearest": "C0059",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three distinct separated ovals in triangular arrangement.",
+    "nearest": [
+      "C0067",
+      "C0083",
+      "C0014",
+      "C0087",
+      "C0059",
+      "C0011"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

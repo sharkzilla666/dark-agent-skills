@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Wide close-set chambers create a muscular diagonal crossing; rounded bead-like junctions suit the heavy relief and differ from C0008's vertical arrangement.",
+    "nearest": "C0008",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Elongated horizontal knot of irregular overlapping bands.",
+    "nearest": [
+      "C0008",
+      "A-V13",
+      "C0016",
+      "C0019"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

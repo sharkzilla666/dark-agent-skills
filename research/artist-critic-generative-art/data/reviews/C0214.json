@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two vertically stacked circles touch through a short narrow bridge; unequal sizes and clear interiors hold the figure-eight rhythm.",
+    "nearest": "C0054",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two clean circular centers meet at a legible pinched bridge.",
+    "nearest": "C0054",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

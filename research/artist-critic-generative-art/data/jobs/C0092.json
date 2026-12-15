@@ -1,0 +1,136 @@
+{
+  "id": "C0092",
+  "batch": "B003",
+  "source_version": "707d3bc1820777d7",
+  "recipe": {
+    "regime": "12_cross_scale_weave",
+    "seed": 1028548,
+    "recipe_version": "copper300-b003",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          -0.637399318908235,
+          -0.989303850318656
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.8,
+        "rotation": 1.212505799001049,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 2.5,
+        "readout_phase": 0.35,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.5,
+          "floor": 0.2
+        },
+        "signal": {
+          "mode": "sustained",
+          "frequency_hz": 2.0,
+          "secondary_hz": 3.25,
+          "phase": 5.434053988669541,
+          "pulses": [],
+          "natural_hz": 2.25,
+          "damping": 0.4,
+          "gain": 0.36,
+          "delay_periods": 0.0,
+          "lowpass_hz": 3.75
+        }
+      },
+      {
+        "center": [
+          0.16398964878369465,
+          -0.27496798921292726
+        ],
+        "geometry": "circle",
+        "aspect": 1.0,
+        "rotation": 1.212505799001049,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.35,
+        "L": 0.95,
+        "readout_phase": 0.35,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.5663999999999999,
+          "floor": 0.025
+        },
+        "signal": {
+          "mode": "sustained",
+          "frequency_hz": 4.75,
+          "secondary_hz": 5.25,
+          "phase": 3.9764092095578576,
+          "pulses": [],
+          "natural_hz": 4.5,
+          "damping": 0.65,
+          "gain": 0.46,
+          "delay_periods": 0.0,
+          "band_center_hz": 4.75,
+          "band_sigma_hz": 1.5
+        }
+      },
+      {
+        "center": [
+          -0.004826070158224338,
+          0.3007934657648465
+        ],
+        "geometry": "circle",
+        "aspect": 1.0,
+        "rotation": 1.212505799001049,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.22,
+        "L": 1.15,
+        "readout_phase": 0.15,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.5663999999999999,
+          "floor": 0.025
+        },
+        "signal": {
+          "mode": "beating",
+          "frequency_hz": 6.75,
+          "secondary_hz": 8.75,
+          "phase": 2.4334168650688137,
+          "pulses": [],
+          "natural_hz": 7.0,
+          "damping": 0.65,
+          "gain": 0.46,
+          "delay_periods": 0.0,
+          "band_center_hz": 6.75,
+          "band_sigma_hz": 1.5
+        }
+      }
+    ],
+    "intended_visual_role": "Large sweep supporting localized finer interference",
+    "composition_choices": {
+      "rhythm": "continuous",
+      "occupation": "spreading"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

@@ -1,0 +1,74 @@
+{
+  "id": "C0162",
+  "batch": "B004",
+  "source_version": "034f997015f7375a",
+  "recipe": {
+    "regime": "02_rounded_rectangular_basin",
+    "seed": 1582878,
+    "recipe_version": "copper300-b004",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          0.6281519659618818,
+          -0.39739792105422866
+        ],
+        "geometry": "superellipse",
+        "aspect": 2.1,
+        "rotation": 0.26890248342468054,
+        "p": 2.8,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 2.0,
+        "readout_phase": 0.35,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.2389999999999999,
+          "floor": 0.12
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 2.5,
+          "secondary_hz": 3.0,
+          "phase": 4.578535373719613,
+          "pulses": [
+            [
+              0.2040962678385897,
+              0.06772710679246502,
+              1.0
+            ],
+            [
+              0.6840962678385897,
+              0.09971960089163787,
+              0.4512626828116855
+            ]
+          ],
+          "natural_hz": 3.25,
+          "damping": 0.65,
+          "gain": 0.36,
+          "delay_periods": 0.0,
+          "lowpass_hz": 2.5
+        }
+      }
+    ],
+    "intended_visual_role": "Rounded rectangular chambers with calm copper corners",
+    "composition_choices": {
+      "rhythm": "unequal_pair",
+      "occupation": "spreading",
+      "layout": "established"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

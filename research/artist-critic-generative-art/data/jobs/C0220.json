@@ -1,0 +1,185 @@
+{
+  "id": "C0220",
+  "batch": "B005",
+  "source_version": "034f997015f7375a",
+  "recipe": {
+    "regime": "12_cross_scale_weave",
+    "seed": 2042180,
+    "recipe_version": "copper300-b004",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          -1.175187134125584,
+          -0.06273117076618812
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.8,
+        "rotation": 0.26738979909931804,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 2.5,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.5,
+          "floor": 0.2
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 2.5,
+          "secondary_hz": 3.75,
+          "phase": 4.418408501682031,
+          "pulses": [
+            [
+              0.2220929926512184,
+              0.045,
+              0.6
+            ],
+            [
+              0.4920929926512184,
+              0.085,
+              1.0
+            ],
+            [
+              0.8420929926512184,
+              0.055,
+              0.35
+            ]
+          ],
+          "natural_hz": 2.75,
+          "damping": 0.25,
+          "gain": 0.36,
+          "delay_periods": 0.0,
+          "lowpass_hz": 3.0
+        }
+      },
+      {
+        "center": [
+          0.268186065414022,
+          -0.6004800032621784
+        ],
+        "geometry": "circle",
+        "aspect": 1.0,
+        "rotation": 0.26738979909931804,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.35,
+        "L": 0.95,
+        "readout_phase": 0.35,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.48,
+          "floor": 0.025
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 6.75,
+          "secondary_hz": 8.75,
+          "phase": 2.050832607657819,
+          "pulses": [
+            [
+              0.1838413667230373,
+              0.045,
+              0.6
+            ],
+            [
+              0.4538413667230373,
+              0.085,
+              1.0
+            ],
+            [
+              0.8038413667230373,
+              0.055,
+              0.35
+            ]
+          ],
+          "natural_hz": 7.0,
+          "damping": 0.4,
+          "gain": 0.28,
+          "delay_periods": 0.0,
+          "band_center_hz": 6.75,
+          "band_sigma_hz": 2.0
+        }
+      },
+      {
+        "center": [
+          0.6973155570431587,
+          -0.04744485120209607
+        ],
+        "geometry": "circle",
+        "aspect": 1.0,
+        "rotation": 0.26738979909931804,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.22,
+        "L": 1.15,
+        "readout_phase": 0.35,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 0.48,
+          "floor": 0.025
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 6.75,
+          "secondary_hz": 8.75,
+          "phase": 5.418683330898667,
+          "pulses": [
+            [
+              0.2161373173053563,
+              0.045,
+              0.6
+            ],
+            [
+              0.48613731730535625,
+              0.085,
+              1.0
+            ],
+            [
+              0.8361373173053563,
+              0.055,
+              0.35
+            ]
+          ],
+          "natural_hz": 7.0,
+          "damping": 0.25,
+          "gain": 0.36,
+          "delay_periods": 0.0,
+          "band_center_hz": 6.75,
+          "band_sigma_hz": 2.0
+        }
+      }
+    ],
+    "intended_visual_role": "Broad field with localized fine centers at a cluster, opposite rims or grazing edge",
+    "composition_choices": {
+      "rhythm": "three_intervals",
+      "occupation": "middle",
+      "layout": "bowl_cluster"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

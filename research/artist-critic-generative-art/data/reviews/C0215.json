@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A dense small upper oval grazes a broad polished lower basin; fine diagonal interference lights the larger chamber without hiding its center.",
+    "nearest": "C0023",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Tiny dense island touches the larger soft elliptical field beautifully.",
+    "nearest": "C0023",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

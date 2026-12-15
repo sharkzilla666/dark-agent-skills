@@ -1,0 +1,123 @@
+{
+  "id": "C0296",
+  "batch": "B006",
+  "source_version": "034f997015f7375a",
+  "recipe": {
+    "regime": "08_opposed_saddle",
+    "seed": 2644024,
+    "recipe_version": "copper300-b004",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          -0.7615006228111816,
+          0.07153182129781535
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.8,
+        "rotation": -0.2910560648707758,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1.0,
+        "L": 2.3,
+        "readout_phase": 0.15,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.25,
+          "floor": 0.2
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 1.5,
+          "secondary_hz": 3.5,
+          "phase": 2.981044660015177,
+          "pulses": [
+            [
+              0.14867448926454607,
+              0.07475345083111982,
+              1.0
+            ],
+            [
+              0.628674489264546,
+              0.14388081240782163,
+              0.40056395545426987
+            ]
+          ],
+          "natural_hz": 1.75,
+          "damping": 0.4,
+          "gain": 0.32,
+          "delay_periods": 0.0,
+          "lowpass_hz": 2.5,
+          "source_group": "shared_main"
+        }
+      },
+      {
+        "center": [
+          0.7615006228111816,
+          -0.07153182129781535
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.8,
+        "rotation": -0.2910560648707758,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": -0.65,
+        "L": 2.3,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.25,
+          "floor": 0.2
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 1.5,
+          "secondary_hz": 3.5,
+          "phase": 2.981044660015177,
+          "pulses": [
+            [
+              0.14867448926454607,
+              0.07475345083111982,
+              1.0
+            ],
+            [
+              0.628674489264546,
+              0.14388081240782163,
+              0.40056395545426987
+            ]
+          ],
+          "natural_hz": 1.75,
+          "damping": 0.4,
+          "gain": 0.32,
+          "delay_periods": 0.0,
+          "lowpass_hz": 2.5,
+          "source_group": "shared_main"
+        }
+      }
+    ],
+    "intended_visual_role": "Broad opposed crests and a cancellation corridor",
+    "composition_choices": {
+      "rhythm": "unequal_pair",
+      "occupation": "spreading",
+      "layout": "established"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

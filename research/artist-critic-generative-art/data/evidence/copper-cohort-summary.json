@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "run_directory": "<RUN_ARCHIVE>/copper-cohort-20261215T002929Z",
+  "gallery": "<RUN_ARCHIVE>/copper-cohort-20261215T002929Z/comparison/index.html",
+  "rendered": 32,
+  "development": 24,
+  "heldout": 8,
+  "summary": "32 native 4K samples completed: 13 artist retains, 10 reserves, 9 rejects. Frozen public Pattern values Concentric and Overlapping matched all eight held-out images; Composition is Full-frame throughout. The held-out review passed within its limited scope. The 13-work shortlist demonstrates useful variation, not readiness for 300 distinct finished works.",
+  "owner_policy": "Choose artist preference when artist and critic disagree on aesthetics; keep technical and data-integrity findings separate.",
+  "metadata_records": 32,
+  "production_ids_assigned": 0,
+  "uploads": 0,
+  "frozen_file_count": 530,
+  "artist_selection_counts": {
+    "retain": 13,
+    "reserve": 10,
+    "reject": 9
+  },
+  "native_4k_bytes_range": [
+    8184341,
+    20087963
+  ]
+}

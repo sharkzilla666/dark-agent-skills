@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Broad diagonal ridges sweep across the frame; a small interrupted knot enriches the current without becoming the enclosing compositional focus.",
+    "nearest": "C0254",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small interrupted eye embedded in curving diagonal bands gives strong rhythm.",
+    "nearest": "C0254",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Nested",
+    "reason": "Very soft isolated basin has little internal articulation; broad illumination alone does not yet sustain the image.",
+    "nearest": "C0017",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Soft broad tilted single oval; much sparser than C0033.",
+    "nearest": [
+      "C0001",
+      "C0053",
+      "C0032",
+      "C0075",
+      "C0017",
+      "C0065",
+      "C0033",
+      "C0042"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

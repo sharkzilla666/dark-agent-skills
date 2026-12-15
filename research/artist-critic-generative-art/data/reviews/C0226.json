@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Compact rounded-square core floats high-right inside broad sweeping outer terraces; the tight dark center and spacious perimeter are well balanced.",
+    "nearest": "C0162",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small squared core against open copper and edge bands has good spatial rhythm.",
+    "nearest": "C0162",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

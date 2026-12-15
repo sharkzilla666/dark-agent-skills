@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "A tiny soft rounded-square nucleus is enclosed by a huge dark angular rim with ample flat copper between; the extreme scale separation gives the nested family a compelling pause.",
+    "nearest": "C0061",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large open rounded-square interior frames a much smaller nested center.",
+    "nearest": "C0061",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

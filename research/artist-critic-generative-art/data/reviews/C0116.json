@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "reject",
+    "pattern": "Flowing",
+    "reason": "Repeats C0036's two descending U-shaped bands and large quiet interval; the extra clipped top fragment adds less than the accepted version's cleaner spacing.",
+    "nearest": "C0036",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Two sweeping parallel arcs in virtually the same placement as C0036; prefer C0036 for its cleaner spacing.",
+    "nearest": [
+      "C0036",
+      "A-V14"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reject"
+}

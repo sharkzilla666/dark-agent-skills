@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Tall rounded-diamond terraces pull the core below center; crisp dense edges and the higher pointed shoulder distinguish it from C0061.",
+    "nearest": "C0061",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Concentric rounded-square field closely echoes C0061, with a rotated axis and brighter outer lines; prefer C0061 for its more settled rhythm.",
+    "nearest": [
+      "C0061",
+      "C0019",
+      "C0130"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

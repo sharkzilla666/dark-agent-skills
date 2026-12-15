@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Broad gently curving diagonal lanes fill the frame without a local well; varied band widths and smooth relief create a calm flowing field distinct from C0174's visible eye.",
+    "nearest": "C0174",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Diagonal parallel bands are pleasing but the cropped field has limited focal interest.",
+    "nearest": "C0152",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

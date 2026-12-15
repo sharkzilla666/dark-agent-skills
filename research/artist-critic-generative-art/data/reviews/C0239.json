@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "One compact star-like center is enclosed by broken molten rounded-square folds; a coherent irregular single focus survives the soft surface.",
+    "nearest": "C0172",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Single distorted star enclosed in molten rounded rings feels cohesive.",
+    "nearest": "C0172",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

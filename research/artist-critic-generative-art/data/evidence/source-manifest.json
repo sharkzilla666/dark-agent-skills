@@ -1,0 +1,236 @@
+{
+  "evidence/copper-no-angular-reviews.json": {
+    "source": "<WORKSPACE>/Experiments/data-signature/copper-no-angular-reviews.json",
+    "treatment": "Text copied; local archive/workspace/home prefixes replaced with placeholders."
+  },
+  "evidence/copper300-artist-design.json": {
+    "source": "<WORKSPACE>/Experiments/data-signature/copper300-artist-design.json",
+    "treatment": "Text copied; local archive/workspace/home prefixes replaced with placeholders."
+  },
+  "evidence/copper300-critic-protocol.json": {
+    "source": "<WORKSPACE>/Experiments/data-signature/copper300-critic-protocol.json",
+    "treatment": "Text copied; local archive/workspace/home prefixes replaced with placeholders."
+  },
+  "evidence/copper300-B004-recipe-note.json": {
+    "source": "<WORKSPACE>/Experiments/data-signature/copper300-B004-recipe-note.json",
+    "treatment": "Text copied; local archive/workspace/home prefixes replaced with placeholders."
+  },
+  "evidence/copper300-audit-artist-final.json": {
+    "source": "<WORKSPACE>/Experiments/data-signature/copper300-audit-artist-final.json",
+    "treatment": "Text copied; local archive/workspace/home prefixes replaced with placeholders."
+  },
+  "evidence/copper300-audit-critic.json": {
+    "source": "<WORKSPACE>/Experiments/data-signature/copper300-audit-critic.json",
+    "treatment": "Text copied; local archive/workspace/home prefixes replaced with placeholders."
+  },
+  "evidence/copper-cohort-summary.json": {
+    "source": "<WORKSPACE>/Experiments/data-signature/copper-cohort-summary.json",
+    "treatment": "Text copied; local archive/workspace/home prefixes replaced with placeholders."
+  },
+  "evidence/copper300-trait-catalog.json": {
+    "source": "<WORKSPACE>/Experiments/data-signature/copper300-trait-catalog.json",
+    "treatment": "Text copied; local archive/workspace/home prefixes replaced with placeholders."
+  },
+  "supplement/initial-brief.txt": {
+    "source": "<RUN_ARCHIVE>/data-signature-20261214T011730Z/protocol/experiment-brief.md",
+    "treatment": "Text copied; local archive/workspace/home prefixes replaced with placeholders."
+  },
+  "supplement/B007-review-brief.json": {
+    "source": "<RUN_ARCHIVE>/copper300-20261215T014404Z/batches/B007/review-brief.json",
+    "treatment": "Text copied; local archive/workspace/home prefixes replaced with placeholders."
+  },
+  "evidence/initial-final-review.txt": {
+    "source": "<RUN_ARCHIVE>/data-signature-20261214T011730Z/critiques/iteration-03.md",
+    "treatment": "Text copied; local archive/workspace/home prefixes replaced with placeholders."
+  },
+  "evidence/round1-reproduction.json": {
+    "source": "<WORKSPACE>/Experiments/round-02/reproduction-result.json",
+    "treatment": "Text copied; local archive/workspace/home prefixes replaced with placeholders."
+  },
+  "evidence/environment.json": {
+    "source": "<RUN_ARCHIVE>/copper300-20261215T014404Z/environment.json",
+    "treatment": "Text copied; local archive/workspace/home prefixes replaced with placeholders."
+  },
+  "images": {
+    "R1-0": {
+      "source": "<ROUND1_ARCHIVE>/covers/0.png",
+      "native_dimensions": [
+        1446,
+        1446
+      ]
+    },
+    "R1-5": {
+      "source": "<ROUND1_ARCHIVE>/covers/5.png",
+      "native_dimensions": [
+        1446,
+        1446
+      ]
+    },
+    "B-D01": {
+      "source": "<RUN_ARCHIVE>/data-signature-20261214T011730Z/jobs/DS-B-D01-R01/frame-00.png",
+      "native_dimensions": [
+        512,
+        512
+      ]
+    },
+    "S04": {
+      "source": "<RUN_ARCHIVE>/copper-traits-20261214T190622Z/jobs/S04/art-2048.png",
+      "native_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "PF01": {
+      "source": "<RUN_ARCHIVE>/copper-sample-20261214T230328Z/jobs/PF01/art-2048.png",
+      "native_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "NA01": {
+      "source": "<RUN_ARCHIVE>/copper-no-angular-20261215T001239Z/jobs/NA01/art-2048.png",
+      "native_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "C0018": {
+      "source": "<RUN_ARCHIVE>/copper300-20261215T014404Z/candidates/C0018/art-2048.png",
+      "native_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "C0002": {
+      "source": "<RUN_ARCHIVE>/copper300-20261215T014404Z/candidates/C0002/art-2048.png",
+      "native_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "C0004": {
+      "source": "<RUN_ARCHIVE>/copper300-20261215T014404Z/candidates/C0004/art-2048.png",
+      "native_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "C0030": {
+      "source": "<RUN_ARCHIVE>/copper300-20261215T014404Z/candidates/C0030/art-2048.png",
+      "native_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "C0093": {
+      "source": "<RUN_ARCHIVE>/copper300-20261215T014404Z/candidates/C0093/art-2048.png",
+      "native_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "C0125": {
+      "source": "<RUN_ARCHIVE>/copper300-20261215T014404Z/candidates/C0125/art-2048.png",
+      "native_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "C0128": {
+      "source": "<RUN_ARCHIVE>/copper300-20261215T014404Z/candidates/C0128/art-2048.png",
+      "native_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "C0160": {
+      "source": "<RUN_ARCHIVE>/copper300-20261215T014404Z/candidates/C0160/art-2048.png",
+      "native_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "A-V03": {
+      "source": "<RUN_ARCHIVE>/copper-cohort-20261215T002929Z/jobs/D05-C2/art-4096.png",
+      "native_dimensions": [
+        4096,
+        4096
+      ]
+    },
+    "C0001": {
+      "source": "<RUN_ARCHIVE>/copper300-20261215T014404Z/candidates/C0001/art-2048.png",
+      "native_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "C0003": {
+      "source": "<RUN_ARCHIVE>/copper300-20261215T014404Z/candidates/C0003/art-2048.png",
+      "native_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "C0044": {
+      "source": "<RUN_ARCHIVE>/copper300-20261215T014404Z/candidates/C0044/art-2048.png",
+      "native_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "C0376": {
+      "source": "<RUN_ARCHIVE>/copper300-20261215T014404Z/candidates/C0376/art-2048.png",
+      "native_dimensions": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "figures/baseline.png": {
+    "panels": [
+      "R1-0",
+      "R1-5",
+      "B-D01"
+    ],
+    "treatment": "Whole image, equal square panels, Lanczos downsampling; no crop, recolor, enhancement or text over the artwork. Panel letters below images."
+  },
+  "figures/angular-comparison.png": {
+    "panels": [
+      "S04",
+      "PF01",
+      "NA01"
+    ],
+    "treatment": "Whole image, equal square panels, Lanczos downsampling; no crop, recolor, enhancement or text over the artwork. Panel letters below images."
+  },
+  "figures/rejections.png": {
+    "panels": [
+      "C0018",
+      "C0002",
+      "C0004",
+      "C0030",
+      "C0093",
+      "C0125"
+    ],
+    "treatment": "Whole image, equal square panels, Lanczos downsampling; no crop, recolor, enhancement or text over the artwork. Panel letters below images."
+  },
+  "figures/replacement.png": {
+    "panels": [
+      "C0128",
+      "C0160"
+    ],
+    "treatment": "Whole image, equal square panels, Lanczos downsampling; no crop, recolor, enhancement or text over the artwork. Panel letters below images."
+  },
+  "figures/collection-examples.png": {
+    "panels": [
+      "A-V03",
+      "C0001",
+      "C0002",
+      "C0003",
+      "C0030",
+      "C0044",
+      "C0160",
+      "C0376"
+    ],
+    "treatment": "Whole image, equal square panels, Lanczos downsampling; no crop, recolor, enhancement or text over the artwork. Panel letters below images."
+  }
+}

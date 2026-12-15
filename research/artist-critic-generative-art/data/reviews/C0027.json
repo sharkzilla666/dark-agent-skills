@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Dispersed chambers leave generous space, but soft lower centers weaken the hierarchy beside C0011.",
+    "nearest": "C0011",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Four widely distributed circles with a quieter central field.",
+    "nearest": [
+      "A-V18",
+      "C0001",
+      "A-V07",
+      "C0032"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

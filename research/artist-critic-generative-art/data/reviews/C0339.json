@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "nearest": "C0371",
+    "reason": "A narrow horizontal dark slit is surrounded by broad softly squared shoulders and fine outer rails; the extended layered basin is more expansive than C0371 isolated compact bar.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Long thin central bar and generous surrounding curves create a calm structure.",
+    "nearest": "C0162",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

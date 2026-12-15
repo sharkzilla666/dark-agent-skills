@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Compact vertical chain has attractive quiet surroundings, but its crowded upper overlaps are less legible than C0010.",
+    "nearest": "C0010",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two unequal vertically linked centers in a mostly open field.",
+    "nearest": [
+      "A-V18",
+      "C0001",
+      "A-V14",
+      "C0032"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

@@ -1,0 +1,357 @@
+{
+  "decisions": {
+    "C0001": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "Compact tilted ring core and broad quiet annulus are crisp; distinct scale and occupancy from A-V18 and C0017.",
+      "nearest": "A-V18",
+      "replaces": null
+    },
+    "C0002": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "Strong rounded-square chamber with graduated dark bands; prefer its firm inner hierarchy over C0018.",
+      "nearest": "C0018",
+      "replaces": null
+    },
+    "C0003": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "Soft broad capsule encloses a quiet long center; calmer and more open than C0019.",
+      "nearest": "C0019",
+      "replaces": null
+    },
+    "C0004": {
+      "decision": "reject",
+      "pattern": "Flowing",
+      "reason": "Uniform dark diagonal interference lacks the clean directional pacing of C0030.",
+      "nearest": "C0030",
+      "replaces": null
+    },
+    "C0005": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Broad cropped incoming rings meet a smaller secondary sweep; large-scale curve remains legible through fine crossings.",
+      "nearest": "C0021",
+      "replaces": null
+    },
+    "C0006": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Two strong diagonal centers organize the fine lattice; distinct paired structure beside A-V13 and C0016.",
+      "nearest": "C0022",
+      "replaces": null
+    },
+    "C0007": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Very broad horizontal basin and fine satellite make a clear scale contrast; striations remain subordinate at full view.",
+      "nearest": "C0023",
+      "replaces": null
+    },
+    "C0008": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Two softened lobes and a narrow molten connection create a coherent vertical relief.",
+      "nearest": "C0024",
+      "replaces": null
+    },
+    "C0009": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Two stacked basins plus a cropped left source sustain a clear asymmetric three-part rhythm.",
+      "nearest": "C0016",
+      "replaces": null
+    },
+    "C0010": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Three unequal ring objects form a readable diagonal chain with quiet flanks.",
+      "nearest": "C0026",
+      "replaces": null
+    },
+    "C0011": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Separated edge chambers leave an open central court; crisp right focus gives the dispersed field hierarchy.",
+      "nearest": "C0027",
+      "replaces": null
+    },
+    "C0012": {
+      "decision": "reserve",
+      "pattern": "Overlapping",
+      "reason": "Broad left rings are attractive, but the fine right cluster crowds the composition; C0028 organizes the similar scale contrast more clearly.",
+      "nearest": "C0028",
+      "replaces": null
+    },
+    "C0013": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "Dense rounded rectangular bands surround a broad calm center; strong diagonal sweep and clear geometry.",
+      "nearest": "C0019",
+      "replaces": null
+    },
+    "C0014": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Long diagonal bands converge on a small right-hand basin, giving the directional field a legible focal interruption.",
+      "nearest": "C0030",
+      "replaces": null
+    },
+    "C0015": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "A clear right basin meets a molten left fold; full-size review shows coherent broad relief rather than an undirected highlight patch.",
+      "nearest": "C0008",
+      "replaces": null
+    },
+    "C0016": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Three unequal lobes organize a dense weave; stronger triangular circulation than a uniform mesh.",
+      "nearest": "C0009",
+      "replaces": null
+    },
+    "C0017": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "Broad softly stepped eccentric basin has calm spacing and a small dark center; distinct rhythm from C0001.",
+      "nearest": "C0001",
+      "replaces": null
+    },
+    "C0018": {
+      "decision": "reject",
+      "pattern": "Nested",
+      "reason": "Essentially repeats C0002's rounded-square target; C0002 has the stronger inner shape and groove hierarchy.",
+      "nearest": "C0002",
+      "replaces": null
+    },
+    "C0019": {
+      "decision": "retain",
+      "pattern": "Nested",
+      "reason": "Long narrow track and dark nested grooves create a taut diagonal; clearly differs from C0003's broad soft interior.",
+      "nearest": "C0003",
+      "replaces": null
+    },
+    "C0020": {
+      "decision": "reserve",
+      "pattern": "Flowing",
+      "reason": "Large cropped turn is distinct, but busy molten interruptions leave little controlled rhythm or rest.",
+      "nearest": "C0004",
+      "replaces": null
+    },
+    "C0021": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Large upper incoming rings and a cropped left knot give directional tension; denser and more sharply articulated than C0005.",
+      "nearest": "C0005",
+      "replaces": null
+    },
+    "C0022": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Unequal paired chambers and a narrow linking neck are strongly readable; broader, quieter rhythm than C0006.",
+      "nearest": "C0006",
+      "replaces": null
+    },
+    "C0023": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Slender quiet-centered ellipse balances a small fine satellite and sparse framing arcs.",
+      "nearest": "C0007",
+      "replaces": null
+    },
+    "C0024": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Two small depressions sit inside a broad oblique molten flow; clear direction separates it from C0008's vertical knot.",
+      "nearest": "C0008",
+      "replaces": null
+    },
+    "C0025": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Two broad linked chambers and a fine cropped satellite establish useful unequal scales.",
+      "nearest": "C0009",
+      "replaces": null
+    },
+    "C0026": {
+      "decision": "reserve",
+      "pattern": "Overlapping",
+      "reason": "Compact vertical chain has attractive quiet surroundings, but its crowded upper overlaps are less legible than C0010.",
+      "nearest": "C0010",
+      "replaces": null
+    },
+    "C0027": {
+      "decision": "reserve",
+      "pattern": "Overlapping",
+      "reason": "Dispersed chambers leave generous space, but soft lower centers weaken the hierarchy beside C0011.",
+      "nearest": "C0011",
+      "replaces": null
+    },
+    "C0028": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Broad upper ellipse and descending fine knot create a strong directional scale progression; prefer this over C0012.",
+      "nearest": "C0012",
+      "replaces": null
+    },
+    "C0029": {
+      "decision": "reject",
+      "pattern": "Nested",
+      "reason": "Closely repeats the protected A-V18 isolated annulus; increased ring density does not improve the composition enough to keep both.",
+      "nearest": "A-V18",
+      "replaces": null
+    },
+    "C0030": {
+      "decision": "retain",
+      "pattern": "Flowing",
+      "reason": "Clean bent diagonal strata sustain intentional all-over rhythm with subtle broad illumination; stronger than C0004.",
+      "nearest": "C0014",
+      "replaces": null
+    },
+    "C0031": {
+      "decision": "reserve",
+      "pattern": "Nested",
+      "reason": "Soft isolated chamber is distinct but underarticulated; lower spur weakens its silhouette. Visually Nested, although two recipe fields contribute.",
+      "nearest": "C0003",
+      "replaces": null
+    },
+    "C0032": {
+      "decision": "retain",
+      "pattern": "Overlapping",
+      "reason": "Slender upper-left track, tiny satellite and faint broad crossings create a clear sparse asymmetric composition.",
+      "nearest": "C0001",
+      "replaces": null
+    }
+  },
+  "summary": {
+    "counts": {
+      "retain": 24,
+      "reserve": 5,
+      "reject": 3
+    },
+    "status": "Final artist selection after independent critic reconciliation",
+    "review_scope": "All 32 overview images and all 32 anchor-neighbor comparisons inspected, plus named batch peers on overview sheets; selected 2048 exports C0004,C0007,C0012,C0015,C0020,C0026,C0028,C0031 opened individually. Not an exhaustive native pixel audit.",
+    "protected_anchors_replaced": 0,
+    "taxonomy_flags": [],
+    "selection_policy": "Normal family similarity and minor variation allowed; pair pruning concerns essentially repeated composition or clear weakness, not the lack of a unique conceptual role.",
+    "remaining_new_accepts": 263,
+    "taxonomy_resolution": "C0031 is visually Nested: a single broad chamber and small spur. It remains reserve for weak articulation, independent of its two contributing source fields."
+  },
+  "regimes_to_expand": [
+    "01_eccentric_basin",
+    "02_rounded_rectangular_basin",
+    "03_elongated_racetrack",
+    "05_offshore_interference",
+    "06_equal_binary",
+    "07_primary_satellite",
+    "08_opposed_saddle",
+    "09_open_triangle",
+    "10_diagonal_chain",
+    "13_annular_archipelago",
+    "14_bent_lamination",
+    "16_forked_confluence"
+  ],
+  "regimes_to_revise": [
+    "04_tidal_front",
+    "11_peripheral_court",
+    "12_cross_scale_weave",
+    "15_molten_counterpoint"
+  ],
+  "proposed_changes": [
+    "Tidal front: reduce secondary weight toward 0.15..0.25 or use one source; introduce wider low-activity intervals so the all-over diagonal does not become uniformly black mesh.",
+    "Peripheral court: keep at least two clearly articulated centers with moderately unequal weights; avoid several equally faint soft objects.",
+    "Cross-scale weave: limit fine sources to two for some recipes and separate them slightly; preserve the broad sweep as the dominant mass.",
+    "Molten counterpoint: raise lowest carrier floor from 1.0 to 1.5 Hz or cap damping near 1.0 for some samples; avoid a single soft rounded lump with only one incidental spur.",
+    "Expand successful geometry regimes with varied source envelopes, occupied area and center topology; compare rounded-square and annular near pairs before accepting further examples."
+  ],
+  "critic_reconciliation": {
+    "source": "Experiments/data-signature/copper300-B001-critic.json",
+    "agreement": "Both reviews identify C0002/C0018 as the strongest repeated pair and C0029 as close to protected A-V18. Keep C0002 and protected A-V18. Both reserve C0031 for weak articulation.",
+    "artist_disagreements": {
+      "C0004": "Critic retains; artist rejects its uniform dark mesh. C0030 supplies stronger directional pacing. This is taste, not an asserted duplicate or defect.",
+      "C0012": "Critic retains; artist reserves the crowded fine cluster and prefers C0028.",
+      "C0020": "Critic retains; artist reserves the weakly paced cropped molten turn.",
+      "C0026": "Critic retains; artist reserves the congested upper chain and prefers C0010.",
+      "C0027": "Critic retains; artist reserves the faint lower centers and prefers C0011."
+    },
+    "changes_from_initial": []
+  },
+  "next_batch": {
+    "count": 48,
+    "regimes": [
+      "01_eccentric_basin",
+      "02_rounded_rectangular_basin",
+      "03_elongated_racetrack",
+      "04_tidal_front",
+      "05_offshore_interference",
+      "06_equal_binary",
+      "07_primary_satellite",
+      "08_opposed_saddle",
+      "09_open_triangle",
+      "10_diagonal_chain",
+      "11_peripheral_court",
+      "12_cross_scale_weave",
+      "13_annular_archipelago",
+      "14_bent_lamination",
+      "15_molten_counterpoint",
+      "16_forked_confluence",
+      "01_eccentric_basin",
+      "02_rounded_rectangular_basin",
+      "03_elongated_racetrack",
+      "04_tidal_front",
+      "05_offshore_interference",
+      "06_equal_binary",
+      "07_primary_satellite",
+      "08_opposed_saddle",
+      "09_open_triangle",
+      "10_diagonal_chain",
+      "11_peripheral_court",
+      "12_cross_scale_weave",
+      "13_annular_archipelago",
+      "14_bent_lamination",
+      "15_molten_counterpoint",
+      "16_forked_confluence",
+      "01_eccentric_basin",
+      "07_primary_satellite",
+      "03_elongated_racetrack",
+      "04_tidal_front",
+      "05_offshore_interference",
+      "06_equal_binary",
+      "07_primary_satellite",
+      "08_opposed_saddle",
+      "09_open_triangle",
+      "10_diagonal_chain",
+      "11_peripheral_court",
+      "12_cross_scale_weave",
+      "13_annular_archipelago",
+      "14_bent_lamination",
+      "15_molten_counterpoint",
+      "16_forked_confluence"
+    ],
+    "note": "Exploration allocation, never an acceptance quota. Preserve all successful families and compare close visual peers across the accumulated shortlist.",
+    "recommended_recipe_changes": [
+      {
+        "regime": "02_rounded_rectangular_basin",
+        "change": "Use visibly displaced centers chosen from (-0.65,0.35),(0.50,-0.55),(-0.35,-0.65); choose aspect 1.35 or1.7 for these two next samples. Keep broad versus packet rhythm differences. Avoid another near-centered square stack immediately."
+      },
+      {
+        "regime": "04_tidal_front",
+        "change": "For the next three: one single front with unequal-pair pulses; one two-front version with secondary weight0.18; one single front with three-interval pulses. This compares pacing against C0004 without abandoning centerless work."
+      },
+      {
+        "regime": "11_peripheral_court",
+        "change": "Alternate n3 andn4. Give the two strongest channels gain at least0.36 and damping at most0.4; retain independent unequal bands. Avoid four equally faint soft targets."
+      },
+      {
+        "regime": "12_cross_scale_weave",
+        "change": "Use two fine sources for two of three samples, separated0.6..0.8, weight0.35 and0.22; one three-fine-source version can remain as a dense comparison."
+      },
+      {
+        "regime": "15_molten_counterpoint",
+        "change": "For two of three samples, prevent simultaneous carrier1.0Hz and damping1.3 in all channels: main frequency1.5..2.5Hz, natural frequency1.75..3.0Hz, damping0.8..1.0. Keep one soft extreme to test whether a stronger spatial arrangement can carry it."
+      }
+    ]
+  }
+}

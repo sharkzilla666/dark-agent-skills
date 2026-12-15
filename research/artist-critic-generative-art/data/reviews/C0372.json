@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Cropped concentric sweeps carry several diagonal braided seams; more continuous dark channels and tighter ridge rhythm distinguish it from C0148.",
+    "nearest": "C0148",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Layered horizontal arcs with broken molten interruption form an effective close-up.",
+    "nearest": "C0148",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

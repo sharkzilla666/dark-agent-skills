@@ -1,0 +1,68 @@
+{
+  "id": "C0068",
+  "batch": "B002",
+  "source_version": "8090dd738bb10539",
+  "recipe": {
+    "regime": "04_tidal_front",
+    "seed": 838492,
+    "recipe_version": "copper300-b002",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          0,
+          0
+        ],
+        "geometry": "front",
+        "aspect": 1.0,
+        "rotation": 0.22049178746282871,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.55,
+        "offset": 2.1,
+        "weight": 1.0,
+        "L": 2.1,
+        "readout_phase": 0.15,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 2.2,
+          "floor": 0.3
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 1.0,
+          "secondary_hz": 2.25,
+          "phase": 5.976679792717746,
+          "pulses": [
+            [
+              0.2660647766655374,
+              0.055,
+              1.0209163778179877
+            ]
+          ],
+          "natural_hz": 0.75,
+          "damping": 0.25,
+          "gain": 0.36,
+          "delay_periods": 0.0,
+          "lowpass_hz": 3.75
+        }
+      }
+    ],
+    "intended_visual_role": "Centerless curved ridges separated by a quiet strip",
+    "composition_choices": {
+      "rhythm": "continuous",
+      "occupation": "spreading"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

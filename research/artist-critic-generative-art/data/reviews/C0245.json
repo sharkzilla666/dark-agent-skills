@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Tall cropped curves and narrow crossing ridges create a forceful metallic curtain; the large right-hand bend gives clearer direction than a uniform line field.",
+    "nearest": "C0117",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Crowded vertical bands have an expressive dark pinch and soft interference.",
+    "nearest": "C0117",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

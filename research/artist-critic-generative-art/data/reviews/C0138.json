@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "reject",
+    "pattern": "Overlapping",
+    "reason": "Repeats C0074's four-center diagonal chain and surrounding fine mesh; more widely stretched ends weaken the accepted version's compact rhythm.",
+    "nearest": "C0074",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Diagonal chain of overlapping circular targets closely repeats C0074; prefer C0074 for its cleaner open background.",
+    "nearest": [
+      "C0074",
+      "C0122"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reject"
+}

@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Small upright center sits within a very broad cropped enclosing sweep; the generous empty copper distinguishes it from C0001's more compact oval.",
+    "nearest": "C0001",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small vertical oval isolated within a large asymmetric sweep.",
+    "nearest": [
+      "C0001",
+      "C0032",
+      "C0080",
+      "C0075"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

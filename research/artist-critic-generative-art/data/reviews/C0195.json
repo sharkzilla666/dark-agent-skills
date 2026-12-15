@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "One strong cropped ridge group bends along the left edge beside a large quiet field; the displaced shoulder avoids repeating the paired U-band composition.",
+    "nearest": "C0100",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Several slim arcs enter vertically at left across an otherwise quiet field.",
+    "nearest": [
+      "C0100",
+      "C0143"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

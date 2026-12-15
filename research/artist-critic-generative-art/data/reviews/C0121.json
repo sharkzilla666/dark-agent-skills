@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two small upper centers and a clipped lower target inhabit a broad soft ripple field; the sparse scale contrast is balanced and readable.",
+    "nearest": "C0057",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two small separated upper eyes and a cropped lower target over soft ripples.",
+    "nearest": [
+      "C0057",
+      "C0001",
+      "C0032"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

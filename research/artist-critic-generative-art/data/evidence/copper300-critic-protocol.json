@@ -1,0 +1,49 @@
+{
+  "baseline": {
+    "run": "copper-cohort-20261215T002929Z",
+    "evidence": "comparison/artist-shortlist.png: all 13 labeled retains inspected as a contact sheet",
+    "protected_ids": [
+      "V18",
+      "V05",
+      "V14",
+      "V13",
+      "V07",
+      "V09",
+      "V22",
+      "V03",
+      "V12",
+      "T07",
+      "T04",
+      "T06",
+      "T08"
+    ],
+    "scope": "These 13 stay. The goal is 287 additional accepted works, not replacement of anchors. The contact sheet supports comparative observations, not claims of universal novelty or full-resolution quality."
+  },
+  "redundancy_judgment": {
+    "principle": "Allow shared copper material, ring vocabulary, family resemblance and minor variation. Flag a pair as essentially the same composition when its dominant forms occupy the same places with the same scale, arrangement, overlap and focal hierarchy, and visible differences are mainly small line, lighting or surface perturbations.",
+    "look_at": [
+      "number and placement of dominant centers",
+      "relative scale and silhouette of major ring groups",
+      "overlap, crossing and negative-space pattern",
+      "crop, directional flow and focal hierarchy",
+      "density and spacing of major bands"
+    ],
+    "not_sufficient_alone": "A shared motif, palette, trait label, seed, generator, distance score or one similar local detail is not grounds to flag a duplicate. Rotation or reflection alone may preserve the same underlying composition; judge the resulting image alongside its neighbor.",
+    "anchor_example": "T07 and T04 share a compact central interlocking form and broad sparse surroundings; compare similar future images directly with both, while preserving both existing anchors. This is a review cue, not a retroactive rejection."
+  },
+  "underrepresented_appearance_dimensions": [
+    "Dominant forms strongly displaced toward an edge or corner, and asymmetrical distribution of visual weight; most anchors cluster the main forms near the center.",
+    "Clear separated centers with substantial intervals of quiet space; the multicenter examples mostly overlap or interlock.",
+    "Wide differences in scale between multiple centers, and arrangements driven by a clear diagonal or edge-to-edge movement rather than a central mass.",
+    "Open or interrupted arcs, irregular spacing and varied band thickness or rhythm, where consistent with the intended copper family; most examples emphasize closed nested contours.",
+    "Distinct balances between sparse broad fields and dense crossings, including localized density against quieter regions; avoid treating density alone as a new composition."
+  ],
+  "review_protocol": [
+    "For every candidate inspect the whole image and compare it visually side by side with its nearest shortlisted neighbors across the entire current shortlist, including all 13 anchors and earlier accepted batches. Include neighbors suggested by layout and visual appearance; machine similarity may nominate comparisons but cannot decide or set an automatic distance cutoff.",
+    "Also inspect the current batch as a contact sheet and compare candidates with one another, including candidates provisionally accepted earlier in the same batch. Recheck potentially crowded families globally as the shortlist grows.",
+    "Record candidate ID, reviewed neighbor IDs, concise visual distinction or redundancy concern, and decision. Separate aesthetic preference from duplicate, trait and technical findings. Artist decides aesthetic disagreements; retain independent factual findings for resolution. Protect all 13 anchors.",
+    "Inspect exports at appropriate full-size or detailed view for rendering defects; verify requested 2K\u20134K dimensions, legible truthful trait values and reproducible generator version, parameters, seed and output identity. Do not infer trait correctness from parameters alone. Diagnose and rerender technical failures before accepting.",
+    "When a batch repeats a crowded arrangement, give the artist the concrete visual overlap and change generator or parameters to explore another appearance dimension. No historical 32-render or attempt cap applies. Continue adaptive batches until 300 are accepted; shared family resemblance is expected."
+  ],
+  "limitations": "The appearance gaps are prompts for exploration, not required trait quotas or claims that every example must differ in every dimension. Visual judgment is relative to the reviewed shortlist and may change with later neighbors."
+}

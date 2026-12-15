@@ -1,0 +1,79 @@
+{
+  "id": "C0308",
+  "batch": "B006",
+  "source_version": "034f997015f7375a",
+  "recipe": {
+    "regime": "04_tidal_front",
+    "seed": 2739052,
+    "recipe_version": "copper300-b004",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          -0.5303077404493343,
+          1.20883154344165
+        ],
+        "geometry": "front",
+        "aspect": 1.0,
+        "rotation": -0.7276214555998621,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.15,
+        "offset": 1.2,
+        "weight": 1.0,
+        "L": 2.1,
+        "readout_phase": 0.15,
+        "beta": 0.0,
+        "angular_amplitude": 0.0,
+        "angular_order": 3,
+        "angular_phase": 0.0,
+        "envelope": {
+          "sigma": 1.25,
+          "floor": 0.08
+        },
+        "signal": {
+          "mode": "packets",
+          "frequency_hz": 2.0,
+          "secondary_hz": 3.25,
+          "phase": 2.8896491736068937,
+          "pulses": [
+            [
+              0.17068433372287,
+              0.045,
+              0.6
+            ],
+            [
+              0.44068433372286997,
+              0.085,
+              1.0
+            ],
+            [
+              0.7906843337228701,
+              0.055,
+              0.35
+            ]
+          ],
+          "natural_hz": 1.75,
+          "damping": 0.4,
+          "gain": 0.28,
+          "delay_periods": 0.0,
+          "lowpass_hz": 3.0
+        }
+      }
+    ],
+    "intended_visual_role": "Centerless curved ridges with an open sweep, displaced shoulder or crossing front",
+    "composition_choices": {
+      "rhythm": "three_intervals",
+      "occupation": "compact",
+      "layout": "edge_shoulder"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

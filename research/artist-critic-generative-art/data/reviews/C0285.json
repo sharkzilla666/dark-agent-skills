@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Nested",
+    "nearest": "C0157",
+    "reason": "The tilted many-ring stadium repeats C0157 in placement and overall silhouette; the incumbent has a firmer opening and stronger continuous ridge progression.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Nested diagonal pill strongly resembles incumbent though this version has finer packing; prefer C0157.",
+    "nearest": "C0157",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

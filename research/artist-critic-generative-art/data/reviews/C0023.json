@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Slender quiet-centered ellipse balances a small fine satellite and sparse framing arcs.",
+    "nearest": "C0007",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large diagonal oval and a much smaller dense upper-right circle.",
+    "nearest": [
+      "A-V14",
+      "C0026",
+      "A-V07",
+      "C0001"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

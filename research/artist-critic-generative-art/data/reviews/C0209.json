@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Small flattened luminous oval sits below a broad upper arc in quiet copper; the spacious low-density treatment has a clear delicate focus.",
+    "nearest": "C0129",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small luminous eye and spacious sweeping arc hold tension.",
+    "nearest": "C0129",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

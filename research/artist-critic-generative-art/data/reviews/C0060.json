@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Fine twin circles dominate a broad cropped lower basin; the fine weave is less composed than C0044.",
+    "nearest": "C0044",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two dense centers against sweeping bands and lower-left oval.",
+    "nearest": [
+      "C0006",
+      "C0045",
+      "C0016",
+      "C0074",
+      "C0028",
+      "C0044",
+      "C0076",
+      "C0042"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

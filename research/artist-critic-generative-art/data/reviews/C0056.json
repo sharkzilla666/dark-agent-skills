@@ -1,0 +1,27 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Molten lower chamber and smaller upper ring are linked through a directional elongated fold.",
+    "nearest": "C0008",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small upper-right eye and broad distorted lower-left oval.",
+    "nearest": [
+      "C0001",
+      "C0074",
+      "C0032",
+      "C0049",
+      "C0072",
+      "C0008",
+      "C0040",
+      "C0024",
+      "C0045"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

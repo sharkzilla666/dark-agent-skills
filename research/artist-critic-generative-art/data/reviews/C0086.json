@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two tight horizontal centers anchor a dense fine lattice; intentional compact woven rhythm.",
+    "nearest": "C0022",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two horizontal circles joined by fine crossing threads and a mesh field.",
+    "nearest": [
+      "C0022",
+      "C0099",
+      "C0102"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

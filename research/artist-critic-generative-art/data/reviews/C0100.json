@@ -1,0 +1,25 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Two long curved ridge groups enclose a generous quiet diagonal channel.",
+    "nearest": "C0036",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two widely spaced dark curved bands cross a mostly open field.",
+    "nearest": [
+      "C0001",
+      "C0105",
+      "C0025",
+      "C0050",
+      "C0093",
+      "C0068",
+      "C0036"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

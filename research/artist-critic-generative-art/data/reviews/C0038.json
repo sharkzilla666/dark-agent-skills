@@ -1,0 +1,27 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two broad unequal basins, one open and one tightly centered, keep a legible horizontal relationship.",
+    "nearest": "C0022",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two unequal side-by-side targets with soft wavy surroundings.",
+    "nearest": [
+      "C0001",
+      "C0074",
+      "C0032",
+      "C0049",
+      "C0006",
+      "C0022",
+      "C0054",
+      "C0070",
+      "C0053"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

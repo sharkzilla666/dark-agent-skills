@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "A fine diagonal sheet crosses huge dark curved ridges, creating a coherent woven metallic field; this differs materially from C0245's upright curtain and visible side bend.",
+    "nearest": "C0245",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Extremely fine bands fold into a large shadowed corner, creating dense texture.",
+    "nearest": "C0117",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

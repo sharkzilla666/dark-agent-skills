@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two broad luminous oval basins press together across a narrow saddle; the soft double form is legible and balanced against diagonal edge flow.",
+    "nearest": "C0239",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two soft connected oval wells are legible and materially rich.",
+    "nearest": "C0239",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

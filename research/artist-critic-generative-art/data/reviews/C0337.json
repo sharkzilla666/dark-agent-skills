@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "nearest": "C0305",
+    "reason": "A finely packed oblique oval sits low-right inside an enormous enclosing basin; the bright narrow ridges and drifting center create a clear contrast with C0305 heavier upright eye.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Fine concentric oval and offset soft center make a strong textured swirl.",
+    "nearest": "C0305",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

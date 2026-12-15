@@ -1,0 +1,24 @@
+{
+  "dominant_composition": "Small triangular and rounded-square pockets within a large asymmetric sweep.",
+  "strongest_feature": "Contrasting pocket shapes establish a clear focus.",
+  "weakness": "Upper arcs crowd the frame edge.",
+  "nearest_visual_neighbor": "V20",
+  "nearest_retained_development": "V14",
+  "other_neighbor": "T02",
+  "decision": "retain",
+  "rationale": "The compact geometric pockets and broad surrounding sweep provide a clear role beyond V14 and the reserved V20.",
+  "predicted_pattern": "Overlapping",
+  "assigned_traits": {
+    "Pattern": "Overlapping",
+    "Composition": "Full-frame"
+  },
+  "trait_match": true,
+  "metric_shortlist_development_neighbor": "V06",
+  "second_pass_evidence": "V06 disperses softer pockets without a clear dominant shape. T08 isolates a triangular upper pocket and rounded-square lower pocket within a larger asymmetric sweep. V20 and retained V14 are closer artistic neighbors, but this compact geometric focus adds a visible role.",
+  "native_4k_inspected": true,
+  "native_4k_path": "<RUN_ARCHIVE>/copper-cohort-20261215T002929Z/jobs/H02-C3/art-4096.png",
+  "critic_final": {
+    "decision": "reserve",
+    "finding": "Offset looping structure with two dominant interior forms; related to T02 and V12, but edge entry and framing distinguish it."
+  }
+}

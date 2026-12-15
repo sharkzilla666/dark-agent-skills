@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Fine right cluster outweighs the soft upper-left source; the broad sweep has weaker focus than C0076.",
+    "nearest": "C0076",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Overlapping dense right ring pair with large soft oval entering upper left.",
+    "nearest": [
+      "C0033",
+      "C0089",
+      "C0074",
+      "C0092",
+      "C0078",
+      "C0101",
+      "C0076",
+      "C0044"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

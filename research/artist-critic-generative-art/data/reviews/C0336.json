@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A long dark left ellipse, broad lower circle and pale upper-right chamber remain clearly distinct while sharing rippled boundaries; the contrasting shapes and ridge weights make a strong triangular grouping.",
+    "nearest": "C0288",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three distinct overlapping discs form a strong clustered arrangement.",
+    "nearest": "C0016",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

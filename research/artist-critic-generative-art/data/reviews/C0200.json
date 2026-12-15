@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two widely separated small vertical basins sit within an expansive cropped frame; the long quiet middle is a useful contrast to the denser saddle compositions.",
+    "nearest": "C0056",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two small vertical eyes widely separated within a sweeping curved frame.",
+    "nearest": [
+      "C0056",
+      "C0143"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

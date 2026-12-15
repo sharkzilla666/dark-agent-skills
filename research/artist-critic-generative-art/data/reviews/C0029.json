@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "reject",
+    "pattern": "Nested",
+    "reason": "Closely repeats the protected A-V18 isolated annulus; increased ring density does not improve the composition enough to keep both.",
+    "nearest": "A-V18",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Single dark ring mass with empty center resembles A-V18; tilt, larger crop and density differ, but composition is close.",
+    "nearest": [
+      "A-V18",
+      "C0026",
+      "A-V05",
+      "C0001"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  }
+}

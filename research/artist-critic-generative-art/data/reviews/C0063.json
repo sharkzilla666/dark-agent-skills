@@ -1,0 +1,25 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Upper triangular molten chamber is readable but the lower congested folds dilute the hierarchy.",
+    "nearest": "C0047",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Irregular central molten form surrounded by uneven broad relief.",
+    "nearest": [
+      "C0016",
+      "C0074",
+      "C0006",
+      "C0061",
+      "C0079",
+      "C0015",
+      "C0047"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

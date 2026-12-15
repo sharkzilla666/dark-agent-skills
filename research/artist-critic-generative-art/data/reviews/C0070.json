@@ -1,0 +1,25 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two broad vertically joined basins contrast a softly occupied upper center and large quiet lower center.",
+    "nearest": "C0054",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two large vertically stacked circles with bold shared intersection.",
+    "nearest": [
+      "C0001",
+      "C0074",
+      "C0006",
+      "C0065",
+      "C0022",
+      "C0054",
+      "C0038"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

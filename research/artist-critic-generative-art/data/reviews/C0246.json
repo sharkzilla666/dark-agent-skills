@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "The stacked circular duet is attractive but repeats C0214's placement with heavier fine interference and a less clean shared waist; prefer C0214.",
+    "nearest": "C0214",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Two stacked circular centers are orderly but C0214 has a clearer bridge and stronger rhythm.",
+    "nearest": "C0054",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

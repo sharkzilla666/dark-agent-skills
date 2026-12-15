@@ -1,0 +1,25 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Strong dark eccentric inner basin with broad outer steps; more occupied and sculptural than C0001.",
+    "nearest": "C0017",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Tilted elliptical center fills more of frame than C0001.",
+    "nearest": [
+      "C0001",
+      "C0074",
+      "C0032",
+      "C0065",
+      "C0049",
+      "C0017",
+      "C0053"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

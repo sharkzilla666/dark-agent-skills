@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Large lobed chamber and smaller lower-right basin make a dense sculptural knot; the 2K view preserves readable relief through the crossings.",
+    "nearest": "C0015",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Irregular dark knot with layered bands and rippling edges.",
+    "nearest": [
+      "C0015",
+      "C0019",
+      "C0074"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

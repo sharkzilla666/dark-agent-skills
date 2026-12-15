@@ -1,0 +1,19 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A dominant diagonal oval is flanked by two smaller upright open loops; the elbow layout produces clear scale contrast and quiet lower space.",
+    "nearest": "C0106",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Dominant central oval with two smaller forms intersecting upper right and left.",
+    "nearest": [
+      "C0106"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

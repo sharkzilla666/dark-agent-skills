@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two large upper disks and a fine clipped lower target produce an expansive triangular field; strongly different scales remain readable through the crossings.",
+    "nearest": "C0201",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two upper circles and a cropped lower disc on a textured mesh.",
+    "nearest": [
+      "C0009",
+      "C0043"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,25 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Two clean curved ridge groups frame a generous quiet interval; convincing sparse front.",
+    "nearest": "C0030",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two broad sparse curved fronts and quiet central band.",
+    "nearest": [
+      "C0001",
+      "C0049",
+      "C0032",
+      "C0074",
+      "C0068",
+      "C0052",
+      "C0045"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

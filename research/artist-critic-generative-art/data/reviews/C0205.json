@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Tall isolated annular oval has a pale inner well and crisp outer dark band; its compact upright footprint gives a useful variation on C0077's flatter long annulus.",
+    "nearest": "C0077",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Tall oval with a pale inner core and crisp dark outer rings, isolated in open space.",
+    "nearest": [
+      "C0077",
+      "C0065"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

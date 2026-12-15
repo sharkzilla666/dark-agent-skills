@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "The high-left oval has a deep dark rim and exceptionally broad soft outer basin; its large calm swell makes a convincing counterpart to C0065's tighter repeated rings.",
+    "nearest": "C0065",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Oversized soft eye cropped at the top gives broad, luminous negative space.",
+    "nearest": "C0065",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

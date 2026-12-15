@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Two linked molten lobes have energy, but crowded central highlights obscure their relationship compared with C0008.",
+    "nearest": "C0008",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two diagonal centers in textured wavy material, linked by dark loops.",
+    "nearest": [
+      "C0016",
+      "C0062",
+      "C0006",
+      "C0061",
+      "C0008",
+      "C0040",
+      "C0024",
+      "C0056"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

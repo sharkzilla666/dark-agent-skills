@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Large thin oval loop interacts with several differently sized satellites; its open center and irregular orbital balance remain readable.",
+    "nearest": "C0106",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large looping oval wraps smaller rings in a playful, layered arrangement.",
+    "nearest": "C0106",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

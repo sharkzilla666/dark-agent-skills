@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Long narrow track and dark nested grooves create a taut diagonal; clearly differs from C0003's broad soft interior.",
+    "nearest": "C0003",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Slender diagonal capsule with narrow parallel inner loops.",
+    "nearest": [
+      "A-V13",
+      "C0016",
+      "A-V14",
+      "C0006"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

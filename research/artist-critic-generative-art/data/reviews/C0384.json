@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A thick tilted capsule meets a broad clean lower disk through molten folds; the decisive two-part hierarchy and long open upper chamber differ from C0208 and C0288 finer, more crowded three-part fields.",
+    "nearest": "C0208",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Bold lower disc and disrupted upper capsule form an appealing two-part structure.",
+    "nearest": "C0160",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

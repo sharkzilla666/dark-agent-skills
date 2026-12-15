@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "The large central ellipse dominates the same diagonal chain used by C0074; weaker terminal loops leave a less assured sequence of distinct centers.",
+    "nearest": "C0074",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Diagonal chain of overlapping rings repeats C0074; prefer C0074 for its more even progression of centers.",
+    "nearest": [
+      "C0074",
+      "C0138"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

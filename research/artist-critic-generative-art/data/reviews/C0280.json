@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "nearest": "C0056",
+    "reason": "Two soft oblique oval wells sit among wide molten folds; their separate dark rims remain legible and the quieter bridge distinguishes this from the busier C0056.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two oval islands emerge from a richly rippled diagonal surface.",
+    "nearest": "C0230",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

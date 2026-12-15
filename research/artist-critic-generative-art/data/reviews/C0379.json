@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Three separated circular centers are clean and balanced but close to C0235 and peer C0347; prefer C0347's larger cropped masses for this constellation.",
+    "nearest": "C0235",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Peripheral three-ring placement echoes C0235 and C0347; prefer C0235\u2019s richer arrangement.",
+    "nearest": "C0235",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

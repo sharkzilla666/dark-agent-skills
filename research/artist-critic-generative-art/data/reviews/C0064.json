@@ -1,0 +1,25 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Long vertical track crosses two broad enclosing chambers; strong geometry remains clear through the weave.",
+    "nearest": "C0080",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three interlaced bold ring families with tall left capsule.",
+    "nearest": [
+      "C0016",
+      "C0062",
+      "C0006",
+      "C0061",
+      "C0048",
+      "C0080",
+      "C0032"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

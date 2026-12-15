@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Two soft eye-like basins and a curved lower band form a conspicuous face; composition is clear but the association dominates.",
+    "nearest": "C0024",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two small soft eyes sharing a large diagonal field.",
+    "nearest": [
+      "C0001",
+      "C0042",
+      "C0032",
+      "C0049",
+      "C0072",
+      "C0008",
+      "C0056",
+      "C0024"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

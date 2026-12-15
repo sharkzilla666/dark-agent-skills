@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Flowing",
+    "reason": "The clipped left chamber and rippled transverse bands revisit C0293's arrangement with a less decisive crossing and more diffuse lower ridges; prefer C0293.",
+    "nearest": "C0293",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two cropped ring fields and molten joining texture produce an immersive close-up.",
+    "nearest": "C0229",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

@@ -1,0 +1,18 @@
+{
+  "dominant_composition": "Central knot within broad, softly undulating rings.",
+  "strongest_feature": "Distinct fluid relief and fine contour threads.",
+  "weakness": "The knot is visually fussy.",
+  "nearest_visual_neighbor": "V24",
+  "decision": "retain",
+  "rationale": "Adds material variety while keeping a coherent central hierarchy.",
+  "research_recipe": "Interlaced/Centered",
+  "public_attributes": {
+    "Pattern": "Overlapping",
+    "Composition": "Full-frame"
+  },
+  "changed_from_blind_pass": false,
+  "critic_first_pass": {
+    "decision": "retain",
+    "finding": "Asymmetric nested loops over rounded copper highlights; close to V24."
+  }
+}

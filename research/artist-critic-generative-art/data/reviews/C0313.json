@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Large hollow oval chambers touch vertically beside a dense left-edge annulus; the broad empty interiors and contrasting rim weights create a distinctive open arrangement.",
+    "nearest": "C0105",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two large pale wells and a cropped fine-ring disc make a distinctive spatial arrangement.",
+    "nearest": "C0017",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

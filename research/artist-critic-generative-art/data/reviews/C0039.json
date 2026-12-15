@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "reject",
+    "pattern": "Overlapping",
+    "reason": "Essentially repeats C0023's elongated basin and upper-right satellite; prefer C0023's cleaner empty center.",
+    "nearest": "C0023",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Same large diagonal oval and small upper-right target as C0023; crop and ring spacing change.",
+    "nearest": [
+      "C0001",
+      "C0049",
+      "C0032",
+      "C0042",
+      "C0023",
+      "C0055",
+      "C0007",
+      "C0066"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reject"
+}

@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Broad cropped incoming rings meet a smaller secondary sweep; large-scale curve remains legible through fine crossings.",
+    "nearest": "C0021",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Cropped sweeping arcs and layered reflective bands.",
+    "nearest": [
+      "A-V13",
+      "C0026",
+      "A-V18",
+      "C0001"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

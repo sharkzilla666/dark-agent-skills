@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "nearest": "C0381",
+    "reason": "A dense diagonal stadium tapers through many dark rings to a tiny pale capsule; the compact continuous funnel differs from C0381 broad empty interval and isolated inner island.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Packed concentric capsule and tiny central core create distinct dark mass.",
+    "nearest": "C0077",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

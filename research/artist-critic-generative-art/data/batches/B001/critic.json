@@ -1,0 +1,418 @@
+{
+  "summary": {
+    "reviewed": 32,
+    "retain": 29,
+    "reserve": 3,
+    "reject": 0,
+    "scope": "All overview and first-anchor comparison sheets inspected; nominated batch peers inspected in overview; C0002, C0018, C0029 and C0031 inspected individually. No full-resolution technical or metadata audit performed. Null technical_issue means none confirmed by this visual review, not certification."
+  },
+  "decisions": {
+    "C0001": {
+      "decision": "retain",
+      "reason": "Small tilted center with broad quiet field and fine outer ripples.",
+      "nearest": [
+        "A-V18",
+        "C0032",
+        "A-V07",
+        "C0026"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0002": {
+      "decision": "retain",
+      "reason": "Rounded square concentric center; compare directly with C0018.",
+      "nearest": [
+        "A-V14",
+        "C0026",
+        "A-V05",
+        "C0006",
+        "C0018"
+      ],
+      "duplicate_concern": true,
+      "technical_issue": null
+    },
+    "C0003": {
+      "decision": "retain",
+      "reason": "Broad horizontal capsule center and few heavy bands.",
+      "nearest": [
+        "A-V18",
+        "C0001",
+        "A-V14",
+        "C0032"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0004": {
+      "decision": "retain",
+      "reason": "Dense horizontal crossing strands with centers outside frame.",
+      "nearest": [
+        "A-V13",
+        "C0016",
+        "A-V12",
+        "C0030"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0005": {
+      "decision": "retain",
+      "reason": "Cropped sweeping arcs and layered reflective bands.",
+      "nearest": [
+        "A-V13",
+        "C0026",
+        "A-V18",
+        "C0001"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0006": {
+      "decision": "retain",
+      "reason": "Two separated diagonal circular centers over fine mesh.",
+      "nearest": [
+        "A-V13",
+        "C0016",
+        "A-V14",
+        "C0030"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0007": {
+      "decision": "retain",
+      "reason": "Large horizontal eye and small high-density right center.",
+      "nearest": [
+        "A-V14",
+        "C0001",
+        "A-V18",
+        "C0026"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0008": {
+      "decision": "retain",
+      "reason": "Two vertically stacked distorted centers in molten surround.",
+      "nearest": [
+        "A-V13",
+        "C0016",
+        "A-V14",
+        "C0006"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0009": {
+      "decision": "retain",
+      "reason": "Three centers of different sizes, one cropped at left.",
+      "nearest": [
+        "A-V13",
+        "C0016",
+        "A-V03",
+        "C0006"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0010": {
+      "decision": "retain",
+      "reason": "Three overlapping centers in a clear rising diagonal.",
+      "nearest": [
+        "A-V05",
+        "C0006",
+        "A-V14",
+        "C0026"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0011": {
+      "decision": "retain",
+      "reason": "Four separated centers around a largely open middle.",
+      "nearest": [
+        "A-V18",
+        "C0001",
+        "A-V14",
+        "C0032"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0012": {
+      "decision": "retain",
+      "reason": "Broad left eye intersected by compressed right cluster.",
+      "nearest": [
+        "A-V13",
+        "C0016",
+        "A-V14",
+        "C0006"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0013": {
+      "decision": "retain",
+      "reason": "Large tilted rectangular aperture with dense contour stack.",
+      "nearest": [
+        "A-V13",
+        "C0016",
+        "A-V12",
+        "C0030"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0014": {
+      "decision": "retain",
+      "reason": "Long diagonal field with a compressed small central eye.",
+      "nearest": [
+        "A-V13",
+        "C0030",
+        "A-V12",
+        "C0016"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0015": {
+      "decision": "retain",
+      "reason": "Large upper right target and uneven soft ridges to left.",
+      "nearest": [
+        "A-V14",
+        "C0001",
+        "A-V05",
+        "C0026"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0016": {
+      "decision": "retain",
+      "reason": "Three crowded centers with a cropped left oval and upper eye.",
+      "nearest": [
+        "A-V13",
+        "C0006",
+        "A-V12",
+        "C0030"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0017": {
+      "decision": "retain",
+      "reason": "Sparse elongated tilted eye with broad soft bands.",
+      "nearest": [
+        "A-V18",
+        "C0001",
+        "A-V14",
+        "C0026"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0018": {
+      "decision": "reserve",
+      "reason": "Same centered rounded-square contour stack and scale as C0002; mainly band count and framing differ.",
+      "nearest": [
+        "A-V13",
+        "C0006",
+        "A-V14",
+        "C0016",
+        "C0002"
+      ],
+      "duplicate_concern": true,
+      "technical_issue": null
+    },
+    "C0019": {
+      "decision": "retain",
+      "reason": "Slender diagonal capsule with narrow parallel inner loops.",
+      "nearest": [
+        "A-V13",
+        "C0016",
+        "A-V14",
+        "C0006"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0020": {
+      "decision": "retain",
+      "reason": "Cropped dark bands and bright rippled horizontal lower field.",
+      "nearest": [
+        "A-V13",
+        "C0016",
+        "A-V03",
+        "C0030"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0021": {
+      "decision": "retain",
+      "reason": "Two cropped centers and luminous ripples cross the frame.",
+      "nearest": [
+        "A-V13",
+        "C0006",
+        "A-V12",
+        "C0016"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0022": {
+      "decision": "retain",
+      "reason": "Two side-by-side dominant circles with touching bands.",
+      "nearest": [
+        "A-V13",
+        "C0016",
+        "A-V14",
+        "C0006"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0023": {
+      "decision": "retain",
+      "reason": "Large diagonal oval and a much smaller dense upper-right circle.",
+      "nearest": [
+        "A-V14",
+        "C0026",
+        "A-V07",
+        "C0001"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0024": {
+      "decision": "retain",
+      "reason": "Two broad side-by-side eyes in an irregular molten field.",
+      "nearest": [
+        "A-V13",
+        "C0006",
+        "A-V14",
+        "C0016"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0025": {
+      "decision": "retain",
+      "reason": "Three distributed circles, one tightly cropped at lower right.",
+      "nearest": [
+        "A-V18",
+        "C0001",
+        "A-V05",
+        "C0026"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0026": {
+      "decision": "retain",
+      "reason": "Two unequal vertically linked centers in a mostly open field.",
+      "nearest": [
+        "A-V18",
+        "C0001",
+        "A-V14",
+        "C0032"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0027": {
+      "decision": "retain",
+      "reason": "Four widely distributed circles with a quieter central field.",
+      "nearest": [
+        "A-V18",
+        "C0001",
+        "A-V07",
+        "C0032"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0028": {
+      "decision": "retain",
+      "reason": "Large upper-left oval crossed by two compact lower-right centers.",
+      "nearest": [
+        "A-V13",
+        "C0016",
+        "A-V14",
+        "C0006"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0029": {
+      "decision": "reserve",
+      "reason": "Single dark ring mass with empty center resembles A-V18; tilt, larger crop and density differ, but composition is close.",
+      "nearest": [
+        "A-V18",
+        "C0026",
+        "A-V05",
+        "C0001"
+      ],
+      "duplicate_concern": true,
+      "technical_issue": null
+    },
+    "C0030": {
+      "decision": "retain",
+      "reason": "Mostly diagonal parallel bands without a visible central eye.",
+      "nearest": [
+        "A-V13",
+        "C0014",
+        "A-V12",
+        "C0016"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0031": {
+      "decision": "reserve",
+      "reason": "Sparse blurred capsule is compositionally distinct but weakly resolved; aesthetic concern rather than confirmed render failure.",
+      "nearest": [
+        "A-V07",
+        "C0001",
+        "A-V18",
+        "C0032"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    },
+    "C0032": {
+      "decision": "retain",
+      "reason": "Small diagonal capsule and separate dot framed by broad arcs.",
+      "nearest": [
+        "A-V18",
+        "C0001",
+        "A-V07",
+        "C0026"
+      ],
+      "duplicate_concern": false,
+      "technical_issue": null
+    }
+  },
+  "flagged_pairs": [
+    {
+      "ids": [
+        "C0002",
+        "C0018"
+      ],
+      "concern": "Strong: same central rounded-square stack, scale and orientation; mainly contour count and crop vary. Retain at most one unless artist judges the distinction sufficient."
+    },
+    {
+      "ids": [
+        "C0029",
+        "A-V18"
+      ],
+      "concern": "Close single-center nested-ring layout; C0029 is more tilted, enlarged and densely banded. Anchor is protected; artist should decide whether those differences suffice."
+    }
+  ],
+  "adaptation_advice": [
+    "Explore distinct placements and interactions rather than further centered rounded-square stacks.",
+    "Keep separated centers, cropped edge-driven flow, sparse space and unequal scales in the mix; shared copper material and ring vocabulary remain welcome.",
+    "Compare hand-selected visual peers as well as metric nominees: C0002/C0018 were not nominated to each other. Check trait truth, metadata, dimensions and full-resolution rendering separately."
+  ]
+}

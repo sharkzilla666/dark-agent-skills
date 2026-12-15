@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two compact dark circles float inside a large pale oval surround; the quiet shared enclosure gives a distinct, legible relation between the paired centers.",
+    "nearest": "C0038",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two close circular targets within a loose open oval of fine arcs.",
+    "nearest": [
+      "C0038",
+      "C0122"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

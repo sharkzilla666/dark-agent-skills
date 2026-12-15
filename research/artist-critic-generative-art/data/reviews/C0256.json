@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A thin horizontal capsule presses against a large round lower chamber; the calm broad interior and rippled shared boundary balance geometry with softness.",
+    "nearest": "C0192",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Horizontal capsule and circular lower field intersect in a lively angular scaffold.",
+    "nearest": "C0144",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

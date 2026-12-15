@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Lobed upper glyph and smooth lower teardrop make an unusual sparse vertical pair; the 2K view preserves distinct contours and ample quiet surrounding copper.",
+    "nearest": "C0079",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small jagged upper knot attached to a soft lower oval in a quiet field.",
+    "nearest": [
+      "C0079",
+      "C0053",
+      "C0010",
+      "C0050"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

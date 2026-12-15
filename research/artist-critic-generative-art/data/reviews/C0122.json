@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Compact horizontal cluster concentrates dark rings amid a fine rippled surround; it reads differently from C0074's long diagonal chain.",
+    "nearest": "C0074",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Horizontal chain of intersecting circles across a stippled field.",
+    "nearest": [
+      "C0074",
+      "C0051",
+      "C0138"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

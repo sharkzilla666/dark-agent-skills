@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Nested",
+    "nearest": "C0014",
+    "reason": "A narrow enclosed hub embedded in diagonal parallel bands revisits C0014; the incumbent gives the aperture more presence and the surrounding bands more readable depth.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Dense elongated eye cuts through diagonal striations with dramatic crop.",
+    "nearest": "C0014",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

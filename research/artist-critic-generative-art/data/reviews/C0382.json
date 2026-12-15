@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Low-left oval core anchors a long enclosing teardrop whose ridges rise to the upper-right; clear asymmetric framing and generous light interior.",
+    "nearest": "C0302",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large eye and wide corner curve give a strong asymmetric crop.",
+    "nearest": "C0302",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

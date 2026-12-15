@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A large slow diagonal basin meets a fine upper annulus; its hollow fine center and uninterrupted broad lower sweep make a strong two-scale composition.",
+    "nearest": "C0119",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large lower diagonal eye with a fine upper circular target overlapping its edge.",
+    "nearest": [
+      "C0119",
+      "C0071"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

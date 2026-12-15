@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Large corner-turning ridges sweep across finer diagonal ribs; the layered field has a strong descending curve and readable broad channels despite its busy upper edge.",
+    "nearest": "C0180",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Cropped arch of dense interwoven metallic lines reads as a dramatic relief.",
+    "nearest": "C0152",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

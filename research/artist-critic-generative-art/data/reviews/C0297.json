@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "nearest": "C0249",
+    "reason": "The cropped left rings, upper disk and lower-right basin repeat C0249; the incumbent provides stronger center definition and more even visual weight.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Three-ring placement and interference closely resemble incumbent; prefer C0249\u2019s more balanced centers.",
+    "nearest": "C0249",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

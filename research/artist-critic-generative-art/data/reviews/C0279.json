@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "nearest": "C0247",
+    "reason": "A broad pale horizontal capsule meets two fine right-hand disks; the upper disk and lower ring establish a clear three-part scale contrast.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Broad capsule with two small ring satellites gives a convincing scale contrast.",
+    "nearest": "C0119",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

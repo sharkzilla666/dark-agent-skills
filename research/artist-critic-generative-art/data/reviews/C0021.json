@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Large upper incoming rings and a cropped left knot give directional tension; denser and more sharply articulated than C0005.",
+    "nearest": "C0005",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two cropped centers and luminous ripples cross the frame.",
+    "nearest": [
+      "A-V13",
+      "C0006",
+      "A-V12",
+      "C0016"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

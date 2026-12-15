@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "nearest": "C0184",
+    "reason": "The soft horizontal pair and surrounding molten cross-ripples closely revisit C0184, whose two dark centers and connecting direction are clearer.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Soft double eyes melt into a rippling surface with good cohesion.",
+    "nearest": "C0024",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

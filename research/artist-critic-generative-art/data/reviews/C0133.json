@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Several cropped ridge families cross along a diagonal corridor without a complete focal chamber; the large open lower-right curve keeps the weave legible.",
+    "nearest": "C0053",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two intersecting cropped arc fields, one sharply ribbed and one wavy.",
+    "nearest": [
+      "C0053",
+      "C0061",
+      "C0080",
+      "A-V12"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

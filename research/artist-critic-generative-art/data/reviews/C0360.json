@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "nearest": "C0328",
+    "reason": "Qualified soft molten variant with two elongated wells and broad liquid folds; reserved only for the 300-total capacity limit. C0384 stronger relief hierarchy and more decisive broad contours take the final available place.",
+    "replaces": null,
+    "capacity_reserve": true,
+    "qualified_before_capacity": true,
+    "preferred_alternative": "C0384"
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two soft vertical wells dissolve into irregular molten contours.",
+    "nearest": "C0328",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

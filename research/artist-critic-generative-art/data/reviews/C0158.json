@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Wide parallel diagonal lanes traverse the crop with long clean troughs and a gentle lower bend.",
+    "nearest": "C0046",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Close crop of clean diagonal broad ridges without a visible center.",
+    "nearest": [
+      "C0046",
+      "C0003"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

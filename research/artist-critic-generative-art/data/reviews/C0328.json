@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "The two oblique wells dissolve into rounded cellular folds and a broad glowing lower pocket; this liquid interior is visually distinct from C0262 stronger repeated ribs and compact dark bridge.",
+    "nearest": "C0262",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Molten diagonal double well with broken rings has a distinctive tactile surface.",
+    "nearest": "C0262",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

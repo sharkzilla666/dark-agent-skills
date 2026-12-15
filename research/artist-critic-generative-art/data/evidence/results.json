@@ -1,0 +1,110 @@
+{
+  "run_id": "copper300-20261215T014404Z",
+  "date": "2026-12-15",
+  "shortlisted": 300,
+  "protected": 13,
+  "new": 287,
+  "reviewed_new": 384,
+  "initial_decisions": {
+    "retain": 292,
+    "reject": 19,
+    "reserve": 73
+  },
+  "superseded": 5,
+  "pattern_counts": {
+    "Overlapping": 178,
+    "Nested": 83,
+    "Flowing": 39
+  },
+  "batches": [
+    {
+      "batch": "B001",
+      "rendered": 32,
+      "retain": 24,
+      "reject": 3,
+      "reserve": 5,
+      "replacements": 0,
+      "net_added": 24,
+      "source_version": "7fe09c23543c2cd2"
+    },
+    {
+      "batch": "B002",
+      "rendered": 48,
+      "retain": 36,
+      "reject": 5,
+      "reserve": 7,
+      "replacements": 1,
+      "net_added": 35,
+      "source_version": "8090dd738bb10539"
+    },
+    {
+      "batch": "B003",
+      "rendered": 64,
+      "retain": 48,
+      "reject": 9,
+      "reserve": 7,
+      "replacements": 0,
+      "net_added": 48,
+      "source_version": "707d3bc1820777d7"
+    },
+    {
+      "batch": "B004",
+      "rendered": 64,
+      "reserve": 7,
+      "retain": 56,
+      "reject": 1,
+      "replacements": 1,
+      "net_added": 55,
+      "source_version": "034f997015f7375a"
+    },
+    {
+      "batch": "B005",
+      "rendered": 64,
+      "retain": 48,
+      "reserve": 16,
+      "replacements": 1,
+      "net_added": 47,
+      "source_version": "034f997015f7375a"
+    },
+    {
+      "batch": "B006",
+      "rendered": 64,
+      "retain": 44,
+      "reserve": 20,
+      "replacements": 1,
+      "net_added": 43,
+      "source_version": "034f997015f7375a"
+    },
+    {
+      "batch": "B007",
+      "rendered": 48,
+      "retain": 36,
+      "reserve": 11,
+      "reject": 1,
+      "replacements": 1,
+      "net_added": 35,
+      "source_version": "034f997015f7375a"
+    }
+  ],
+  "final_audit": {
+    "images": 300,
+    "nominated_pairs": 119,
+    "removals": 0
+  },
+  "models": {
+    "artist": {
+      "id": "gpt-6-astra",
+      "reasoning_effort": "high"
+    },
+    "critic": {
+      "id": "gpt-6.1-terra",
+      "reasoning_effort": "high"
+    },
+    "controller": {
+      "id": "gpt-6-astra",
+      "reasoning_effort": "high",
+      "provenance": "Author-confirmed during manuscript review"
+    }
+  },
+  "model_limits": "Recorded session aliases, not immutable weight/snapshot identifiers. No complete model-token, cost or decoding-parameter ledger is available."
+}

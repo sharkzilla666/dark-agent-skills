@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "A tiny upright core floats within a very large enclosing oval; the empty copper interval and vertical edge sweep are a meaningful quiet variant of C0209 and C0353.",
+    "nearest": "C0209",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Tiny isolated eye in broad field is elegant but resembles sparse C0353; prefer C0353\u2019s cleaner sweep.",
+    "nearest": "C0209",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

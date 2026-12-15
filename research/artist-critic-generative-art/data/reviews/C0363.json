@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Four unequal islands balance a quiet copper field; the large cropped top ring and tiny lower satellite give a clear scale hierarchy.",
+    "nearest": "C0299",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Multiple small peripheral rings are widely spaced, with a tiny low center adding balance.",
+    "nearest": "C0299",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

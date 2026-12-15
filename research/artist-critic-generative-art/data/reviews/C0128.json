@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Large lower-left target and angled upper and right chambers make an architectural crossing; the 2K view shows coherent dark ribs within the dense lattice.",
+    "nearest": "C0016",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Fine crosshatched field with large low-left eye and several upper-right ovals.",
+    "nearest": [
+      "C0016",
+      "C0054",
+      "C0002"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "superseded",
+  "superseded_by": "C0160"
+}

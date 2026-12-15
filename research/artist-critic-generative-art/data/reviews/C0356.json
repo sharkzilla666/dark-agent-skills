@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Flowing",
+    "nearest": "C0228",
+    "reason": "Full-frame curved bands revisit C0228 simple cropped sweep; the steeper upright bend and softer outer lanes do not provide a stronger version.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Beautiful glossy arc crop, but little focus beyond parallel bands.",
+    "nearest": "C0148",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

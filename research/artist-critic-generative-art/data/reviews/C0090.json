@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Large central ring mass and unequal flanking loops form a coherent compact knot.",
+    "nearest": "C0010",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Three linked circles in a dense irregular horizontal cluster.",
+    "nearest": [
+      "C0010",
+      "C0106",
+      "C0102",
+      "C0006"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

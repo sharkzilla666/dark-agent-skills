@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Low broad elliptical core and fine layered outer waves make a clear off-center basin.",
+    "nearest": "C0017",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Broad oblique oval with a dense lower-right center and edge-flowing lines.",
+    "nearest": [
+      "C0057",
+      "C0106",
+      "C0002",
+      "C0102",
+      "C0047",
+      "C0092",
+      "C0017",
+      "C0033"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

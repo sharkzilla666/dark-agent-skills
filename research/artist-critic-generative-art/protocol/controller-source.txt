@@ -1,0 +1,497 @@
+"""Adaptive artist–critic shortlist, protected anchors, SSD-only reproducible batches."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+import csv
+import html
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+os.environ['OPENBLAS_NUM_THREADS']='1'
+os.environ['OMP_NUM_THREADS']='1'
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from render_copper_2k import sha, save
+
+HERE=Path(__file__).resolve().parent
+CONFIG=HERE/'copper300-config.json'
+
+RENDERER=r'''"""Copper field renderer v1: smooth distance families and periodic signal responses."""
+import argparse,importlib.util,json,time
+from pathlib import Path
+import numpy as np
+from scipy.ndimage import map_coordinates
+from PIL import Image
+spec=importlib.util.spec_from_file_location('dynamics',Path(__file__).with_name('dynamics_base.py'))
+d=importlib.util.module_from_spec(spec);spec.loader.exec_module(d);o=d.o
+
+def states(recipe):
+    t=np.arange(512)/128.;u=t/4;hz=np.fft.fftfreq(512,1/128);inputs=[];responses=[];groups={}
+    for ch in recipe['channels']:
+        s=ch['signal'];group=s.get('source_group');phase=s.get('phase',0)
+        f=round(s.get('frequency_hz',3)*4)/4;f2=round(s.get('secondary_hz',f+2)*4)/4
+        mode=s.get('mode','packets');carrier=2*np.pi*f*t+phase
+        if mode=='chirp':carrier=carrier+2*np.sin(2*np.pi*u+phase)
+        x=1.6*(.75*np.sin(carrier)+.25*np.sin(2*np.pi*f2*t+2*phase))
+        if mode=='beating':x=1.6*(.5*np.sin(carrier)+.5*np.sin(2*np.pi*f2*t+phase))
+        if mode!='sustained' and s.get('pulses'):
+            env=np.zeros(512)
+            for mu,width,amp in s['pulses']:
+                dist=(u-mu+.5)%1-.5;env+=amp*np.exp(-.5*(dist/width)**2)
+            x*=env
+        if group:
+            if group in groups:x=groups[group].copy()
+            else:groups[group]=x.copy()
+        H=np.where(abs(hz)<=12,1,np.where(abs(hz)<16,.5*(1+np.cos(np.pi*(abs(hz)-12)/4)),0)).astype(complex)
+        if s.get('lowpass_hz'):H*=np.exp(-(abs(hz)/s['lowpass_hz'])**4)
+        if s.get('band_center_hz'):H*=np.exp(-.5*((abs(hz)-s['band_center_hz'])/s.get('band_sigma_hz',1.4))**2)
+        H*=np.exp(-2j*np.pi*hz*4*s.get('delay_periods',0))
+        x=np.fft.ifft(np.fft.fft(x)*H).real
+        z=s.get('gain',.35)*d.oscillator(np.tanh(x/2.3),s.get('natural_hz',4),s.get('damping',.35))
+        inputs.append(x);responses.append(z)
+    return np.array(inputs),np.array(responses)
+
+def render(job,out):
+    started=time.monotonic();recipe=job['recipe'];N=2048;inputs,responses=states(recipe);spatial_responses=responses.astype(np.complex64);states_done=time.monotonic()
+    assert np.isfinite(inputs).all() and np.isfinite(responses).all()
+    weights=np.array([c.get('weight',1.) for c in recipe['channels']]);norm=np.sqrt(3*np.sum(weights**2))
+    assert norm>0 and len(weights)<=8
+    rgb=np.empty((N,N,3),np.uint8);ink_color=np.array([247,189,121],np.uint16)
+    height_all=np.empty((N,N),np.float32);noise=np.random.default_rng(101).normal(0,.48,(1024,1024))
+    light=o.unit(np.array([-.5,-.6,1.],np.float32));half=o.unit(np.array([-.25,-.3,1.8],np.float32))
+    ax,ay,k,phase1,phase2=recipe.get('warp',[0,0,1,0,0]);assert abs(ax*ay*k*k)<1
+    for start in range(0,N,128):
+        end=min(N,start+128);lo=max(0,start-1);hi=min(N,end+1);yy,xx=np.mgrid[lo:hi,:N]
+        X=(xx.astype(np.float32)-N/2)/(N*.35);Y=(yy.astype(np.float32)-N/2)/(N*.35)
+        U=X+ax*np.sin(k*Y+phase1);V=Y+ay*np.sin(k*X+phase2);field=np.zeros_like(X)
+        for i,ch in enumerate(recipe['channels']):
+            dx=U-ch['center'][0];dy=V-ch['center'][1];phi=ch.get('rotation',0);a=float(np.sqrt(ch.get('aspect',1)));c=float(np.cos(phi));s=float(np.sin(phi))
+            qx=(c*dx+s*dy)/a;qy=(-s*dx+c*dy)*a
+            geom=ch.get('geometry','circle');eps=.015
+            if geom=='superellipse':
+                p=ch.get('p',3.2);e=.035;distance=((qx*qx+e*e)**(p/2)+(qy*qy+e*e)**(p/2))**(1/p)-2**(1/p)*e
+            elif geom=='capsule':
+                q=np.maximum(abs(qx)-ch.get('length',1)/2,0);distance=np.sqrt(q*q+qy*qy+eps*eps)-eps
+            elif geom=='front':distance=qy+ch.get('curvature',.3)*qx*qx+ch.get('offset',1.5)
+            else:distance=np.sqrt(qx*qx+qy*qy+eps*eps)-eps
+            base_distance=distance.copy()
+            if geom not in ['front','capsule'] and ch.get('angular_amplitude',0)!=0:
+                amp=ch.get('angular_amplitude',0);order=ch.get('angular_order',3);assert int(order)==order
+                distance+=amp*(1-np.exp(-(distance/.12)**2))*np.sin(order*np.arctan2(qy,qx)+ch.get('angular_phase',0))
+            if geom=='front':u=distance/ch.get('L',1.6)+ch.get('readout_phase',0)
+            else:
+                distance=np.maximum(distance,0);u=(distance+ch.get('beta',0)*distance**2)/ch.get('L',1.6)+ch.get('readout_phase',0)
+            sample=np.remainder(u,1)*512;index=sample.astype(np.int32);blend=sample-index.astype(np.float32)
+            z=spatial_responses[i,index]*(1-blend)+spatial_responses[i,(index+1)&511]*blend
+            e=ch.get('envelope',{});rr=abs(base_distance-ch.get('offset',1.5)) if geom=='front' else np.maximum(base_distance,0)
+            if 'annulus_radius' in e:window=np.exp(-.5*((rr-e['annulus_radius'])/e.get('annulus_width',.25))**2)
+            else:
+                floor=e.get('floor',.12);window=floor+(1-floor)*np.exp(-.5*(rr/e.get('sigma',1.1))**4)
+            field+=float(weights[i]/norm)*np.tanh(8*z.real+2*abs(z))*window
+        height=.17*field;gy,gx=np.gradient(height,2/(N*.7));normal=o.unit(np.stack([-gx,-gy,np.ones_like(X)],axis=-1))
+        lambert=np.clip(normal@light,0,1);shine=np.clip(normal@half,0,1)**38
+        color=np.array([169,86,47],np.float32)*(.23+.91*lambert[...,None])+np.array([123,151,158],np.float32)*shine[...,None]*.65
+        grain=map_coordinates(noise,[yy/2,xx/2],order=1,mode='nearest',prefilter=False)
+        take=slice(start-lo,end-lo);base=np.clip(color+grain[...,None],0,255)[take].astype(np.uint8).astype(np.uint16)
+        contour=np.exp(-((np.sin(height*93))/.10)**2);alpha=(contour*.27*255)[take].astype(np.uint8).astype(np.uint16)[...,None]
+        rgb[start:end]=((base*(255-alpha)+ink_color*alpha+127)//255).astype(np.uint8)
+        height_all[start:end]=height[take]
+    field_done=time.monotonic();im=Image.fromarray(rgb);im.save(out/'art-2048.png',compress_level=1)
+    im.resize((512,512),Image.Resampling.LANCZOS).save(out/'preview.png',compress_level=1)
+    png_done=time.monotonic();np.savez(out/'native-fields.npz',height=height_all,input_channels=inputs,resonators=responses)
+    o.write_json(out/'timings.json',{'states_seconds':states_done-started,'field_seconds':field_done-states_done,'png_seconds':png_done-field_done,'archive_seconds':time.monotonic()-png_done,'geometry_dtype':str(qx.dtype),'spatial_state_dtype':str(z.dtype),'signal_solver_dtype':str(responses.dtype)})
+    assert np.isfinite(height_all).all() and (out/'art-2048.png').stat().st_size<50_000_000
+    o.write_json(out/'render-info.json',{'resolution':[2048,2048],'native_not_upscaled':True,'height_bounds':[float(height_all.min()),float(height_all.max())],'warp_jacobian_lower_bound':1-abs(ax*ay*k*k),'angular_base_height':'absent','source_type':'synthetic periodic channels; exact input arrays and states archived','grain_seed':101,'readout':'periodic four-second signals at128Hz,512samples; carrier frequencies rounded to0.25Hz','height_formula':'0.17 weighted sum / sqrt(3 sum weights squared); no image normalization','native_fields':'native-fields.npz','bytes':(out/'art-2048.png').stat().st_size})
+
+if __name__=='__main__':
+    import time,gc
+    ap=argparse.ArgumentParser();ap.add_argument('--job');ap.add_argument('--jobs-list');a=ap.parse_args()
+    if a.jobs_list:
+        manifest=json.loads(Path(a.jobs_list).read_text())
+        for filename in manifest['jobs']:
+            p=Path(filename);out=p.parent;job=json.loads(p.read_text())
+            if (out/'receipt.json').exists():continue
+            assert not (out/'art-2048.png').exists(),'Partial render requires inspection'
+            started=time.monotonic();render(job,out)
+            o.write_json(out/'receipt.json',{'status':'rendered','source_version':manifest['source_version'],'source_hashes':manifest['source_hashes'],'elapsed_seconds':time.monotonic()-started,'outputs':{v.name:o.digest(v) for v in out.iterdir() if v.suffix in ['.png','.npz','.json']}})
+            print(json.dumps({'done':job['id'],'seconds':round(time.monotonic()-started,1)}),flush=True);gc.collect()
+    else:
+        p=Path(a.job);render(json.loads(p.read_text()),p.parent)
+'''
+
+
+def load():
+    cfg=json.loads(CONFIG.read_text());run=Path(cfg['run_directory']);assert os.path.ismount('/Volumes/UE5')
+    assert not (run/'checkpoint-hashes.json').exists()
+    return cfg,run,json.loads((run/'ledger.json').read_text())
+
+
+def prepare():
+    assert not CONFIG.exists() and os.path.ismount('/Volumes/UE5')
+    parent=Path(json.loads((HERE/'copper-cohort-config.json').read_text())['run_directory'])
+    assert shutil.disk_usage(parent).free>40_000_000_000
+    review=json.loads((parent/'reviews/final-review.json').read_text());mapping=json.loads((parent/'protocol/review-map.json').read_text());reverse={v:k for k,v in mapping.items()}
+    run=parent.parent/('copper300-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
+    for p in ['sources','candidates','batches','anchors','reviews','research','export/covers','export/metadata-local','comparison']:(run/p).mkdir(parents=True)
+    anchors={}
+    for code in review['retained']:
+        source=parent/'jobs'/reverse[code];id='A-'+code;folder=run/'anchors'/id;folder.mkdir()
+        receipt=json.loads((source/'receipt.json').read_text())
+        for filename in ['art-2048.png','art-4096.png']:
+            assert sha(source/filename)==receipt['outputs'][filename];shutil.copy2(source/filename,folder/filename)
+        Image.open(folder/'art-2048.png').resize((512,512),Image.Resampling.LANCZOS).save(folder/'preview.png')
+        old=json.loads((parent/'research'/(reverse[code]+'.json')).read_text())
+        pattern=next(a['value'] for a in old['export_traits'] if a['trait_type']=='Pattern')
+        anchors[id]={'id':id,'protected':True,'source':str(source),'parent_sample':reverse[code],'art_sha256':sha(folder/'art-4096.png'),'preview_directory':str(folder),'pattern':'Nested' if pattern=='Concentric' else 'Overlapping','decision':'retain','owner_approved':True}
+        save(folder/'provenance.json',dict(anchors[id],original_research=old))
+    assert len(anchors)==13
+    cfg={'schema':1,'status':'active','run_directory':str(run),'parent_run':str(parent),'target':300,'protected_anchors':13,'additional_needed':287,'native_size':2048,'workers':3,'timeout_seconds':240,'next_candidate':1,'next_batch':1,'owner_policy':'Keep protected13; artist decides aesthetic disagreements; permit family resemblance; compare near-duplicates and keep stronger. Generator/parameter changes authorized. No upload or mint.'}
+    save(CONFIG,cfg);save(run/'ledger.json',{'accepted':anchors,'decisions':{},'batches':[],'replacements':[]})
+    for name in ['copper300-artist-design.json','copper300-critic-protocol.json']:shutil.copy2(HERE/name,run/'reviews'/name)
+    print(json.dumps({'run':str(run),'protected':13,'target':300,'free_bytes':shutil.disk_usage(run).free}),flush=True)
+
+
+def version(run,cfg):
+    source=(HERE/'copper300_recipes.py').read_text();identity=__import__('hashlib').sha256((RENDERER+source).encode()).hexdigest()[:16]
+    folder=run/'sources'/identity
+    if not folder.exists():
+        folder.mkdir();(folder/'copper300.py').write_text(RENDERER);(folder/'recipes.py').write_text(source)
+        for p in (Path(cfg['parent_run'])/'generators').glob('*.py'):
+            if p.name!='copper300.py':shutil.copy2(p,folder/p.name)
+        save(folder/'source-hashes.json',{p.name:sha(p) for p in folder.glob('*.py')})
+    return identity,folder
+
+
+def worker(jobdir,source):
+    for p in ['cache','tmp']:(jobdir/p).mkdir(exist_ok=True)
+    policy='(version 1)\n(allow default)\n(deny network*)\n(deny file-write* (require-all (require-not (subpath '+json.dumps(str(jobdir))+')) (require-not (literal "/dev/null"))))\n'
+    (jobdir/'worker.sb').write_text(policy)
+    env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',TMPDIR=str(jobdir/'tmp'),TMP=str(jobdir/'tmp'),TEMP=str(jobdir/'tmp'),XDG_CACHE_HOME=str(jobdir/'cache'),OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1')
+    cmd=['/usr/bin/sandbox-exec','-f',str(jobdir/'worker.sb'),sys.executable,'-I','-B',str(source/'copper300.py'),'--job',str(jobdir/'job.json')]
+    probe='from pathlib import Path\ntry:\n Path('+repr(str(jobdir.parent/'forbidden-probe'))+').write_text("forbidden")\nexcept PermissionError:\n print("confined")\nelse:\n raise SystemExit("worker confinement failed")\n'
+    checked=subprocess.run(cmd[:6]+['-c',probe],env=env,capture_output=True,text=True,timeout=15)
+    assert checked.returncode==0 and 'confined' in checked.stdout,checked.stderr
+    with (jobdir/'render.log').open('w') as log:r=subprocess.run(cmd,cwd=jobdir,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=240)
+    assert r.returncode==0,(jobdir/'render.log').read_text()
+
+
+def make_batch(count,regimes,artist_plan=None):
+    cfg,run,ledger=load();assert len(ledger['accepted'])<300
+    if artist_plan and 'sampler_sha256' in artist_plan:
+        assert sha(HERE/'copper300_recipes.py')==artist_plan['sampler_sha256']
+    if artist_plan and 'candidate_start' in artist_plan:
+        assert cfg['next_candidate']==artist_plan['candidate_start'] and cfg['next_candidate']+count-1==artist_plan['candidate_end']
+    identity,source=version(run,cfg)
+    if artist_plan and 'expected_source_version' in artist_plan:assert identity==artist_plan['expected_source_version']
+    spec=importlib.util.spec_from_file_location('recipes',source/'recipes.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    choices=regimes.split(',') if regimes else module.REGIMES
+    assert all(r in module.REGIMES for r in choices) and 1<=count<=64
+    bid='B'+f"{cfg['next_batch']:03d}";folder=run/'batches'/bid;assert not folder.exists();folder.mkdir()
+    if artist_plan is not None:save(folder/'previous-batch-artist-plan.json',artist_plan)
+    if (HERE/f'copper300-{bid}-recipe-note.json').exists():shutil.copy2(HERE/f'copper300-{bid}-recipe-note.json',folder/'recipe-note.json')
+    ids=[]
+    for n in range(count):
+        number=cfg['next_candidate'];id='C'+f'{number:04d}';regime=choices[n%len(choices)];seed=300000+number*7919
+        recipe=module.make_recipe(regime,seed);json.dumps(recipe,allow_nan=False)
+        dest=run/'candidates'/id;dest.mkdir()
+        save(dest/'job.json',{'id':id,'batch':bid,'source_version':identity,'recipe':recipe,'resolution':2048})
+        ids.append(id);cfg['next_candidate']+=1
+    save(folder/'batch.json',{'id':bid,'candidates':ids,'source_version':identity,'shortlist_before':list(ledger['accepted']),'created_utc':datetime.now(timezone.utc).isoformat()})
+    cfg['next_batch']+=1;save(CONFIG,cfg)
+    print(json.dumps({'batch':bid,'candidates':len(ids),'source_version':identity}),flush=True)
+
+
+def render_batch(bid):
+    cfg,run,ledger=load();batch=json.loads((run/'batches'/bid/'batch.json').read_text());source=run/'sources'/batch['source_version']
+    assert shutil.disk_usage(run).free>12_000_000_000
+    hashes=json.loads((source/'source-hashes.json').read_text());assert all(sha(source/p)==h for p,h in hashes.items())
+    if cfg.get('workers') in [1,2]:
+        folder=run/'batches'/bid
+        for name in ['cache','tmp']:(folder/name).mkdir(exist_ok=True)
+        jobdirs=[run/'candidates'/id for id in batch['candidates']]
+        for path in jobdirs:
+            if (path/'receipt.json').exists():
+                receipt=json.loads((path/'receipt.json').read_text());assert all(sha(path/p)==h for p,h in receipt['outputs'].items())
+        manifests=[]
+        for worker_index in range(cfg['workers']):
+            manifest=folder/f'render-jobs-{worker_index}.json';manifests.append(manifest)
+            save(manifest,{'source_version':batch['source_version'],'source_hashes':hashes,'jobs':[str(p/'job.json') for p in jobdirs[worker_index::cfg['workers']]]})
+        exclusions=' '.join('(require-not (subpath '+json.dumps(str(p))+'))' for p in [folder,*jobdirs])
+        (folder/'worker.sb').write_text('(version 1)\n(allow default)\n(deny network*)\n(deny file-write* (require-all '+exclusions+' (require-not (literal "/dev/null"))))\n')
+        env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',TMPDIR=str(folder/'tmp'),TMP=str(folder/'tmp'),TEMP=str(folder/'tmp'),XDG_CACHE_HOME=str(folder/'cache'),OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1')
+        cmd=['/usr/bin/sandbox-exec','-f',str(folder/'worker.sb'),sys.executable,'-I','-B',str(source/'copper300.py'),'--jobs-list',str(manifests[0])]
+        probe='from pathlib import Path\ntry:\n Path('+repr(str(run/'forbidden-probe'))+').write_text("forbidden")\nexcept PermissionError:\n print("confined")\nelse:\n raise SystemExit("confinement failed")\n'
+        checked=subprocess.run(cmd[:6]+['-c',probe],env=env,capture_output=True,text=True,timeout=15)
+        assert checked.returncode==0 and 'confined' in checked.stdout,checked.stderr
+        def run_manifest(manifest):subprocess.run(cmd[:-1]+[str(manifest)],cwd=folder,env=env,check=True,timeout=240*len(jobdirs))
+        with ThreadPoolExecutor(max_workers=cfg['workers']) as pool:
+            for _ in pool.map(run_manifest,manifests):pass
+        for path in jobdirs:
+            with Image.open(path/'art-2048.png') as im:assert im.size==(2048,2048) and im.mode=='RGB';im.verify()
+        print(bid+' rendered',flush=True);return
+    def one(id):
+        folder=run/'candidates'/id
+        if (folder/'receipt.json').exists():
+            r=json.loads((folder/'receipt.json').read_text());assert all(sha(folder/p)==h for p,h in r['outputs'].items());return
+        assert not (folder/'art-2048.png').exists(),'Inspect partial candidate before retry'
+        assert shutil.disk_usage(run).free>12_000_000_000
+        start=time.monotonic();worker(folder,source)
+        with Image.open(folder/'art-2048.png') as im:assert im.size==(2048,2048) and im.mode=='RGB';im.verify()
+        save(folder/'receipt.json',{'status':'rendered','source_version':batch['source_version'],'source_hashes':hashes,'elapsed_seconds':time.monotonic()-start,'outputs':{p.name:sha(p) for p in folder.iterdir() if p.suffix in ['.png','.npz','.json']}})
+        print(json.dumps({'done':id,'seconds':round(time.monotonic()-start,1)}),flush=True)
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for _ in pool.map(one,batch['candidates']):pass
+    print(bid+' rendered',flush=True)
+
+
+def image_path(run,id,preview=True):
+    folder=run/('anchors' if id.startswith('A-') else 'candidates')/id
+    return folder/('preview.png' if preview else 'art-2048.png')
+
+
+def precision_check(candidate):
+    cfg,run,ledger=load();identity,source=version(run,cfg)
+    original=run/'candidates'/candidate;job=json.loads((original/'job.json').read_text())
+    folder=run/'performance-check'/identity/candidate;folder.mkdir(parents=True,exist_ok=False)
+    save(folder/'job.json',dict(job,source_version=identity,purpose='Numerical precision comparison only; not a shortlist candidate'))
+    started=time.monotonic();worker(folder,source);seconds=time.monotonic()-started
+    old=np.asarray(Image.open(original/'art-2048.png'),dtype=np.int16);new=np.asarray(Image.open(folder/'art-2048.png'),dtype=np.int16)
+    difference=abs(old-new);a=np.load(original/'native-fields.npz')['height'];b=np.load(folder/'native-fields.npz')['height']
+    result={'reference':candidate,'new_source':identity,'seconds':seconds,'rgb_mean_absolute_difference':float(difference.mean()),'rgb_p99':float(np.percentile(difference,99)),'rgb_max':int(difference.max()),'height_max_absolute_difference':float(abs(a-b).max()),'purpose':'Float32 spatial arrays and skipping zero-amplitude terms; signal solving remains float64/complex128; native 2048 output unchanged'}
+    save(folder/'comparison.json',result);print(json.dumps(result),flush=True)
+
+
+def feature_bundle(path):
+    chunks={mode:[] for mode in ['raw','contrast','gradient']}
+    with Image.open(path) as im:
+        gray=im.convert('L').resize((128,128),Image.Resampling.LANCZOS)
+        for n in [8,16,32]:
+            a=np.asarray(gray.resize((n,n),Image.Resampling.LANCZOS),np.float32)/255;gy,gx=np.gradient(a);magnitude=np.hypot(gx,gy)
+            for mode,value in [('raw',a),('contrast',(a-a.mean())/max(float(a.std()),1e-8)),('gradient',(magnitude-magnitude.mean())/max(float(magnitude.std()),1e-8))]:chunks[mode].append(value.ravel()/n)
+    return {mode:np.concatenate(values) for mode,values in chunks.items()}
+
+
+def feature(path):return feature_bundle(path)['raw']
+
+
+def distance_matrix(F):
+    D=np.sqrt(np.maximum(np.sum(F*F,axis=1)[:,None]+np.sum(F*F,axis=1)[None,:]-2*F@F.T,0)/F.shape[1]);np.fill_diagonal(D,np.inf);return D
+
+
+def review_pack(bid,partial=False):
+    cfg,run,ledger=load();folder=run/'batches'/bid;batch=json.loads((folder/'batch.json').read_text());ids=batch['candidates']
+    if partial:
+        ids=[id for id in ids if (run/'candidates'/id/'receipt.json').exists()];folder=folder/('partial-'+str(len(ids)));folder.mkdir(exist_ok=True)
+    pool=list(ledger['accepted'])+ids
+    bundles=[feature_bundle(image_path(run,id)) for id in pool];distances={mode:distance_matrix(np.stack([bundle[mode] for bundle in bundles])) for mode in ['raw','contrast','gradient']};D=distances['raw']
+    regime_by_id={id:json.loads((run/'candidates'/id/'job.json').read_text())['recipe']['regime'] for id in pool if not id.startswith('A-')}
+    neighbors={};semantic={};alternates={}
+    for id in ids:
+        row=pool.index(id);order=np.argsort(D[row]);accepted=[k for k in order if pool[k] in ledger['accepted']][:2];peers=[k for k in order if pool[k] not in ledger['accepted'] and pool[k]!=id][:2]
+        selected=accepted[:1]+peers[:1]+accepted[1:]+peers[1:]
+        neighbors[id]=[{'id':pool[k],'distance':float(D[row,k]),'accepted':pool[k] in ledger['accepted']} for k in selected]
+        semantic[id]=[{'id':pool[k],'distance':float(D[row,k]),'accepted':pool[k] in ledger['accepted']} for k in order if pool[k]!=id and regime_by_id.get(pool[k])==regime_by_id[id]][:4]
+        alternates[id]={mode:{'accepted':[pool[k] for k in np.argsort(matrix[row]) if pool[k] in ledger['accepted']][:3],'peers':[pool[k] for k in np.argsort(matrix[row]) if pool[k] not in ledger['accepted'] and pool[k]!=id][:3]} for mode,matrix in distances.items()}
+    save(folder/'neighbors.json',{'purpose':'Equal-weight multiscale8/16/32 luminance nominations, never a rejection threshold. Includes protected anchors, entire accepted shortlist, and batch peers.','neighbors':neighbors})
+    save(folder/'descriptor-neighbors.json',{'purpose':'Union of raw, contrast-normalized and gradient-magnitude multiscale nominees. Exploratory known-pair probe, not a validated duplicate classifier.','neighbors':alternates})
+    save(folder/'same-regime-neighbors.json',{'purpose':'Additional visual peers sharing a recipe family; supplements pixel metrics that can miss same-layout repetition.','neighbors':semantic})
+    font=ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc',19)
+    for start in range(0,len(ids),12):
+        group=ids[start:start+12];canvas=Image.new('RGB',(1536,((len(group)+3)//4)*418),'#101b1f');draw=ImageDraw.Draw(canvas)
+        for i,id in enumerate(group):
+            x=i%4*384;y=i//4*418;canvas.paste(Image.open(image_path(run,id)).resize((384,384),Image.Resampling.LANCZOS),(x,y));draw.text((x+8,y+389),id,font=font,fill='white')
+        canvas.save(folder/f'overview-{start//12+1}.png',compress_level=1)
+        pairs=Image.new('RGB',(1536,((len(group)+1)//2)*220),'#101b1f');draw=ImageDraw.Draw(pairs)
+        for i,id in enumerate(group):
+            x=i%2*768;y=i//2*220;codes=[id]+[alternates[id][mode]['accepted'][0] for mode in ['raw','contrast','gradient']]
+            for j,code in enumerate(codes):pairs.paste(Image.open(image_path(run,code)).resize((192,192),Image.Resampling.LANCZOS),(x+j*192,y));draw.text((x+j*192+5,y+196),code+['',' / raw',' / norm',' / grad'][j],font=font,fill='white')
+        pairs.save(folder/f'nearest-{start//12+1}.png',compress_level=1)
+        same=Image.new('RGB',(1536,((len(group)+2)//3)*290),'#101b1f');draw=ImageDraw.Draw(same)
+        for i,id in enumerate(group):
+            nominees=semantic[id]
+            existing=[n for n in nominees if n['accepted']];near=(existing or nominees or neighbors[id])[0]['id'];x=i%3*512;y=i//3*290
+            for j,code in enumerate([id,near]):same.paste(Image.open(image_path(run,code)).resize((256,256),Image.Resampling.LANCZOS),(x+j*256,y));draw.text((x+j*256+6,y+261),code,font=font,fill='white')
+        same.save(folder/f'family-{start//12+1}.png',compress_level=1)
+        print(json.dumps({'review_page':start//12+1,'batch':bid,'candidates_on_page':len(group)}),flush=True)
+    save(folder/'review-brief.json',{'batch':bid,'candidates':ids,'shortlist_size':len(ledger['accepted']),'protected':sorted(id for id in ledger['accepted'] if id.startswith('A-')),'neighbor_file':'neighbors.json','policy':cfg['owner_policy'],'public_pattern_options':['Nested','Overlapping','Flowing'],'instructions':'Inspect every candidate and its nearest named shortlist/batch neighbors. Ordinary resemblance is allowed. Recommend retain/reserve/reject or replacement of an unprotected incumbent. Identify a visible distinction when close. Never replace protected anchors. Whole-image appeal matters; inspect 2K details as needed.'})
+    print(json.dumps({'batch':bid,'review_directory':str(folder),'shortlist_size':len(ledger['accepted']),'candidates':len(ids)}),flush=True)
+
+
+def apply_review(bid):
+    cfg,run,ledger=load();folder=run/'batches'/bid;batch=json.loads((folder/'batch.json').read_text());assert bid not in ledger['batches']
+    artist=json.loads((HERE/f'copper300-{bid}-artist-final.json').read_text());critic=json.loads((HERE/f'copper300-{bid}-critic.json').read_text())
+    save(folder/'ledger-before.json',ledger)
+    decisions=artist['decisions'];assert set(decisions)==set(batch['candidates']) and set(critic['decisions'])==set(batch['candidates'])
+    additions=0;removed=[]
+    for id,record in decisions.items():
+        assert record['decision'] in ['retain','reserve','reject']
+        if record.get('replaces'):
+            old=record['replaces'];assert record['decision']=='retain' and old in ledger['accepted'] and not ledger['accepted'][old]['protected']
+            del ledger['accepted'][old];removed.append(old);ledger['replacements'].append({'old':old,'new':id,'batch':bid,'reason':record['reason']})
+            ledger['decisions'][old]['selection_status']='superseded';ledger['decisions'][old]['superseded_by']=id
+        if record['decision']=='retain':
+            assert len(ledger['accepted'])<300,'Review must respect exact remaining slots; never truncate silently'
+            assert record['pattern'] in ['Nested','Overlapping','Flowing']
+            ledger['accepted'][id]={'id':id,'protected':False,'decision':'retain','pattern':record['pattern'],'batch':bid,'artist':record,'critic':critic['decisions'][id],'art_sha256':sha(image_path(run,id,False))};additions+=1
+        ledger['decisions'][id]={'artist':record,'critic':critic['decisions'][id],'selection_status':record['decision']}
+    assert sum(v['protected'] for v in ledger['accepted'].values())==13
+    ledger['batches'].append(bid);save(run/'ledger.next.json',ledger);(run/'ledger.next.json').replace(run/'ledger.json')
+    for role in ['artist-final','critic']:
+        shutil.copy2(HERE/f'copper300-{bid}-{role}.json',folder/f'{role}.json')
+    if (HERE/f'copper300-{bid}-artist.json').exists():shutil.copy2(HERE/f'copper300-{bid}-artist.json',folder/'artist-initial.json')
+    for role in ['artist-partial','artist-extension','critic-partial']:
+        if (HERE/f'copper300-{bid}-{role}.json').exists():shutil.copy2(HERE/f'copper300-{bid}-{role}.json',folder/(role+'.json'))
+    save(HERE/'copper300-progress.json',{'run_directory':str(run),'accepted_total':len(ledger['accepted']),'protected':13,'new_accepted':len(ledger['accepted'])-13,'target':300,'remaining':300-len(ledger['accepted']),'reviewed_candidates':len(ledger['decisions']),'last_batch':bid,'replacements':len(ledger['replacements'])})
+    progress_gallery(run,ledger)
+    print(json.dumps({'batch':bid,'added':additions,'replaced':removed,'accepted_total':len(ledger['accepted']),'remaining':300-len(ledger['accepted'])}),flush=True)
+
+
+def progress_gallery(run,ledger):
+    cards=[]
+    for id,record in ledger['accepted'].items():
+        base=('../anchors/' if record['protected'] else '../candidates/')+id+'/'
+        full=base+('art-4096.png' if record['protected'] else 'art-2048.png')
+        cards.append(f'<article><a href="{full}"><img loading="lazy" src="{base}preview.png" alt="{id}"></a><h2>{id}</h2><p>{record["pattern"]}'+(' · Protected original' if record['protected'] else '')+'</p></article>')
+    (run/'comparison/progress.html').write_text('<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Copper shortlist progress</title><style>body{background:#101b1f;color:#efdaca;font:16px system-ui;margin:28px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}img{width:100%}a{color:#f4b17e}h2{font-size:18px}</style><h1>Copper · '+str(len(cards))+' / 300 shortlisted</h1><p>13 protected originals. Artist selections after critic review. Click an image for its full-resolution file. Candidate labels are research IDs; final collection numbering is assigned at export.</p><main>'+''.join(cards)+'</main></html>')
+    print(str(run/'comparison/progress.html'),flush=True)
+
+
+def audit_pack():
+    cfg,run,ledger=load();ids=list(ledger['accepted']);signature=__import__('hashlib').sha256(json.dumps(ids).encode()).hexdigest()[:16]
+    folder=run/'comparison'/('audit-'+signature);folder.mkdir(exist_ok=True)
+    F=np.stack([feature(image_path(run,id)) for id in ids]);D=np.sqrt(np.maximum(np.sum(F*F,axis=1)[:,None]+np.sum(F*F,axis=1)[None,:]-2*F@F.T,0)/F.shape[1]);np.fill_diagonal(D,np.inf)
+    regimes={id:json.loads((run/'candidates'/id/'job.json').read_text())['recipe']['regime'] for id in ids if not id.startswith('A-')}
+    pairs={}
+    for i,id in enumerate(ids):
+        order=np.argsort(D[i]);eligible=[j for j in order if j!=i and not (id.startswith('A-') and ids[j].startswith('A-'))]
+        same=[j for j in eligible if id in regimes and regimes.get(ids[j])==regimes[id]]
+        for method,options in [('global',eligible),('same-family',same)]:
+            if not options:continue
+            j=options[0];key=tuple(sorted([id,ids[j]]));entry=pairs.setdefault(key,{'ids':list(key),'distance':float(D[i,j]),'methods':[]})
+            if method not in entry['methods']:entry['methods'].append(method)
+    ordered=sorted(pairs.values(),key=lambda p:p['distance']);selected=[]
+    for method in ['global','same-family']:
+        for pair in [p for p in ordered if method in p['methods']][:72]:
+            if pair not in selected:selected.append(pair)
+    font=ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc',17)
+    for start in range(0,len(selected),12):
+        group=selected[start:start+12];canvas=Image.new('RGB',(1344,((len(group)+2)//3)*252),'#101b1f');draw=ImageDraw.Draw(canvas)
+        for i,pair in enumerate(group):
+            x=i%3*448;y=i//3*252
+            for j,id in enumerate(pair['ids']):canvas.paste(Image.open(image_path(run,id)).resize((224,224),Image.Resampling.LANCZOS),(x+j*224,y));draw.text((x+j*224+5,y+228),id,font=font,fill='white')
+        canvas.save(folder/f'pairs-{start//12+1}.png',compress_level=1)
+    family_order=sorted(ids,key=lambda id:(regimes.get(id,'00_protected'),id))
+    for start in range(0,len(family_order),24):
+        group=family_order[start:start+24];canvas=Image.new('RGB',(1728,((len(group)+5)//6)*316),'#101b1f');draw=ImageDraw.Draw(canvas)
+        for i,id in enumerate(group):
+            x=i%6*288;y=i//6*316;canvas.paste(Image.open(image_path(run,id)).resize((288,288),Image.Resampling.LANCZOS),(x,y));draw.text((x+5,y+292),id+' / '+regimes.get(id,'protected')[:2],font=font,fill='white')
+        canvas.save(folder/f'families-{start//24+1}.png',compress_level=1)
+    manifest={'signature':signature,'accepted':ids,'protected':[id for id in ids if id.startswith('A-')],'pairs':selected,'all_nearest_pairs':ordered,'family_gallery_order':family_order,'folder':str(folder),'purpose':'Final cross-batch visual comparison with every accepted artwork ordered by recipe family; numerical distance only nominates pairs. Artist decides aesthetics. Protected13 cannot be removed.'}
+    save(folder/'audit.json',manifest);save(HERE/'copper300-audit-config.json',{'folder':str(folder),'signature':signature})
+    print(json.dumps({'audit_folder':str(folder),'accepted':len(ids),'pair_sheets':(len(selected)+11)//12,'pairs':len(selected)}),flush=True)
+
+
+def apply_audit():
+    cfg,run,ledger=load();audit_cfg=json.loads((HERE/'copper300-audit-config.json').read_text());folder=Path(audit_cfg['folder']);audit=json.loads((folder/'audit.json').read_text())
+    artist=json.loads((HERE/'copper300-audit-artist-final.json').read_text());critic=json.loads((HERE/'copper300-audit-critic.json').read_text())
+    assert list(ledger['accepted'])==audit['accepted'] and artist['signature']==critic['signature']==audit['signature']
+    for record in artist.get('removals',[]):
+        id=record['id'];assert id in ledger['accepted'] and not ledger['accepted'][id]['protected']
+        del ledger['accepted'][id];ledger['decisions'][id].update(selection_status='audit-reserve',audit_reason=record['reason'])
+    for id,pattern in artist.get('pattern_updates',{}).items():
+        assert id in ledger['accepted'] and pattern in ['Nested','Overlapping','Flowing']
+        ledger['accepted'][id]['pattern']=pattern
+    ledger.setdefault('audits',[]).append({'signature':audit['signature'],'remaining_ids':list(ledger['accepted']),'removals':artist.get('removals',[]),'pattern_updates':artist.get('pattern_updates',{})})
+    for role in ['artist-final','critic']:shutil.copy2(HERE/f'copper300-audit-{role}.json',folder/(role+'.json'))
+    for role in ['artist-partial','artist-extension']:
+        if (HERE/f'copper300-audit-{role}.json').exists():shutil.copy2(HERE/f'copper300-audit-{role}.json',folder/(role+'.json'))
+    save(run/'ledger.next.json',ledger);(run/'ledger.next.json').replace(run/'ledger.json')
+    progress=json.loads((HERE/'copper300-progress.json').read_text());progress.update(accepted_total=len(ledger['accepted']),new_accepted=len(ledger['accepted'])-13,remaining=300-len(ledger['accepted']));save(HERE/'copper300-progress.json',progress)
+    progress_gallery(run,ledger)
+    print(json.dumps({'accepted':len(ledger['accepted']),'audit_removals':len(artist.get('removals',[]))}),flush=True)
+
+
+def finish():
+    cfg,run,ledger=load();assert len(ledger['accepted'])==300
+    assert ledger.get('audits') and ledger['audits'][-1]['remaining_ids']==list(ledger['accepted']) and not ledger['audits'][-1]['removals'],'Final visual audit must approve the current 300'
+    checked_sources=set()
+    rows=[];cards=[];manifest=[]
+    collage=Image.new('RGB',(3840,3240),'#101b1f');collage_draw=ImageDraw.Draw(collage);collage_font=ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc',15)
+    for index,(id,record) in enumerate(ledger['accepted'].items()):
+        folder=run/('anchors' if record['protected'] else 'candidates')/id
+        source=folder/('art-4096.png' if record['protected'] else 'art-2048.png');assert sha(source)==record['art_sha256']
+        if not record['protected']:
+            receipt=json.loads((folder/'receipt.json').read_text());version_id=receipt['source_version']
+            assert all(sha(folder/name)==digest for name,digest in receipt['outputs'].items())
+            if version_id not in checked_sources:
+                assert all(sha(run/'sources'/version_id/name)==digest for name,digest in receipt['source_hashes'].items());checked_sources.add(version_id)
+        target=run/'export/covers'/f'{index}.png';shutil.copy2(source,target)
+        attrs=[{'trait_type':'Generator','value':'Copper relief'},{'trait_type':'Material','value':'Copper'},{'trait_type':'Pattern','value':record['pattern']},{'trait_type':'Composition','value':'Full-frame'}]
+        metadata={'name':f'Neon Signals #{index}','description':'hello darkness','token_id':index,'background_color':'101B1F','image':f'../covers/{index}.png','attributes':attrs}
+        save(run/'export/metadata-local'/f'{index}.json',metadata)
+        row={'tokenID':index+1,'name':metadata['name'],'description':metadata['description'],'file_name':f'{index}.png'};row.update({'attributes['+a['trait_type']+']':a['value'] for a in attrs});rows.append(row)
+        provenance={'artwork_index':index,'planned_mint_token_id':index+1,'candidate_id':id,'protected':record['protected'],'source_image':str(source),'sha256':sha(target),'selection':record,'mint_mapping_verified':False}
+        if not record['protected']:provenance.update(job=json.loads((folder/'job.json').read_text()),receipt=json.loads((folder/'receipt.json').read_text()),render_info=json.loads((folder/'render-info.json').read_text()))
+        else:provenance['anchor_provenance']=json.loads((folder/'provenance.json').read_text())
+        save(run/'research'/f'{index}.json',provenance);manifest.append({'index':index,'candidate':id,'protected':record['protected'],'sha256':sha(target)})
+        x=index%20*192;y=index//20*216
+        with Image.open(folder/'preview.png') as preview:collage.paste(preview.resize((192,192),Image.Resampling.LANCZOS),(x,y))
+        collage_draw.text((x+4,y+195),f'{index} / {id}',font=collage_font,fill='white')
+        rel='../anchors/' if record['protected'] else '../candidates/'
+        cards.append(f'<article><a href="../export/covers/{index}.png"><img loading="lazy" src="{rel}{id}/preview.png" alt="{id}"></a><h2>#{index} · {id}</h2><p>{record["pattern"]}'+(' · Protected original' if record['protected'] else '')+f'</p><p><a href="../export/covers/{index}.png">Full resolution</a> · <a href="../research/{index}.json">Recipe and review</a></p></article>')
+        if (index+1)%25==0:print(json.dumps({'exported_and_verified':index+1,'target':300}),flush=True)
+    collage.save(run/'comparison/shortlist-300.png',compress_level=1)
+    assert (run/'comparison/shortlist-300.png').stat().st_size<50_000_000
+    with (run/'export/studio-metadata.csv').open('w',newline='') as f:w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+    assert len({r['tokenID'] for r in rows})==300 and len({m['sha256'] for m in manifest})==300
+    with (run/'export/studio-metadata.csv').open(newline='') as f:exported_rows=list(csv.DictReader(f))
+    assert len(exported_rows)==300
+    for index in range(300):
+        m=json.loads((run/'export/metadata-local'/f'{index}.json').read_text());assert (run/'export/metadata-local'/m['image']).resolve().exists()
+        row=exported_rows[index];assert int(row['tokenID'])==index+1 and row['file_name']==f'{index}.png' and row['name']==m['name']
+        assert all(row['attributes['+a['trait_type']+']']==a['value'] for a in m['attributes'])
+        with Image.open(run/'export/covers'/f'{index}.png') as im:assert im.size in [(2048,2048),(4096,4096)]
+        assert (run/'export/covers'/f'{index}.png').stat().st_size<50_000_000
+    save(run/'export/mapping.json',{'artwork_indices':'0..299','planned_mint_token_ids':'1..300','target_importer_verified':False,'publication_or_mint':False,'items':manifest})
+    (run/'export/README.txt').write_text('300 shortlisted works, including13 owner-protected originals. Local artwork IDs0..299; planned mint IDs1..300 require target importer verification before any upload. No publication or mint performed. Exact originals remain in their earlier frozen archive. Public Pattern labels describe images; recipe numbers and parameter differences do not create rarity.\n')
+    (run/'comparison/index.html').write_text('<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Copper · 300 shortlist</title><style>body{background:#101b1f;color:#efdaca;font:16px system-ui;margin:30px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}img{width:100%}a{color:#f4b17e}h2{font-size:18px}</style><h1>Copper · 300 shortlisted candidates</h1><p>13 protected originals plus287 artist-selected additions, reviewed with the critic against accumulated neighbors. Shared family resemblance is intentional.</p><p><a href="../export/studio-metadata.csv">Studio CSV</a> · <a href="../export/mapping.json">Artwork mapping</a></p><main>'+''.join(cards)+'</main></html>')
+    save(run/'verification.json',{'accepted':300,'protected':13,'new':287,'unique_image_hashes':300,'all_dimensions_2k_or_4k':True,'all_images_below_50mb':True,'metadata_paths_resolve':True,'exact_target_mapping_unverified':True,'reviews':len(ledger['batches']),'reviewed_candidates':len(ledger['decisions']),'replacements':ledger['replacements'],'numpy':np.__version__,'python':sys.version})
+    save(run/'execution-config.json',dict(cfg,status='complete'))
+    from importlib.metadata import version as package_version
+    import platform
+    save(run/'environment.json',{'python':sys.version,'platform':platform.platform(),'packages':{name:package_version(name) for name in ['numpy','scipy','Pillow']},'note':'Recorded rendering dependencies; cross-platform byte identity is not asserted.'})
+    shutil.copy2(Path(__file__),run/'controller-source.py');shutil.copy2(HERE/'copper300_recipes.py',run/'final-recipe-sampler.py')
+    for name in ['copper300-trait-catalog.json','copper300-trait-recommendation.json','copper300-trait-critic.json','copper300-neighbor-probe.json','copper300_neighbor_probe.py','copper300_native_probe.py']:
+        if (HERE/name).exists():shutil.copy2(HERE/name,run/'research'/name)
+    save(run/'checkpoint-hashes.json',{'files':{str(p.relative_to(run)):sha(p) for p in sorted(run.rglob('*')) if p.is_file() and p.name!='.DS_Store' and not any(part in ['cache','tmp','__pycache__'] for part in p.relative_to(run).parts)}})
+    cfg['status']='complete';save(CONFIG,cfg);save(HERE/'copper300-summary.json',{'status':'complete','run_directory':str(run),'gallery':str(run/'comparison/index.html'),'shortlisted':300,'protected':13,'new':287,'reviewed_candidates':len(ledger['decisions']),'replacements':len(ledger['replacements']),'uploads':0})
+    print('300-candidate shortlist complete and frozen.',flush=True)
+
+
+if __name__=='__main__':
+    ap=argparse.ArgumentParser();ap.add_argument('action',choices=['prepare','batch','render','review-pack','apply','finish','precision-check','audit','apply-audit','native-probe','progress-gallery']);ap.add_argument('--batch');ap.add_argument('--count',type=int,default=32);ap.add_argument('--regimes');ap.add_argument('--schedule-from');ap.add_argument('--plan-file');ap.add_argument('--candidate',default='C0033');ap.add_argument('--partial',action='store_true');a=ap.parse_args()
+    if a.action=='prepare':prepare()
+    elif a.action=='batch':
+        if a.plan_file:
+            plan_path=(HERE/a.plan_file).resolve();assert plan_path.parent==HERE
+            plan=json.loads(plan_path.read_text());make_batch(plan['count'],','.join(plan['regimes']),plan)
+        elif a.schedule_from:
+            artist_plan=json.loads((HERE/f'copper300-{a.schedule_from}-artist-final.json').read_text());schedule=artist_plan['next_batch'];make_batch(schedule['count'],','.join(schedule['regimes']),artist_plan)
+        else:make_batch(a.count,a.regimes)
+    elif a.action=='render':render_batch(a.batch)
+    elif a.action=='review-pack':review_pack(a.batch,a.partial)
+    elif a.action=='apply':apply_review(a.batch)
+    elif a.action=='precision-check':precision_check(a.candidate)
+    elif a.action=='audit':audit_pack()
+    elif a.action=='apply-audit':apply_audit()
+    elif a.action=='progress-gallery':
+        cfg,run,ledger=load();progress_gallery(run,ledger)
+    elif a.action=='native-probe':
+        import copper300_native_probe
+        copper300_native_probe.main(load()[1],a.candidate)
+    else:finish()

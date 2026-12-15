@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two elongated diagonal basins interlock through a compact gridded bridge; both local centers stay legible.",
+    "nearest": "C0134",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two overlapping diagonal oval systems on an irregular fine-line field.",
+    "nearest": [
+      "C0134",
+      "C0010"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "superseded",
+  "superseded_by": "C0230"
+}

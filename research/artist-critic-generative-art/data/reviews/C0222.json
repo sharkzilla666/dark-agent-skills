@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "A small sharp diagonal oval is isolated inside a huge quiet cropped enclosing field; the strong peripheral rails balance its sparse placement.",
+    "nearest": "C0190",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Tiny tilted eye in a broad diagonal corridor is quietly compelling.",
+    "nearest": "C0190",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

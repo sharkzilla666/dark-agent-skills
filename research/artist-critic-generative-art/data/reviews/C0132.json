@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Broad parallel arcs traverse the frame with the center beyond its edge; regular dark troughs create a clean, substantial flowing field.",
+    "nearest": "C0068",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Close crop of broad, dark, nearly horizontal curved bands.",
+    "nearest": [
+      "C0068",
+      "C0061",
+      "C0043",
+      "C0062"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

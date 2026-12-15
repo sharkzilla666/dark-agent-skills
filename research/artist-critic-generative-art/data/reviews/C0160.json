@@ -1,0 +1,19 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Same three-part fork as C0128, but clearer smooth circular and capsule interiors and stronger separation improve its hierarchy; replace C0128.",
+    "nearest": "C0128",
+    "replaces": "C0128"
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Large lower-left eye and upper ovals in a fine tangled mesh closely repeat C0128; prefer C0128 for a clearer dominant eye.",
+    "nearest": [
+      "C0128"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

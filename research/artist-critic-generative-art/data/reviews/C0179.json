@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Long diagonal capsule fills the frame with crisp parallel sides and rounded ends; its broad elongated footprint gives a clear variation on C0003.",
+    "nearest": "C0003",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Long narrow bar centered in bold rounded contours tilted upward.",
+    "nearest": [
+      "C0003",
+      "C0147"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

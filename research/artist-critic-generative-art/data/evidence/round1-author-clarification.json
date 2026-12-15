@@ -1,0 +1,7 @@
+{
+  "source_kind": "Author clarification during manuscript review",
+  "author": "Jordan Pattee",
+  "scope": "Round 1 setup and qualitative motivation for Round 2",
+  "verbatim": "I think it should be made clear that round 1 was a single agent given freedom to create pieces with a generator provided by the human, which included a variety of commonly signals in generative art and engineering. also that round 1 suffered from collection cohesion and many pieces illustrated similar perceived behavior/movement with the agent selecting minor differences in amplitude for example that yielded negligible state difference to the eye.",
+  "interpretation": "The setup is described from the author's account. Cohesion, perceived movement, and negligible visible differences are the author's qualitative observations, not measurements from a formal perceptual study. No specific amplitude values or new quantitative results are inferred."
+}

@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Nested",
+    "reason": "Large low annulus is clean but close to retained single-ring examples; compare the full batch before adding it.",
+    "nearest": "C0077",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large diagonal ring disc and broad open center cropped at lower left.",
+    "nearest": [
+      "C0056",
+      "C0090",
+      "C0006",
+      "C0102",
+      "C0051",
+      "C0103",
+      "C0061",
+      "C0013"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

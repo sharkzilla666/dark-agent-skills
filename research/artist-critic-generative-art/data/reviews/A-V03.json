@@ -1,0 +1,18 @@
+{
+  "dominant_composition": "Three broad central lobes inside circulating rings.",
+  "strongest_feature": "Readable center despite dense crossings.",
+  "weakness": "Outer weave competes with lobes.",
+  "nearest_visual_neighbor": "V10",
+  "decision": "retain",
+  "rationale": "Strong dense-loop representative; choose this over its close alternative.",
+  "research_recipe": "Interlaced/Centered",
+  "public_attributes": {
+    "Pattern": "Overlapping",
+    "Composition": "Full-frame"
+  },
+  "changed_from_blind_pass": false,
+  "critic_first_pass": {
+    "decision": "retain",
+    "finding": "Centered overlapping loops with readable internal lobes and lively enclosing arcs; close to V10."
+  }
+}

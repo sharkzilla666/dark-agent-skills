@@ -1,0 +1,99 @@
+{
+  "id": "C0255",
+  "batch": "B005",
+  "source_version": "034f997015f7375a",
+  "recipe": {
+    "regime": "15_molten_counterpoint",
+    "seed": 2319345,
+    "recipe_version": "copper300-b004",
+    "warp": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "channels": [
+      {
+        "center": [
+          -0.03276090016963029,
+          -0.5209862986874756
+        ],
+        "geometry": "ellipse",
+        "aspect": 1.2,
+        "rotation": 1.2165397594251937,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 1,
+        "L": 2.4,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.06,
+        "angular_order": 4,
+        "angular_phase": 5.414513253980183,
+        "envelope": {
+          "sigma": 0.9,
+          "floor": 0.12
+        },
+        "signal": {
+          "mode": "beating",
+          "frequency_hz": 1.5,
+          "secondary_hz": 2.75,
+          "phase": 5.502237823810255,
+          "pulses": [],
+          "natural_hz": 3.0,
+          "damping": 0.8,
+          "gain": 0.5,
+          "delay_periods": 0.0,
+          "lowpass_hz": 3.0
+        }
+      },
+      {
+        "center": [
+          -0.12526945539785891,
+          0.5261250455398638
+        ],
+        "geometry": "ellipse",
+        "aspect": 2.0,
+        "rotation": 1.2165397594251937,
+        "p": 3.4,
+        "length": 1.0,
+        "curvature": 0.3,
+        "offset": 1.6,
+        "weight": 0.7,
+        "L": 2.4,
+        "readout_phase": 0.0,
+        "beta": 0.0,
+        "angular_amplitude": 0.09,
+        "angular_order": 2,
+        "angular_phase": 2.23340876511255,
+        "envelope": {
+          "sigma": 0.9,
+          "floor": 0.12
+        },
+        "signal": {
+          "mode": "chirp",
+          "frequency_hz": 2.0,
+          "secondary_hz": 3.25,
+          "phase": 4.322942087705587,
+          "pulses": [],
+          "natural_hz": 3.0,
+          "damping": 1.0,
+          "gain": 0.4,
+          "delay_periods": 0.0,
+          "lowpass_hz": 3.0
+        }
+      }
+    ],
+    "intended_visual_role": "Slow molten depressions carrying a few finer groove groups",
+    "composition_choices": {
+      "rhythm": "continuous",
+      "occupation": "middle",
+      "layout": "established"
+    },
+    "source_provenance": "Synthetic periodic signals, authored topology and exact sampled recipe; shared groups are derived channels, not independent measurements"
+  },
+  "resolution": 2048
+}

@@ -1,0 +1,19 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Diagonal racetrack retains one dominant enclosing form while localized buckling interrupts its repeated ends.",
+    "nearest": "C0019",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Diagonal capsule and outer bands closely match C0019, with local broken stripes; prefer C0019 for its clean, coherent rhythm.",
+    "nearest": [
+      "C0019"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

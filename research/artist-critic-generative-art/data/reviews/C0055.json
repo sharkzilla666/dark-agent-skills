@@ -1,0 +1,28 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Tall broad basin meets a contained fine circular satellite; legible large-small contrast with strong diagonal tension.",
+    "nearest": "C0007",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large diagonal oval and small lower-right ring mass; distinct placement from C0007.",
+    "nearest": [
+      "C0016",
+      "C0074",
+      "C0017",
+      "C0077",
+      "C0007",
+      "C0023",
+      "C0039",
+      "C0066",
+      "C0045",
+      "C0059"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

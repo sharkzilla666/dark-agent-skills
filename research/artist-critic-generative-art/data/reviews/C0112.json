@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Open crossing tracks surround a tiny isolated center; the broad upper oval and right-hand bend give the sparse field a clear rhythm.",
+    "nearest": "C0032",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Intersecting thin looping ovals with a tiny central target and open field.",
+    "nearest": [
+      "C0032",
+      "C0050",
+      "C0059"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

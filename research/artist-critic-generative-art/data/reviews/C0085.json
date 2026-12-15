@@ -1,0 +1,25 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two opposed cropped sources drive sweeping arcs across the frame with a clear broad center interval.",
+    "nearest": "C0005",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large lower circular crop with a second upper cropped form.",
+    "nearest": [
+      "C0061",
+      "C0101",
+      "C0013",
+      "C0107",
+      "A-V03",
+      "C0093",
+      "C0005"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

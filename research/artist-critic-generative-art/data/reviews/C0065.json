@@ -1,0 +1,24 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Tall densely nested basin has a clear light core and dark outer ring group; useful contrast with C0033 broader steps.",
+    "nearest": "C0033",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Tall narrow oval center and fine surrounding rings, distinct orientation from C0033.",
+    "nearest": [
+      "C0001",
+      "C0074",
+      "C0016",
+      "C0033",
+      "C0049",
+      "C0017"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

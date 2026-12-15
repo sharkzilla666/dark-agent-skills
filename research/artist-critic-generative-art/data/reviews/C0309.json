@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Two cropped narrow arc bundles cross broad soft upright ridges, making a clear open corridor; the sparse foreground curves give a useful variation on C0101.",
+    "nearest": "C0101",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Interlocking large bands and tight arcs form an effective cropped architecture.",
+    "nearest": "C0101",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

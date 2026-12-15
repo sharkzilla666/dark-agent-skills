@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Broad flattened left basin meets one fine lower-right satellite; long quiet troughs and separated centers keep the unequal pair legible.",
+    "nearest": "C0103",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "A large glossy oval and fine tiny satellite create effective scale contrast.",
+    "nearest": "C0103",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

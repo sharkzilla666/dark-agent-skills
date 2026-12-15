@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "The top capsule, lower round well and right upright loop substantially repeat C0208's layout; extra crossing lines crowd the same familiar arrangement.",
+    "nearest": "C0208",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Large lower disc and upper elongated band closely repeat incumbent; prefer C0208\u2019s cleaner structure.",
+    "nearest": "C0208",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

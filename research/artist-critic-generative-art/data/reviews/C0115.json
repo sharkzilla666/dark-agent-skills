@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Long narrow capsule stands quietly in generous copper space; its length and near-vertical direction make a useful restrained variation.",
+    "nearest": "C0051",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Isolated slim vertical capsule in a spacious field.",
+    "nearest": [
+      "C0051",
+      "C0035",
+      "C0050"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "The left main basin and two overlapping right satellites revisit C0204; their congested junction and softened main center make this a weaker version of the same relationship.",
+    "nearest": "C0204",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Broad cropped oval with overlapping fine discs makes a vigorous layered corner.",
+    "nearest": "C0268",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

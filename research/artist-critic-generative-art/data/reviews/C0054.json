@@ -1,0 +1,27 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two large stacked circular centers support an intentional dense woven rhythm.",
+    "nearest": "C0006",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two vertically stacked nested targets linked by dark lines.",
+    "nearest": [
+      "C0016",
+      "C0062",
+      "C0006",
+      "C0061",
+      "C0022",
+      "C0070",
+      "C0038",
+      "C0045",
+      "C0059"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

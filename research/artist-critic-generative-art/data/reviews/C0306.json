@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "A compact sloping dark core sits low-right inside a broad quiet chamber framed by distant corner bands; the asymmetry gives the small focus room to breathe.",
+    "nearest": "C0129",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small pill floats in wide quiet field with dramatic diagonal edge lines.",
+    "nearest": "C0129",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

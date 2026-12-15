@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Tall hollow upper-left oval balances the two fine lower-right targets; the enlarged open chamber gives a distinct variation on C0044.",
+    "nearest": "C0044",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Large upper-left eye and two vertically aligned small targets at right closely repeat C0044; prefer C0044 for its crisper dominant eye.",
+    "nearest": [
+      "C0044",
+      "C0065",
+      "C0108"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

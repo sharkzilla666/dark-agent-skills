@@ -1,0 +1,24 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Broad cropped soft ridges create a calm directional field; complements C0036 sharply grouped arcs.",
+    "nearest": "C0036",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Broad soft U-shaped cropped bands on sparse field.",
+    "nearest": [
+      "C0001",
+      "C0053",
+      "C0032",
+      "C0074",
+      "C0052",
+      "C0036"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

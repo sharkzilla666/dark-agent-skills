@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "reject",
+    "pattern": "Nested",
+    "reason": "Essentially repeats C0002's rounded-square target; C0002 has the stronger inner shape and groove hierarchy.",
+    "nearest": "C0002",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Same centered rounded-square contour stack and scale as C0002; mainly band count and framing differ.",
+    "nearest": [
+      "A-V13",
+      "C0006",
+      "A-V14",
+      "C0016",
+      "C0002"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  }
+}

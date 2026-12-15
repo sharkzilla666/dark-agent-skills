@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "A spare diagonal capsule has a firm narrow center and generous quiet copper; distinctly calmer than the dense C0131.",
+    "nearest": "C0131",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Isolated diagonal bar with thick simple ridges and soft halo.",
+    "nearest": [
+      "C0131",
+      "C0115"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

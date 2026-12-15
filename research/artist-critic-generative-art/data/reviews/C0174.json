@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A tight molten pinch connects a diagonal oval to a broad cropped upper chamber, giving the full field a clear sideways pull.",
+    "nearest": "C0126",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small central tangled oval amid broad diagonal streaming bands.",
+    "nearest": [
+      "C0126",
+      "C0087"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

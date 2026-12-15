@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Nested",
+    "reason": "Soft isolated chamber is distinct but underarticulated; lower spur weakens its silhouette. Visually Nested, although two recipe fields contribute.",
+    "nearest": "C0003",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Sparse blurred capsule is compositionally distinct but weakly resolved; aesthetic concern rather than confirmed render failure.",
+    "nearest": [
+      "A-V07",
+      "C0001",
+      "A-V18",
+      "C0032"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

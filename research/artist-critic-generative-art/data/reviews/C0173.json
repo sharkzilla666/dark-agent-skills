@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "An empty oval aperture is enclosed by firm graded rings and a clean diagonal sweep; distinctly elliptical versus C0125 rounded-square annulus.",
+    "nearest": "C0125",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large oval with an open center and crisp tightly packed outer rings.",
+    "nearest": [
+      "C0125",
+      "C0109"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

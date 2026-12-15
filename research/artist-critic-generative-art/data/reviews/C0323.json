@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Fine repeated stadium ridges sit inside a thick soft shoulder, with restrained wavering along the ends; the contrast between a crisp compact core and broad basin is well resolved.",
+    "nearest": "C0131",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Fine capsule nested inside broad glowing rounded layers makes a compelling scale shift.",
+    "nearest": "C0131",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

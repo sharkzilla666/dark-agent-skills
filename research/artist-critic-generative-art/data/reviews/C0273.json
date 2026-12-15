@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "nearest": "C0241",
+    "reason": "The steep low-left elliptical focus sends long copper ridges diagonally across the frame; its narrow dark core and broad cropped sweep make a strong basin.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Sweeping diagonal oval and dense striated surround have strong directional pull.",
+    "nearest": "C0242",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

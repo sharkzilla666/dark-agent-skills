@@ -1,0 +1,27 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Small upper track balances a lower circular basin inside spacious outer arcs.",
+    "nearest": "C0032",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two separated diagonal circles with crossing arcs and quiet space.",
+    "nearest": [
+      "C0001",
+      "C0074",
+      "C0032",
+      "C0065",
+      "C0016",
+      "C0080",
+      "C0064",
+      "C0053",
+      "C0049"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,25 @@
+{
+  "artist": {
+    "decision": "reject",
+    "pattern": "Overlapping",
+    "reason": "Repeats the broad side-by-side molten eyes of C0024 with a less composed central tangle.",
+    "nearest": "C0024",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two soft diagonal eyes connected through heavily rippled broad field.",
+    "nearest": [
+      "C0017",
+      "C0110",
+      "C0016",
+      "C0090",
+      "A-V22",
+      "C0056",
+      "C0024"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reject"
+}

@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "nearest": "C0076",
+    "reason": "A large left-cropped serpentine basin turns toward two separated fine right disks; the pronounced S-shaped entry gives the broad field a strong directional pull.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two fine dark discs and a cropped broad oval create appealing scale contrast.",
+    "nearest": "C0123",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

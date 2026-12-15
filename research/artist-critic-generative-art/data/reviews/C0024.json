@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two small depressions sit inside a broad oblique molten flow; clear direction separates it from C0008's vertical knot.",
+    "nearest": "C0008",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two broad side-by-side eyes in an irregular molten field.",
+    "nearest": [
+      "A-V13",
+      "C0006",
+      "A-V14",
+      "C0016"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

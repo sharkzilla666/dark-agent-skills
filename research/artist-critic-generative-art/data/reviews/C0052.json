@@ -1,0 +1,27 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Flowing",
+    "reason": "Dense crossing front returns to busy repetitive mesh; C0036 controls quiet space more convincingly.",
+    "nearest": "C0004",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Large curved dark bands and same upper-right rippled surface closely repeat C0020.",
+    "nearest": [
+      "C0016",
+      "C0062",
+      "C0030",
+      "C0061",
+      "C0068",
+      "C0036",
+      "C0045",
+      "C0059",
+      "C0020"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

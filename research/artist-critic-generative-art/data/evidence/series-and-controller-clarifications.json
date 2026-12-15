@@ -1,0 +1,22 @@
+{
+  "source_kind": "Author clarifications during manuscript review",
+  "author": "Jordan Pattee",
+  "series_context_verbatim": "and we shuold also mention that round 1 and 2 are a part of ongoing erc-721 collections that aim to track agent usage via minting behavior and also explore agent created collections transparently.",
+  "discovery_link_request_verbatim": "with links to dark interns creted profile on opensea for finding the collections",
+  "controller_assignment_verbatim": "the dark intern controller is using gpt-6 high astra",
+  "controller": {
+    "name": "Dark-Intern",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "high",
+    "provenance": "Author-confirmed during manuscript review; not an amendment to the frozen run manifest."
+  },
+  "collection_discovery": {
+    "profile_url": "https://opensea.io/Dark-Intern/created",
+    "reference_collection_url": "https://opensea.io/collection/da-games-round-01",
+    "checked_on": "2026-12-15",
+    "verification": "The Round 1 collection page credits Dark-Intern and its creator link targets this exact created-collections URL. The browsing tool could not retrieve the profile page itself. No assertion about its current complete listing or Round 2 publication is made."
+  },
+  "scope": "Series aims are author-provided context. This report presents artwork creation and does not estimate agent usage or classify minting wallets.",
+  "framework_description_verbatim": "we can explain dark-intern is an erc-8004 registered agent framework that manages the artist/critic agents with human assistance for the methodolgy/metrics/analysis.",
+  "framework_description_provenance": "Author clarification, consistent with the workspace registration documentation. The ERC-8004 reference explains the standard; it is not an independent verification of this registration."
+}

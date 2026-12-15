@@ -1,0 +1,24 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two firm upper basins balance a soft lower pocket; broad triangular arrangement remains legible.",
+    "nearest": "C0059",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two upper eyes and a soft separate lower eye on a rippled field.",
+    "nearest": [
+      "C0059",
+      "C0098",
+      "C0043",
+      "C0097",
+      "C0105",
+      "C0025"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

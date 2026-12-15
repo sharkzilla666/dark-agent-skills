@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two broad diagonal oval wells join through a compact molten bridge; compared directly with C0168, the local centers and dark enclosing rims are clearer and more forceful. Replace the unprotected incumbent with this stronger rendition.",
+    "nearest": "C0168",
+    "replaces": "C0168"
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two linked dark ovals have a simple clean diagonal flow.",
+    "nearest": "C0168",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

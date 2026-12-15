@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "The dark vertical chain is substantial but revisits C0234's repeated overlapped ellipses with denser ladders and a more crowded lower crop; prefer C0234's breathing room.",
+    "nearest": "C0234",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Tall dense double mass has a vivid woven waist and diagonal pressure.",
+    "nearest": "C0074",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

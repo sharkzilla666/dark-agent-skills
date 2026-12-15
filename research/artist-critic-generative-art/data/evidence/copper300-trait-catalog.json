@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "status": "Image-reviewed labels for the adaptive copper shortlist",
+  "public_attributes": {
+    "Generator": [
+      "Copper relief"
+    ],
+    "Material": [
+      "Copper"
+    ],
+    "Composition": [
+      "Full-frame"
+    ],
+    "Pattern": [
+      "Nested",
+      "Overlapping",
+      "Flowing"
+    ]
+  },
+  "pattern_definitions": {
+    "Nested": "One visually dominant family of enclosing chambers or rings, including circular, elliptical, rounded rectangular and capsule forms.",
+    "Overlapping": "Several visible enclosing families or local centers interact, cross, touch, or share the field; their ridges need not cross everywhere.",
+    "Flowing": "A traversing or cropped ridge field without a legible dominant enclosing chamber."
+  },
+  "classification": "Artist-reviewed visible composition, checked against native detail where needed. Hidden source-channel count and recipe geometry do not automatically assign a public Pattern.",
+  "constants": [
+    "Generator",
+    "Material",
+    "Composition"
+  ],
+  "numeric_controls": "Exact numerical inputs, source geometry, filters, oscillator settings and recipe regimes remain research provenance. Numerical differences alone do not create collectible trait splits.",
+  "protected_anchor_label_mapping": {
+    "Concentric": "Nested",
+    "Overlapping": "Overlapping"
+  },
+  "rarity_allocation": null,
+  "limits": "These broad labels describe this reviewed shortlist. No universal perceptual classifier, rarity guarantee, or claim of unprecedented style is implied."
+}

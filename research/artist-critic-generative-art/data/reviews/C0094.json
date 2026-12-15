@@ -1,0 +1,25 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Small enclosed eye interrupts a large bending ridge corridor, producing strong scale and directional contrast.",
+    "nearest": "C0014",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small eye beside two tall streams of dark parallel ridges.",
+    "nearest": [
+      "C0017",
+      "C0083",
+      "C0014",
+      "C0087",
+      "C0033",
+      "C0110",
+      "C0078"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

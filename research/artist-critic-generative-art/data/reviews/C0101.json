@@ -1,0 +1,26 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Opposing edge sources create a forceful tall corridor and a readable center crossing.",
+    "nearest": "C0005",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Cropped close-up of narrow bands and partial centers in vertical strips.",
+    "nearest": [
+      "C0067",
+      "C0089",
+      "C0014",
+      "C0083",
+      "A-V12",
+      "C0108",
+      "C0005",
+      "C0085"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

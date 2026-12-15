@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reject",
+    "pattern": "Overlapping",
+    "reason": "Repeats C0288's upper bar, left oblong and lower-right circle arrangement; gentler spacing does not improve the more articulate incumbent.",
+    "nearest": "C0288",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Large lower disc, upper bar and left oval strongly resemble C0288; favor C0288\u2019s stronger interplay.",
+    "nearest": "C0288",
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "reject"
+}

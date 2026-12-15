@@ -1,0 +1,25 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Small triangular chamber and tiny soft satellite sit in a generous quiet surround; precise sparse hierarchy.",
+    "nearest": "C0047",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small triangular eye beside tiny right oval in open space.",
+    "nearest": [
+      "C0001",
+      "C0042",
+      "C0032",
+      "C0049",
+      "C0063",
+      "C0015",
+      "C0047"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

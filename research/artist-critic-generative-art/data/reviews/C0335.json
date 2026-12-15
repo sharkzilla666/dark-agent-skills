@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "An elongated left eye touches a compact right chamber inside a broad enclosing basin; the unequal scale and deeper upper arch distinguish this from C0184 more evenly paired horizontal wells.",
+    "nearest": "C0184",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Twin linked eyes and sweeping enclosing arcs form a lively, legible pair.",
+    "nearest": "C0122",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

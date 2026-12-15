@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Soft broad capsule encloses a quiet long center; calmer and more open than C0019.",
+    "nearest": "C0019",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Broad horizontal capsule center and few heavy bands.",
+    "nearest": [
+      "A-V18",
+      "C0001",
+      "A-V14",
+      "C0032"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "A broad upper oval bowl expands through widely spaced lower terraces; deep polished steps give a clear large-scale variation on C0001's smaller dense focus.",
+    "nearest": "C0001",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small upper-left eye and several broad bands sweep down right.",
+    "nearest": [
+      "C0001",
+      "C0097"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

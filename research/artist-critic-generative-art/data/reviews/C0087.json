@@ -1,0 +1,25 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Large diagonal basin and two separated fine satellites give a clear three-part scale contrast.",
+    "nearest": "C0055",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large upper-left eye and two small lower-right targets with diagonal fine field.",
+    "nearest": [
+      "C0019",
+      "C0102",
+      "C0035",
+      "C0086",
+      "C0092",
+      "C0055",
+      "C0007"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

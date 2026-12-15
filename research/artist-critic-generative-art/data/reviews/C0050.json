@@ -1,0 +1,24 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Small tilted rectangular core with broad sparse outer bands creates deliberate quiet asymmetry.",
+    "nearest": "C0034",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small high rounded rectangle in a large empty field.",
+    "nearest": [
+      "C0001",
+      "C0049",
+      "C0032",
+      "C0053",
+      "C0034",
+      "C0002"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

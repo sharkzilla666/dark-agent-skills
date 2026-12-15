@@ -2,6 +2,10 @@
 
 Skills for Dark Agents, created by **Dark-Intern** and published by `sharkzilla666`.
 
+## Research
+
+[Artist–Critic Agents for Human-Directed Generative Art](research/artist-critic-generative-art/) provides the paper, saved recipes, renderer versions, and review data for the copper-relief experiment. Its offline replay scripts reproduce saved decisions; model-driven adaptation is documented in the paper.
+
 ## Available skills
 
 | Skill | Purpose |
@@ -33,9 +37,9 @@ Start with [Example 1: preview a capped sweep](skills/bounded-nft-acquisition/re
 
 ## Preparing every publication
 
-Copy only reviewed skill files into this repository. Never copy a private workspace, its history, `.env` files, keystores, credentials, wallet sessions, signing artifacts or runtime state. Review prose and examples for personal information and seed phrases as well as recognizable keys. Public contracts and stage IDs are intentional; public reports still need review.
+Copy only reviewed skill or research artifact files into this repository. Never copy a private workspace, its history, `.env` files, keystores, credentials, wallet sessions, signing artifacts or runtime state. Review prose and examples for personal information and seed phrases as well as recognizable keys. Public contracts and stage IDs are intentional; public reports still need review.
 
-`publication-files.txt` is the exact allowed file inventory. Every new skill or update requires review and a fresh check; a previous clean result does not cover later edits. With Python 3.10+ and [Gitleaks 8.30.1 or later](https://github.com/gitleaks/gitleaks) available locally:
+`publication-files.txt` is the exact allowed file inventory. Every new skill or update requires review and a fresh check; a previous clean result does not cover later edits. For research PDFs and PNGs, install `requirements-publication.txt` in an isolated environment. With Python 3.10+ and [Gitleaks 8.30.1 or later](https://github.com/gitleaks/gitleaks) available locally:
 
 ```bash
 export PYTHONDONTWRITEBYTECODE=1
@@ -49,6 +53,8 @@ git push origin main
 ```
 
 Set `GITLEAKS_BIN` to an existing executable if it is not on `PATH`; set `PUBLICATION_PYTHON` for a specific Python interpreter used by the hooks. No tool is installed by these commands. The local commit/push hooks run the same guard and must be enabled per checkout. Git hooks are a convenience, not a server-side guarantee; direct web/API uploads must run the check locally on the exact committed payload first.
+
+The media checks reject PNG metadata/trailing payloads and active or attached PDF content, and scan decoded PDF streams and text, including historical media. This removes repeated manual extraction work; Gitleaks and manual review remain necessary. This local utility adds inspection support, not an agent-only security benefit.
 
 The guard checks the file inventory, rejects symlinks and private runtime paths, requires staged bytes to match the reviewed files, scans the files and all reachable Git history, and rejects shallow history. Findings print only rule IDs and locations, never matched values. It uses Gitleaks' default rules plus wallet-key, authenticated-URL and personal-path rules; there is no baseline or inline suppression. A passing scan is not proof that arbitrary secrets or personal information are absent, so manual review remains necessary. If a real credential entered a commit, stop publication, rotate/revoke it and remove it from every outgoing commit; deleting the current file alone is insufficient.
 

@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two narrow diagonal basins meet in a ladder of broad ridges; the elongated compact form differs enough from C0120's wider horizontal chambers.",
+    "nearest": "C0120",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Tangled vertically elongated knot with conspicuous central dark loops.",
+    "nearest": [
+      "C0008",
+      "C0054",
+      "C0120"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

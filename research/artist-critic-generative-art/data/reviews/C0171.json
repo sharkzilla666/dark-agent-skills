@@ -1,0 +1,19 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Three separated unequal circular and oval basins surround a soft central mesh; the firm upper disk anchors the triangular spacing.",
+    "nearest": "C0107",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Three separated targets in a triangular placement closely echo C0107; prefer C0107 for its varied scale and open field.",
+    "nearest": [
+      "C0107"
+    ],
+    "duplicate_concern": true,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

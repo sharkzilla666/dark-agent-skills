@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "nearest": "C0053",
+    "reason": "A small cropped left inlet feeds two long crossing arcs through a wide quiet field; the restrained edge entry has a clear spacious flow.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "reserve",
+    "reason": "Sparse edge loop and crossing diagonal strands are unusual but largely empty.",
+    "nearest": "C0266",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

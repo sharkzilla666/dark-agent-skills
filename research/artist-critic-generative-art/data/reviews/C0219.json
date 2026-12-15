@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Overlapping",
+    "reason": "Repeats C0059 upper pair and lower isolated chamber; the faint lower basin and tiny right dot weaken the existing court arrangement.",
+    "nearest": "C0059",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Top pair, faint lower island and tiny dot provide an airy asymmetry.",
+    "nearest": "C0059",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

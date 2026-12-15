@@ -1,0 +1,25 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Flowing",
+    "reason": "Bold diagonal arcs carry a clean parallel rhythm with distinct wide troughs.",
+    "nearest": "C0068",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Cropped bold diagonal arcs with a narrow quiet channel.",
+    "nearest": [
+      "C0061",
+      "C0105",
+      "C0036",
+      "C0093",
+      "A-V22",
+      "C0110",
+      "C0068"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

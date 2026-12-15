@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "The tall low-right eye sits within a sweeping upright bowl; its narrow dark center and widening soft outer ridges make a graceful counterpart to C0081's flatter oval.",
+    "nearest": "C0081",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Dark vertical oval and expansive soft bands make a strong cropped composition.",
+    "nearest": "C0115",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

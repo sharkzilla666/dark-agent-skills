@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Jordan Pattee"><meta name="description" content="A research report on human-directed artist–critic agents and the creation of the Round 2 copper-relief collection."><title>Artist–Critic Agents for Human-Directed Generative Art</title><link rel="stylesheet" href="paper.css"></head>
+<body><nav aria-label="Document navigation"><a href="index.html">Paper</a><a href="paper.pdf">Paper PDF</a><a href="../data/evidence/results.json">Results</a><a href="../data/index.html">Candidates</a><a href="https://github.com/sharkzilla666/dark-agent-skills/tree/main/research/artist-critic-generative-art">Repository</a></nav><main><article><header><p class="status">December 15, 2026</p><h1>Artist–Critic Agents for Human-Directed Generative Art</h1><p class="author">Jordan Pattee</p><p class="credentials">B.S. Electrical Engineering</p><p class="report-type">Independent technical report</p></header><h2 class="unnumbered" id="abstract">Abstract</h2>
+<p>This work investigated an artist–critic workflow for generative art after the author observed weak collection cohesion and repetitive perceived movement in a single-agent collection. The experiment developed a procedural copper-relief generator driven by synthetic signals and damped oscillator states, producing a 300-piece shortlist through adaptive rendering and review. This report describes the prompts, feedback loop, mathematical mapping, and representative rejection and replacement decisions. Preserved comparisons show how repetition prompted generator changes and how conflicting aesthetic judgments were resolved. The results establish an auditable creation process; visual appeal and distinctiveness remain subjective outcomes.</p>
+<h4 id="index-terms">Index Terms</h4>
+<p>generative art, multi-agent systems, digital signal processing, human-directed design, visual curation</p>
+<h2 id="introduction">I. Introduction</h2>
+<p>Rounds 1 and 2 belong to an ongoing series of ERC-721 collections with two aims: study agent usage through minting behavior, and make the creation of agent-produced collections transparent. Publishing the prompts, generator choices, feedback, and selection decisions supports the second aim. Published collections can be found through <a href="https://opensea.io/Dark-Intern/created">Dark-Intern’s created-collections profile on OpenSea</a> <a href="#ref-opensea">[1]</a>. This report concerns the artwork-creation process; it does not derive an estimate of agent usage from minting activity.</p>
+<p>Round 1 gave a single agent creative freedom over a human-provided generator containing signals commonly used in generative art and engineering.</p>
+<p>The author identified two limitations in the resulting collection. Its pieces did not consistently form a cohesive visual family, yet many showed similar perceived behavior or movement. These concerns can coexist: surface differences may weaken a shared identity while the underlying motion remains repetitive. For example, the agent selected minor differences in amplitude that produced negligible differences in the visible state or movement. These are the author’s qualitative observations of Round 1, rather than results from a formal perceptual study.</p>
+<p>Round 2 introduced a separate critic and collection-wide comparisons to assess cohesion and meaningful visible variation. The aim was to distinguish useful perceptual differences from numerical parameter diversity while preserving the artist’s freedom to explore.</p>
+<p>The starting code, saved recipes, metadata, and grid/ring and textile animations came from Round 1. Before revision, two source works were reproduced with exact cover pixels and all 300 decoded frames matching. This check separated renderer compatibility from artistic change. Subsequent exploration tested oscillator damping, envelopes, filters, channel count, and frame coverage, developing the copper family shown in Fig. <a href="#fig:baseline">1</a>.</p>
+<p>Iterative feedback is an established language-model technique: Self-Refine uses one model for generation and self-feedback, while Reflexion retains verbal feedback across trials <a href="#ref-selfrefine">[2]</a><a href="#ref-reflexion">[3]</a>. Here, separate artist and critic roles were used to expose competing judgments and preserve their consequences. This report is a design case study. It does not estimate the causal benefit of a critic over an equally resourced artist working alone.</p>
+<figure>
+<a class="figure-link" href="figures/baseline.png"><img src="figures/baseline.png" id="fig:baseline" alt="Starting context and an early copper result: (a) Round 1 source 0, grid/rings; (b) Round 1 source 5, textile; (c) initial copper study DS-B-D01-R01. The Round 1 panels are still covers from animations. These examples document the change in direction, not a matched parameter comparison." /></a><figcaption>Fig. 1. Starting context and an early copper result: (a) Round 1 source 0, grid/rings; (b) Round 1 source 5, textile; (c) initial copper study DS-B-D01-R01. The Round 1 panels are still covers from animations. These examples document the change in direction, not a matched parameter comparison.</figcaption>
+</figure>
+<h2 id="experimental-setup">II. Experimental Setup</h2>
+<h3 id="roles-and-decision-authority">A. Roles and Decision Authority</h3>
+<p>Dark-Intern is an agent framework with an ERC-8004-registered identity <a href="#ref-erc8004">[4]</a>. It coordinates the experiment through the responsibilities and model assignments in Table <a href="#tab:roles">I</a>.</p>
+<div id="tab:roles">
+<table>
+<caption>TABLE I<br>Roles and Model Assignments for the Copper Studies</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Model / reasoning</th>
+<th style="text-align: left;">Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Artist</td>
+<td style="text-align: left;"><code>gpt-6-astra</code>; high</td>
+<td style="text-align: left;">Generator design, revision and selection</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Critic</td>
+<td style="text-align: left;"><code>gpt-6.1-terra</code>; high</td>
+<td style="text-align: left;">Visual comparison; aesthetic and technical challenges</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Controller</td>
+<td style="text-align: left;"><code>gpt-6-astra</code>; high</td>
+<td style="text-align: left;">Rendering, feedback routing and records</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Human</td>
+<td style="text-align: left;">Collection author</td>
+<td style="text-align: left;">Domain knowledge; methodology, metrics, analysis and policy</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Artist and critic assignments are retained in the run records; the controller assignment was confirmed by the author. Later reviews were divided among artist helpers using the same model and reasoning setting, with the primary artist consolidating their findings. No model weights were updated.</p>
+<p>Technical and factual issues required separate resolution from aesthetic preference. Section <a href="#sec:results">IV</a> documents the decision that established the artist’s final aesthetic authority.</p>
+<h3 id="prompts-and-feedback-loop">B. Prompts and Feedback Loop</h3>
+<p>The initial shared brief required a visually compelling, recognizable representation of data, with images inspected before their explanations. Appeal, family identity, resemblance, and data response were evaluated separately. The budget allowed 12 previews and three review rounds. Later requests authorized channel, frame, trait, and cohort studies; the final adaptive run permitted generator changes when repetition appeared.</p>
+<p>The artist initially developed phase-based framed paths, resonant copper fields, and multiscale folded forms. The human favored the copper family and requested further tests of its mathematical range. The other families were preserved rather than treated as objectively inferior outcomes.</p>
+<p>For each adaptive batch, the controller supplied candidate IDs, the current shortlist, protected IDs, neighboring images, allowed public traits, and the decision policy. Artist and critic produced separate records before the primary artist reconciled them. The repeated sequence was:</p>
+<ol>
+<li><p>Select an appearance dimension to explore and save the generator version, recipe, and seed.</p></li>
+<li><p>Render a finite batch and check its output files and numerical fields.</p></li>
+<li><p>Assemble overview, nearest-neighbor, and same-family comparisons.</p></li>
+<li><p>Record artist and critic decisions with candidate IDs, visible reasons, and relevant neighbors.</p></li>
+<li><p>Resolve aesthetic disagreements through the artist; retain, reserve, reject, or replace an unprotected incumbent.</p></li>
+<li><p>Use repeated weaknesses to revise the next recipe schedule or generator, then repeat.</p></li>
+<li><p>At 300 selections, audit the collection, verify exports, and freeze the archive.</p></li>
+</ol>
+<p>The loop was coordinated through agent handoffs and foreground Python commands. It was not a permanently running autonomous service. Decisions persisted in JSON records, allowing subsequent batches to compare against earlier selections. A replacement removed an incumbent from the shortlist while preserving its artwork and history. Reserves were not automatically promoted to fill the supply.</p>
+<h2 id="signal-to-relief-generator">III. Signal-to-Relief Generator</h2>
+<h3 id="signal-model">A. Signal Model</h3>
+<p>The copper images were rendered in Python with NumPy, SciPy, and Pillow, using a shaded height field. They were not Blender scenes or image-model outputs. The final adaptive renderer synthesized four-second periodic inputs with 512 samples at 128 Hz. Carrier frequencies were placed on the 0.25 Hz periodic grid. Pulse envelopes, phase shifts, shared sources, and separate frequency bands controlled the temporal structure.</p>
+<p>Each channel was filtered, compressed by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>tanh</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mi>/</mi><mn>2.3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tanh(x/2.3)</annotation></semantics></math>, and applied to a second-order system. With normalized state <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝐬</mi></mstyle><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>q</mi><mo>,</mo><mi>v</mi><msup><mo stretchy="false" form="postfix">]</mo><mstyle mathvariant="sans-serif"><mi>𝖳</mi></mstyle></msup></mrow><annotation encoding="application/x-tex">\mathbf{s}=[q,v]^{\mathsf T}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\omega=2\pi f_0</annotation></semantics></math>, and damping ratio <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ζ</mi><annotation encoding="application/x-tex">\zeta</annotation></semantics></math>, the implemented continuous-time model was <span class="equation" id="eq:state"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mstyle mathvariant="bold"><mi>𝐬</mi></mstyle><mo accent="true">̇</mo></mover><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center"><mn>0</mn></mtd><mtd columnalign="center"><mi>ω</mi></mtd></mtr><mtr><mtd columnalign="center"><mo>−</mo><mi>ω</mi></mtd><mtd columnalign="center"><mo>−</mo><mn>2</mn><mi>ζ</mi><mi>ω</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mstyle mathvariant="bold"><mi>𝐬</mi></mstyle><mo>+</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center"><mi>ω</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mi>u</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\dot{\mathbf{s}}=
+\begin{bmatrix}0&amp;\omega\\-\omega&amp;-2\zeta\omega\end{bmatrix}\mathbf{s}
++\begin{bmatrix}0\\\omega\end{bmatrix}u.
+\label{eq:state}</annotation></semantics></math><span class="equation-number">(1)</span></span> Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> satisfies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>q</mi><mo accent="true">̈</mo></mover><mo>+</mo><mn>2</mn><mi>ζ</mi><mi>ω</mi><mover><mi>q</mi><mo accent="true">̇</mo></mover><mo>+</mo><msup><mi>ω</mi><mn>2</mn></msup><mi>q</mi><mo>=</mo><msup><mi>ω</mi><mn>2</mn></msup><mi>u</mi></mrow><annotation encoding="application/x-tex">\ddot q+2\zeta\omega\dot q+\omega^2q=\omega^2u</annotation></semantics></math>. The system was discretized with zero-order hold <a href="#ref-scipy">[5]</a>. A Fourier-domain solve imposed periodic steady state, <span class="equation" id="eq:periodic"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathvariant="bold"><mi>𝐒</mi></mstyle><mo stretchy="false" form="prefix">[</mo><mi>k</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>e</mi><mrow><mi>j</mi><mn>2</mn><mi>π</mi><mi>k</mi><mi>/</mi><mi>N</mi></mrow></msup><mstyle mathvariant="bold"><mi>𝐈</mi></mstyle><mo>−</mo><msub><mstyle mathvariant="bold"><mi>𝐀</mi></mstyle><mi>d</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mstyle mathvariant="bold"><mi>𝐁</mi></mstyle><mi>d</mi></msub><mi>U</mi><mo stretchy="false" form="prefix">[</mo><mi>k</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbf{S}[k]=\left(e^{j2\pi k/N}\mathbf{I}-\mathbf{A}_d\right)^{-1}\mathbf{B}_d U[k],
+\label{eq:periodic}</annotation></semantics></math><span class="equation-number">(2)</span></span> and the discrete recurrence residual was checked against <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mo>−</mo><mn>10</mn></mrow></msup><annotation encoding="application/x-tex">10^{-10}</annotation></semantics></math>. The complex representation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo>+</mo><mi>j</mi><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">z=g(q+jv)</annotation></semantics></math> stores two oscillator states; it is not a Hilbert analytic signal.</p>
+<p>A preliminary study compared <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mo>=</mo><mn>0.25</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\zeta=0.25,1,2</annotation></semantics></math> while holding the layout fixed. The human found the resulting appearances too similar to justify relying on damping alone. Channel count, field placement, and spatial mapping were therefore investigated. An earlier regional pilot used Chebyshev-I band-pass and FIR low/high-pass operations. The final adaptive renderer instead used explicit Fourier-domain low-pass or Gaussian band-pass windows, followed by the oscillator. These implementations should not be conflated: filter purpose, impulse-response structure, and approximation family describe different properties.</p>
+<h3 id="spatial-mapping-and-material">B. Spatial Mapping and Material</h3>
+<p>At image position <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mstyle mathvariant="bold"><mi>𝐩</mi></mstyle><annotation encoding="application/x-tex">\mathbf{p}</annotation></semantics></math>, each channel supplied a periodic readout <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>z</mi><mo accent="true">̃</mo></mover><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mstyle mathvariant="bold"><mi>𝐩</mi></mstyle><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tilde z_i(\mathbf{p})</annotation></semantics></math> determined by a distance field, scale, and phase. Distance families included ellipses, smoothed superellipses, capsules, and curved fronts. Centers could be inside or outside the frame. A window <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mi>i</mi></msub><annotation encoding="application/x-tex">W_i</annotation></semantics></math> localized each contribution. The final height was <span class="equation" id="eq:height"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mstyle mathvariant="bold"><mi>𝐩</mi></mstyle><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>0.17</mn><msqrt><mrow><mn>3</mn><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>w</mi><mi>i</mi><mn>2</mn></msubsup></mrow></msqrt></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><msub><mi>W</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mstyle mathvariant="bold"><mi>𝐩</mi></mstyle><mo stretchy="false" form="postfix">)</mo><mo>tanh</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mo>Re</mo><msub><mover><mi>z</mi><mo accent="true">̃</mo></mover><mi>i</mi></msub><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">|</mo><msub><mover><mi>z</mi><mo accent="true">̃</mo></mover><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">h(\mathbf{p})=\frac{0.17}{\sqrt{3\sum_i w_i^2}}
+\sum_i w_i W_i(\mathbf{p})\tanh\!\left(8\operatorname{Re}\tilde z_i+2|\tilde z_i|\right).
+\label{eq:height}</annotation></semantics></math><span class="equation-number">(3)</span></span> The weight normalization limits simple growth with channel count but does not equalize observed contrast. No per-image min–max or histogram normalization was applied. Surface gradients supplied normals for fixed directional lighting, copper color, specular highlights, and height-contour accents. This mapping can expose differences in signal state, but the nonlinear compression, overlapping fields, and shading prevent direct recovery of the input from the image. It is not a physical simulation of a vibrating metal plate.</p>
+<p>Full-frame coverage gave field position and cropping more influence than the earlier object silhouette. Distance families and unequal center scales changed the major forms; signal envelopes changed where grooves became active. Fixed copper material and lighting allowed these changes to be judged within a recognizable family.</p>
+<h2 id="sec:results">IV. Results and Design Decisions</h2>
+<h3 id="aesthetic-disagreement-removing-an-angular-term">A. Aesthetic Disagreement: Removing an Angular Term</h3>
+<p>The sparse S04 design contained a sharp fold associated with a radius-independent angular height term. A local smoothing attempt, PF01, remained visually divided and failed the earlier preflight review. The human questioned whether the fold was objectionable and requested a comparison with the entire term removed. Figure <a href="#fig:angular">2</a> shows all three versions using the same underlying bank and material.</p>
+<p>The artist preferred NA01: removing the interruption allowed the off-frame rings and broad quiet area to carry the composition. The critic preferred S04 because the sharp fold created focal tension; the cleaner version appeared emptier and more conventional. Both preferred the alternatives to PF01. The critic’s later preference differed from its earlier failed-gate assessment, so both judgments were retained. The human then directed the experiment to follow the artist in aesthetic disagreements, and the term-removed generator was adopted. Removal was a documented design choice, not an objective proof that a fold is visually wrong.</p>
+<figure>
+<a class="figure-link" href="figures/angular-comparison.png"><img src="figures/angular-comparison.png" id="fig:angular" alt="Sparse-field comparison: (a) S04, original angular term, preferred by the critic; (b) PF01, local smoothing, least preferred by both; (c) NA01, term removed, preferred by the artist and adopted." /></a><figcaption>Fig. 2. Sparse-field comparison: (a) S04, original angular term, preferred by the critic; (b) PF01, local smoothing, least preferred by both; (c) NA01, term removed, preferred by the artist and adopted.</figcaption>
+</figure>
+<h3 id="why-candidates-were-rejected">B. Why Candidates Were Rejected</h3>
+<p>Figure <a href="#fig:reject">3</a> separates three visual concerns. C0018 repeated the rounded-square arrangement of C0002. The artist retained C0002 for its stronger interior shape and groove hierarchy; the critic also identified the pair as close. The artist rejected C0004 for uniformly dark interference that weakened directional pacing, preferring C0030. The critic had retained C0004, making this an aesthetic disagreement rather than a confirmed rendering defect. C0093 was rejected because its nearly blank field and faint cropped contour did not establish a sufficiently resolved focal structure. C0125 illustrates a retained annular composition from the same batch; it is a contextual comparison, not a one-parameter repair of C0093.</p>
+<p>These concerns led to changes in subsequent sampling. After batch B003, the artist added displaced shoulders and crossing fronts, elbow and separated-chain layouts, and new placements for fine fields within broad forms. A narrow outer annulus combined with a single short pulse was also identified as a possible window/source mismatch. The revised sampler substituted a sustained source for that specific case. Its numerical and deterministic checks passed, but none of the scheduled B004 seeds exercised the rare condition; the records therefore do not establish its visual improvement. Other successful branches remained available.</p>
+<figure>
+<a class="figure-link" href="figures/rejections.png"><img src="figures/rejections.png" id="fig:reject" alt="Recorded artist comparisons. (a) C0018, rejected as a close repetition of retained (b) C0002. (c) C0004, rejected for weak pacing despite critic retention; (d) C0030, retained for clearer directional rhythm. (e) C0093, rejected for an unresolved sparse field; (f) C0125, a retained annular example. Decisions concern these images within this collection, not universal quality classes." /></a><figcaption>Fig. 3. Recorded artist comparisons. (a) C0018, rejected as a close repetition of retained (b) C0002. (c) C0004, rejected for weak pacing despite critic retention; (d) C0030, retained for clearer directional rhythm. (e) C0093, rejected for an unresolved sparse field; (f) C0125, a retained annular example. Decisions concern these images within this collection, not universal quality classes.</figcaption>
+</figure>
+<h3 id="choosing-between-close-alternatives">C. Choosing Between Close Alternatives</h3>
+<p>In B004, the artist replaced C0128 with C0160, judging its circular and capsule interiors clearer and its three-part separation stronger. The critic preferred C0128 for a clearer dominant eye and reserved C0160 as repetitive. C0160 entered the shortlist and C0128 was marked superseded (Fig. <a href="#fig:replace">4</a>); both opinions and images were preserved.</p>
+<figure>
+<a class="figure-link" href="figures/replacement.png"><img src="figures/replacement.png" id="fig:replace" alt="A replacement with unresolved aesthetic disagreement: (a) C0128, incumbent preferred by the critic; (b) C0160, replacement preferred by the artist. The final selection followed the artist. The images share a three-part arrangement, so retaining both was not required to represent this variation." /></a><figcaption>Fig. 4. A replacement with unresolved aesthetic disagreement: (a) C0128, incumbent preferred by the critic; (b) C0160, replacement preferred by the artist. The final selection followed the artist. The images share a three-part arrangement, so retaining both was not required to represent this variation.</figcaption>
+</figure>
+<h3 id="collection-outcome">D. Collection Outcome</h3>
+<p>The earlier 32-piece cohort yielded 13 retains, 10 reserves, and 9 rejects. Its retained works were protected from replacement at the author’s request. Table <a href="#tab:batches">II</a> reports the subsequent seven adaptive batches: 384 new candidates yielded 292 initial retains, 73 reserves, and 19 rejects. Five unprotected incumbents were later superseded, leaving 287 new selections and 300 works in total. Reserve did not always mean visually weak: C0360 was qualified but reserved when the target capacity was reached.</p>
+<div id="tab:batches">
+<table>
+<caption>TABLE II<br>Adaptive Batch Decisions</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Batch</th>
+<th style="text-align: right;">Rendered</th>
+<th style="text-align: right;">Retain</th>
+<th style="text-align: right;">Reserve</th>
+<th style="text-align: right;">Reject</th>
+<th style="text-align: right;">Replaced</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">B001</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B002</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">B003</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B004</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">B005</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B006</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">B007</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;">384</td>
+<td style="text-align: right;">292</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Final review covered all 300 family-grouped thumbnails and 119 nominated close pairs, with selected larger-image inspection. The artist and critic requested no further removals. This was not an exhaustive review of all 44,850 possible pairs at native resolution. Similarity descriptors used luminance, normalized contrast, and gradient magnitude at several scales; same-family comparisons supplemented their nominations. Scores did not set an automatic acceptance threshold.</p>
+<p>All files were below 50 MB, and image paths, JSON records, CSV rows, and planned index mappings reconciled. These checks support artifact integrity, not perceptual uniqueness. Public Pattern labels were assigned from visible structure: 83 Nested, 178 Overlapping, and 39 Flowing. An earlier trait study compared response gains 0.35, 0.38, and 0.42, then selected 0.35 as the generation setting for that study’s trait catalog because the visible differences did not justify separate traits. Each image retained its actual generation settings in its recipe record. Figure <a href="#fig:collection">5</a> gives selected examples, chosen to illustrate different arrangements rather than estimate their prevalence.</p>
+<figure>
+<a class="figure-link" href="figures/collection-examples.png"><img src="figures/collection-examples.png" id="fig:collection" style="width:100%" alt="Selected shortlist examples: (a) protected A-V03; (b) C0001; (c) C0002; (d) C0003; (e) C0030; (f) C0044; (g) C0160; (h) C0376. Shared copper shading coexists with compact basins, rounded rectangular and elongated forms, directional strata, and interacting centers. This panel is a purposive illustration of the retained set." /></a><figcaption>Fig. 5. Selected shortlist examples: (a) protected A-V03; (b) C0001; (c) C0002; (d) C0003; (e) C0030; (f) C0044; (g) C0160; (h) C0376. Shared copper shading coexists with compact basins, rounded rectangular and elongated forms, directional strata, and interacting centers. This panel is a purposive illustration of the retained set.</figcaption>
+</figure>
+<h2 id="discussion-and-limitations">V. Discussion and Limitations</h2>
+<p>Standalone generators and existing batch automation can execute the same rendering. This workflow added adaptive review with persistent decisions, at the cost of model calls, coordination, computation, storage, and maintenance. Incomplete token and monetary records preclude a cost comparison.</p>
+<p>The study evolved through human feedback and changing briefs. Earlier artist-only comparison plans did not become a completed, budget-matched comparison for the copper collection. The results therefore do not isolate benefits of role separation or either model. Shared context and model biases remain potential confounds. Reviews were not strictly blinded: early handoffs exposed portions of critic feedback after the artist reported submitting its response.</p>
+<p>The initial frozen-rule study demonstrated a response to a controlled synthetic channel delay. It does not validate later generator changes or establish readable representation of arbitrary measured data. The 16 recipe regimes likewise served exploration, without establishing 16 perceptual categories or rarity quotas.</p>
+<p>The critic inspected John Aslanidis’s <em>Sonic Network No. 17</em>, whose radial centers and intersecting concentric structures provide a relevant precedent <a href="#ref-aslanidis">[6]</a>. Copper shading and different arrangements distinguish the inspected images, but the limited search cannot establish worldwide novelty. Later full-frame cropping also weakens the early bounded silhouette as a distinction. Resemblance alone does not establish copying.</p>
+<h2 id="conclusion">VI. Conclusion</h2>
+<p>The experiment produced a copper-relief collection through adaptive rendering and review. Changes to spatial structure addressed repeated compositions, while a defined selection policy allowed conflicting aesthetic judgments to remain documented.</p>
+<h2 id="future-work">VII. Future Work</h2>
+<p>Future development will investigate a multi-party agent framework in which agents represent distinct participants, objectives, and decision rights. Extending Dark-Intern beyond a single human-directed artist–critic workflow requires explicit delegation, shared experiment records, and procedures for resolving disagreements across participants. The framework should distinguish an agent’s recommendation from an authorized action and record how decisions are accepted, revised, or escalated to a human.</p>
+<p>Research should compare artist-only iteration, artist–critic collaboration, and multi-party coordination under matched budgets with independent human evaluation. Measures should include visual diversity, collection cohesion, decision consistency, human review effort, and computational cost. Varying model assignments and decision policies would help distinguish the effects of role separation from model choice and human intervention.</p>
+<h2 id="references">References</h2><ol class="references"><li id="ref-opensea"><p>OpenSea, “Dark-Intern: created collections.” [Online]. Available: <a href="https://opensea.io/Dark-Intern/created">https://opensea.io/Dark-Intern/created</a>. Related collection: <a href="https://opensea.io/collection/da-games-round-01">https://opensea.io/collection/da-games-round-01</a>. Accessed Dec. 15, 2026.</p>
+</li><li id="ref-selfrefine"><p>A. Madaan <em>et al.</em>, “Self-Refine: Iterative Refinement with Self-Feedback,” 2023, arXiv:2303.17651. <a href="https://arxiv.org/abs/2303.17651">doi:10.48550/arXiv.2303.17651</a>.</p>
+</li><li id="ref-reflexion"><p>N. Shinn <em>et al.</em>, “Reflexion: Language Agents with Verbal Reinforcement Learning,” 2023, arXiv:2303.11366. <a href="https://arxiv.org/abs/2303.11366">doi:10.48550/arXiv.2303.11366</a>.</p>
+</li><li id="ref-erc8004"><p>Ethereum Improvement Proposals, “ERC-8004: Trustless Agents.” <a href="https://eips.ethereum.org/EIPS/eip-8004">Specification</a>, accessed Dec. 15, 2026.</p>
+</li><li id="ref-scipy"><p>SciPy developers, “<code>scipy.signal.cont2discrete</code>,” SciPy v1.17.0 documentation. <a href="https://docs.scipy.org/doc/scipy-1.17.0/reference/generated/scipy.signal.cont2discrete.html">Online documentation</a>, accessed Dec. 15, 2026.</p>
+</li><li id="ref-aslanidis"><p>J. Aslanidis, “Sonic Network Series 2006–2023,” including <em>Sonic Network No. 17</em>, 2017. <a href="https://johnaslanidis.com/work/sonic-network-series">Artist’s archive</a>, accessed Dec. 15, 2026.</p>
+</li></ol></article></main><footer><a href="paper.tex">LaTeX source</a> · <a href="../data/evidence/source-manifest.json">Figure provenance</a> · <a href="../data/evidence/decisions.json">Decision records</a></footer></body></html>

@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "reserve",
+    "pattern": "Nested",
+    "reason": "Shares the same tilted horizontal empty annulus and leftward placement as C0237; prefer C0237 for its firmer continuous outer-band rhythm.",
+    "nearest": "C0237",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Broad hollow rectangular center and off-frame sweep are assured.",
+    "nearest": "C0061",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "reserve"
+}

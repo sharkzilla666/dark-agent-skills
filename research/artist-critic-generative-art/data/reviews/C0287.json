@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "nearest": "C0303",
+    "reason": "A firm triangular well meets a round right basin beneath a large open upper wing; the three unequal spaces provide a lively angular composition distinct from C0303 compact pair.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Angular and oval adjacent islands make an expressive asymmetric pair.",
+    "nearest": "C0079",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

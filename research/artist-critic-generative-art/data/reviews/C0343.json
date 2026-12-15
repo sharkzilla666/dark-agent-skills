@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "nearest": "C0327",
+    "reason": "A tall softly polished oval grazes a small sharply nested rounded square at the bottom edge; contrasting shapes and ring scales make the unequal pair compelling.",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large vertical oval and small nested square provide a convincing scale contrast.",
+    "nearest": "C0327",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

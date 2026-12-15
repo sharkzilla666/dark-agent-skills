@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "A clear right basin meets a molten left fold; full-size review shows coherent broad relief rather than an undirected highlight patch.",
+    "nearest": "C0008",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large upper right target and uneven soft ridges to left.",
+    "nearest": [
+      "A-V14",
+      "C0001",
+      "A-V05",
+      "C0026"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

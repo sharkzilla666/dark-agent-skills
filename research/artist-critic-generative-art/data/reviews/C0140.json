@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two fine upper targets bridge a large diagonal lower basin; the left-to-right ridge sweep makes a clear alternative to C0076's horizontal bowl.",
+    "nearest": "C0076",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Large lower-left oval under two fine upper targets in a sweeping field.",
+    "nearest": [
+      "C0076",
+      "C0033",
+      "C0074",
+      "C0001"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

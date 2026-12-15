@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-15",
+  "checks": [
+    {
+      "candidate": "C0001",
+      "source_version": "7fe09c23543c2cd2",
+      "reference_png_bytes_match": true
+    },
+    {
+      "candidate": "C0044",
+      "source_version": "8090dd738bb10539",
+      "reference_png_bytes_match": true
+    },
+    {
+      "candidate": "C0128",
+      "source_version": "707d3bc1820777d7",
+      "reference_png_bytes_match": true
+    },
+    {
+      "candidate": "C0160",
+      "source_version": "034f997015f7375a",
+      "reference_png_bytes_match": true
+    },
+    {
+      "candidate": "A-V03",
+      "source_version": "anchors",
+      "reference_png_bytes_match": true
+    }
+  ],
+  "paper_build": {
+    "pages": 5,
+    "extracted_text_matches_final_manuscript": true
+  },
+  "scope": "Checked on the recorded author environment; no cross-platform identity claim."
+}

@@ -1,0 +1,17 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Compressed diagonal centers and beadlike interrupted ridges make a coherent dense interference field; distinct from the rounder open-loop arrangement of C0090 and wider C0346.",
+    "nearest": "C0090",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Dark broken oval grid has a tight, forceful braided texture.",
+    "nearest": "C0090",
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,22 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Two broad unequal diagonal targets remain distinct amid the corrugated surround; smoother chamber interiors balance the active outer crossings.",
+    "nearest": "C0038",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two adjacent horizontal eyes over textured intersecting waves.",
+    "nearest": [
+      "C0038",
+      "C0047",
+      "C0006",
+      "C0011"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

@@ -1,0 +1,18 @@
+{
+  "dominant_composition": "Two linked lobes counterbalanced by a cropped left ring.",
+  "strongest_feature": "Strong asymmetry and generous quiet copper.",
+  "weakness": "Upper descending lines feel abrupt.",
+  "nearest_visual_neighbor": "V20",
+  "decision": "retain",
+  "rationale": "My strongest asymmetric composition.",
+  "research_recipe": "Interlaced/Edge-led",
+  "public_attributes": {
+    "Pattern": "Overlapping",
+    "Composition": "Full-frame"
+  },
+  "changed_from_blind_pass": false,
+  "critic_first_pass": {
+    "decision": "retain",
+    "finding": "Offset elongated loop cluster with wide open field and partial neighboring rings."
+  }
+}

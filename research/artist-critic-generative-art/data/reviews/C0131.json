@@ -1,0 +1,20 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Nested",
+    "reason": "Compact diagonal capsule has pinched ends and a soft outer halo; the 2K view confirms a coherent enclosing family with an unusual folded inner lip.",
+    "nearest": "C0051",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Small diagonal capsule crossed by many fine rings within a soft halo.",
+    "nearest": [
+      "C0051",
+      "C0115"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  },
+  "selection_status": "retain"
+}

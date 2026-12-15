@@ -1,0 +1,21 @@
+{
+  "artist": {
+    "decision": "retain",
+    "pattern": "Overlapping",
+    "reason": "Unequal paired chambers and a narrow linking neck are strongly readable; broader, quieter rhythm than C0006.",
+    "nearest": "C0006",
+    "replaces": null
+  },
+  "critic": {
+    "decision": "retain",
+    "reason": "Two side-by-side dominant circles with touching bands.",
+    "nearest": [
+      "A-V13",
+      "C0016",
+      "A-V14",
+      "C0006"
+    ],
+    "duplicate_concern": false,
+    "technical_issue": null
+  }
+}

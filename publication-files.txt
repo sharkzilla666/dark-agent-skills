@@ -4,10 +4,14 @@
 .gitleaks.toml
 .nojekyll
 AGENTS.md
+CONTRIBUTING.md
 LICENSE
 README.md
+dark-games/README.md
+nft-acquisition/README.md
 publication-files.txt
 requirements-publication.txt
+research/README.md
 research/artist-critic-generative-art/CITATION.cff
 research/artist-critic-generative-art/LICENSE.md
 research/artist-critic-generative-art/README.md
@@ -1316,6 +1320,7 @@ research/artist-critic-generative-art/src/versions/8090dd738bb10539/dynamics_bas
 research/artist-critic-generative-art/src/versions/8090dd738bb10539/recipes.py
 research/artist-critic-generative-art/src/versions/8090dd738bb10539/signature_r01.py
 scripts/check-publication.py
+skills/README.md
 skills/bounded-nft-acquisition/SKILL.md
 skills/bounded-nft-acquisition/references/examples.md
 skills/bounded-nft-acquisition/references/execution.md
@@ -1341,6 +1346,7 @@ skills/dark-intern-school-access/scripts/school_siwe.py
 skills/dark-intern-school-access/scripts/wallet.py
 skills/dark-intern-school-access/scripts/work.py
 swarm-school/README.md
+swarm-school/architecture.md
 swarm-school/examples/README.md
 swarm-school/examples/homework-01/Assignment-01.pdf
 swarm-school/examples/homework-01/answers/Q01/Exercise.sol

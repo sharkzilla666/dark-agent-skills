@@ -1,0 +1,4 @@
+#!/bin/sh
+# Point SCHOOL_PYTHON at a private Python 3.11+ environment with the supplied requirements.
+SCHOOL_BUNDLE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit 1
+exec "${SCHOOL_PYTHON:-python3}" -I -B "$SCHOOL_BUNDLE/scripts/school.py" "$@"

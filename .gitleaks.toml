@@ -8,6 +8,27 @@ id = "wallet-key-or-unreviewed-256bit-value"
 description = "Review all literal 256-bit hex values, including possible wallet keys"
 regex = '''\b(?:0x)?[a-fA-F0-9]{64}\b'''
 
+# Owner-approved public constants, December 17, 2026. Exact value AND exact path.
+# One EIP-1967 slot and five distinct runtime-code digests (six contract pins).
+# A byte-identical policy-review copy is scanned because default rules ignore the config filename.
+# All default rules and other custom rules continue scanning both files.
+[[rules.allowlists]]
+description = "Reviewed school storage slot and runtime code hashes only"
+condition = "AND"
+regexTarget = "match"
+paths = [
+  '''(?:^|/)skills/dark-intern-school-access/scripts/publication\.py$''',
+  '''(?:^|/)reviewed-scanner-policy\.toml$'''
+]
+regexes = [
+  '''^(?:0x)?360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc$''',
+  '''^(?:0x)?38602de97f1bd86f0a4729f7f3c0a78b1d27892e6eb581272cce5504a68fd00b$''',
+  '''^(?:0x)?89df8d1ddb712742b9d7bdfa4048cbcdb651e5abc204b8e1714f8a431c5dad90$''',
+  '''^(?:0x)?a5f9624ea85e45b3f4b8558581f03bfb3e6cefab278d7bf0500ec9bd065dc16f$''',
+  '''^(?:0x)?b9fcc9ff91e24503f26aa269e575332f04861c42647642a6e6a778e348f98915$''',
+  '''^(?:0x)?d0e45b1d89fa9b6cc7e97c1f155d64180e5c232aaccf9900ef9d4fd738c02b41$''',
+]
+
 [[rules]]
 id = "authenticated-url"
 description = "URL containing credentials"

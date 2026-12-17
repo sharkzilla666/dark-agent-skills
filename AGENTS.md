@@ -7,3 +7,7 @@
 - Preserve original timestamps on snapshots. Refresh external API documentation when changing examples; historical drop data is not proof of current availability or eligibility.
 - Keep skills portable and scoped. Preserve owner approval and signing boundaries, and document concrete benefits, comparable web/manual/script/automation workflows, costs and limitations in the root README when adding or substantially changing a capability.
 - Do not publish source credentials or ask for them in chat. Use the publisher's existing authenticated GitHub tooling.
+
+## Owner-approved public-constant review
+
+On December 17, 2026, the owner approved a narrow exception for the existing EIP-1967 implementation-slot constant and six contract runtime-code-hash pins in the school publication helper. The custom 256-bit-value rule may recognize only the exact reviewed values in `skills/dark-intern-school-access/scripts/publication.py` and the `.gitleaks.toml` entries that record them (scanned through a byte-identical `reviewed-scanner-policy.toml` copy because scanner defaults ignore the original config filename). Matching both value and path is required. This does not waive any other secret rule, private-file inventory check, staged-byte check or history scan. New values or paths require review and owner approval; do not generalize this exception or hide findings through encoding.

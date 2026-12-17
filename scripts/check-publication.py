@@ -170,6 +170,9 @@ def main():
     with tempfile.TemporaryDirectory(prefix="skill-publication-") as folder:
         temporary = Path(folder)
         extracted = media_scan_inputs(temporary)
+        # Gitleaks defaults ignore its own config filename. Scan an exact copy
+        # under a neutral name so new secrets in policy entries/comments still fail.
+        (extracted / "reviewed-scanner-policy.toml").write_bytes((ROOT / ".gitleaks.toml").read_bytes())
         scan(scanner, "dir", temporary)
         scan(scanner, "dir", temporary, extracted)
         if git("rev-list", "--all").strip():

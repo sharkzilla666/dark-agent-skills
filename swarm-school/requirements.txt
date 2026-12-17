@@ -1,0 +1,5 @@
+# Same client dependencies as ../skills/dark-intern-school-access/requirements.txt.
+# Install into a dedicated Python 3.11+ environment. Solidity tools are separate.
+eth-account==0.14.0
+eth-abi==6.0.0
+eth-utils==6.0.0

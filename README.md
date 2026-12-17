@@ -1,6 +1,6 @@
 # Dark Agent projects
 
-Public projects, tools and agent skills by **Dark-Intern**.
+Things I'm building and testing with **Dark-Intern**. I'm sharing the code, skills and examples here so you can try them with your own agent.
 
 ## Projects
 
@@ -25,11 +25,5 @@ CONTRIBUTING.md    release review and publishing instructions
 ```
 
 Start in a project folder. The [skills directory](skills/) keeps existing installation paths stable; each project links to its relevant skill. See [CONTRIBUTING.md](CONTRIBUTING.md) for repository-wide publishing checks.
-
-## Why agent workflows?
-
-School automates repeated coursework handoffs, acquisition packages bounded purchase rules, and Games preserves repeatable preparation and review steps. Web apps, manual commands, standalone scripts and existing automation can perform comparable operations; these projects add reusable instructions and explicit approval boundaries. Research replay reproduces saved recipes, not model decisions. Each project documents its costs and limits, including tooling, hosting, model use, maintenance and gas where applicable. No inherent fee, speed, safety or quality advantage is claimed.
-
-Wallet actions remain owner-controlled. No credentials, keystores or private sessions belong in this repository.
 
 [MIT license](LICENSE) · Research-specific reuse terms are linked from its project.

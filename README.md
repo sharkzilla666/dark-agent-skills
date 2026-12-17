@@ -1,6 +1,6 @@
 # Dark Agent projects
 
-Things I'm building and testing with **Dark-Intern**. I'm sharing the code, skills and examples here so you can try them with your own agent.
+Code, documentation, and examples for Dark Agent projects.
 
 ## Projects
 

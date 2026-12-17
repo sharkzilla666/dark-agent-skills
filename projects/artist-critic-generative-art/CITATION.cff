@@ -6,7 +6,7 @@ authors:
     given-names: Jordan
 version: 1.0.0
 date-released: 2026-12-15
-url: "https://sharkzilla666.github.io/dark-agent-skills/research/artist-critic-generative-art/paper/"
+url: "https://sharkzilla666.github.io/dark-agent-skills/projects/artist-critic-generative-art/paper/"
 repository-code: "https://github.com/sharkzilla666/dark-agent-skills"
 preferred-citation:
   type: report
@@ -19,4 +19,4 @@ preferred-citation:
   day: 15
   institution:
     name: "Independent technical report"
-  url: "https://sharkzilla666.github.io/dark-agent-skills/research/artist-critic-generative-art/paper/paper.pdf"
+  url: "https://sharkzilla666.github.io/dark-agent-skills/projects/artist-critic-generative-art/paper/paper.pdf"

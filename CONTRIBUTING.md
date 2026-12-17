@@ -2,7 +2,7 @@
 
 [Projects](README.md) · [Repository rules](AGENTS.md)
 
-Run the commands below from the repository root. They apply to every project and shared skill.
+Run the commands below from the repository root. They apply to every project.
 
 Copy only reviewed skill or research artifact files into this repository. Never copy a private workspace, its history, `.env` files, keystores, credentials, wallet sessions, signing artifacts or runtime state. Review prose and examples for personal information and seed phrases as well as recognizable keys. Public contracts and stage IDs are intentional; public reports still need review.
 
@@ -11,6 +11,7 @@ Copy only reviewed skill or research artifact files into this repository. Never 
 ```bash
 export PYTHONDONTWRITEBYTECODE=1
 git config --local core.hooksPath .githooks
+git add -u
 git add --pathspec-from-file=publication-files.txt
 python3 scripts/check-publication.py
 python3 -m unittest discover -s tests
@@ -27,10 +28,12 @@ The guard checks the file inventory, rejects symlinks and private runtime paths,
 
 ## Keep the project index current
 
-Each project has a README that identifies its entrypoint, contents, prerequisites and limitations. Link new projects from the root README, keep portable installable skills under `skills/`, and record every new file in `publication-files.txt`. Preserve published skill and research URLs when reorganizing documentation. Do not replace stable paths with symlinks; the publication guard rejects them.
+Keep each project's code, skill, documentation, dependencies, examples and data together under `projects/<project-name>/`. Each project has a README with its entrypoint and setup instructions. Link projects from the root README and keep only repository-wide tooling at the root. Update links, executable commands, checksums and `publication-files.txt` when moving files. The publication guard rejects symlinks.
+
+The project consolidation moved the former top-level `swarm-school/`, `skills/` and `research/` content into `projects/`. Use the current project links and commands; old repository paths are no longer current entrypoints. The independently deployed school website bundle keeps its own download layout.
 
 Do not copy private working directories into a project. Review only the exact intended export, including examples and media metadata. The contributor checks and inventory are shared infrastructure; projects do not maintain separate scanner exceptions.
 
 ## Reviewed public verification constants
 
-The school release guard has an owner-approved exception for the exact public storage-slot/code-hash constants in its publication helper and their matching scanner configuration entries. It uses rule-local value-and-path matching; unrelated values, files, credential patterns and Git history remain scanned. These are public verification pins, not wallet material.
+The school release guard has an owner-approved exception for the exact public storage-slot/code-hash constants in its publication helper and their matching scanner configuration entries. The owner-requested project consolidation moves that helper to `projects/swarm-school/scripts/publication.py`; the exact former path is retained in the rule to inspect existing Git history. The values are unchanged. Unrelated values, files and credential patterns remain scanned. These are public verification pins, not wallet material.

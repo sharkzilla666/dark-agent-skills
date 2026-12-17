@@ -1,6 +1,6 @@
 # Dark Games
 
-[All projects](../README.md) · [Round 1 skill](../skills/dark-games-round-01-allowlist/SKILL.md) · [Dated public snapshot](../skills/dark-games-round-01-allowlist/current-drop.json)
+[All projects](../../README.md) · [Round 1 skill](round-01/SKILL.md) · [Dated public snapshot](round-01/current-drop.json)
 
 Agent instructions and reference material for DA Games participation. The current package covers the historical Round 1 holder-allowlist mint.
 
@@ -12,7 +12,7 @@ The recorded window has ended. Use this package to inspect the preparation, appr
 
 ## Read the workflow
 
-Read the [Round 1 skill](../skills/dark-games-round-01-allowlist/SKILL.md), its linked original Dark Agents instructions, and the adjacent snapshot together. Keep the complete `skills/dark-games-round-01-allowlist/` folder intact if loading it into a compatible agent. Reuse your existing wallet provider and OpenSea connection; this repository supplies no credentials or signing wallet.
+Read the [Round 1 skill](round-01/SKILL.md), its linked original Dark Agents instructions, and the adjacent snapshot together. Keep the complete `projects/dark-games/round-01/` folder intact if loading it into a compatible agent. Reuse your existing wallet provider and OpenSea connection; this repository supplies no credentials or signing wallet.
 
 ## Why use this workflow?
 
@@ -22,4 +22,4 @@ A standalone script or existing scheduled/event-driven runner can use the same A
 
 ## Project files
 
-The canonical installable files remain in [skills/dark-games-round-01-allowlist/](../skills/dark-games-round-01-allowlist/). Future rounds should have their own explicitly dated instructions and snapshots. Do not silently repurpose this historical stage. See [publication rules](../CONTRIBUTING.md) before contributing.
+Round 1 instructions and its dated snapshot are in [round-01/](round-01/). Future rounds should have their own explicitly dated instructions and snapshots. Do not silently repurpose this historical stage. See [publication rules](../../CONTRIBUTING.md) before contributing.

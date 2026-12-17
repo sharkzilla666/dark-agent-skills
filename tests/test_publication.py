@@ -1,5 +1,6 @@
 """Exercise publication failures with synthetic data in isolated repositories."""
 import os
+import json
 from pathlib import Path
 import secrets
 import shutil
@@ -9,6 +10,58 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class RelocatedConstantTests(unittest.TestCase):
+    current = 'projects/swarm-school/scripts/publication.py'
+    historical = 'skills/dark-intern-school-access/scripts/publication.py'
+
+    def scan(self, name, content):
+        scanner = shutil.which(os.environ.get('GITLEAKS_BIN', 'gitleaks'))
+        self.assertIsNotNone(scanner, 'Gitleaks is required for publication tests.')
+        with tempfile.TemporaryDirectory(prefix='constant-path-test-') as folder:
+            target = Path(folder) / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content)
+            report = Path(folder) / 'result.json'
+            result = subprocess.run([
+                scanner, 'dir', folder, '--config', str(ROOT / '.gitleaks.toml'),
+                '--redact=100', '--no-banner', '--no-color', '--ignore-gitleaks-allow',
+                '--report-format', 'json', '--report-path', str(report),
+            ], capture_output=True)
+            self.assertIn(result.returncode, (0, 1), 'Scanner failed to run.')
+            findings = json.loads(report.read_text()) if report.exists() else []
+            return result.returncode, {item['RuleID'] for item in findings}
+
+    def test_reviewed_values_pass_current_and_historical_exact_paths(self):
+        content = (ROOT / self.current).read_text()
+        for path in (self.current, self.historical):
+            with self.subTest(path=path):
+                self.assertEqual(self.scan(path, content), (0, set()))
+
+    def test_reviewed_values_fail_elsewhere(self):
+        content = (ROOT / self.current).read_text()
+        for path in ('projects/other/scripts/publication.py',
+                     'projects/swarm-school/scripts/publication_copy.py'):
+            with self.subTest(path=path):
+                code, rules = self.scan(path, content)
+                self.assertEqual(code, 1)
+                self.assertIn('wallet-key-or-unreviewed-256bit-value', rules)
+
+    def test_unknown_value_fails_even_at_reviewed_paths(self):
+        content = 'unreviewed = ' + repr(secrets.token_hex(32))
+        for path in (self.current, self.historical):
+            with self.subTest(path=path):
+                code, rules = self.scan(path, content)
+                self.assertEqual(code, 1)
+                self.assertIn('wallet-key-or-unreviewed-256bit-value', rules)
+
+    def test_credential_detection_still_applies_at_reviewed_path(self):
+        # Build synthetic credentials at runtime; never put a real secret in a fixture.
+        endpoint = 'https://' + 'test:synthetic-password' + '@example.invalid/'
+        code, rules = self.scan(self.current, 'endpoint = ' + repr(endpoint))
+        self.assertEqual(code, 1)
+        self.assertIn('authenticated-url', rules)
 
 
 class PublicationTests(unittest.TestCase):

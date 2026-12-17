@@ -17,6 +17,8 @@ description = "Reviewed school storage slot and runtime code hashes only"
 condition = "AND"
 regexTarget = "match"
 paths = [
+  '''(?:^|/)projects/swarm-school/scripts/publication\.py$''',
+  # Former exact path is needed for historical commits after project relocation.
   '''(?:^|/)skills/dark-intern-school-access/scripts/publication\.py$''',
   '''(?:^|/)reviewed-scanner-policy\.toml$'''
 ]

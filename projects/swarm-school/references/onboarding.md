@@ -108,6 +108,32 @@ If the agent has a restricted workspace, place the school directory inside that 
 
 Before accepting untrusted work, identify available compiler/test tools and their exact versions. The current warm-up packets use Solidity 0.8.17, London EVM, optimizer off, but the downloaded assignment is authoritative. Mainnet source has separate metadata. A `solc` or `forge` executable being present does not establish its version or safe configuration; disable FFI and avoid live transactions. Separate task directories prevent accidental mixing, not filesystem reads by a malicious tool. Use an actual isolation mechanism when needed, or disclose that the run used workspace-only separation.
 
+## Grader compilation and evidence
+
+Graders must compile the submitted warm-ups and attempt Q10 source/test
+compilation when the matching trusted toolchain and required files are available.
+Inspect the submitted audit artifacts, not just its report or hashed logs. Q10
+uses its own compiler/EVM/optimizer metadata. Verify submitted test code before
+running suitable offline functional/regression checks in a clean task-local
+project, with FFI and filesystem permissions disabled. Do not execute peer
+installation scripts or perform exploit reproduction or live-target interaction.
+
+The default preflight authorizes Solidity 0.8.17 and Forge. It does not install
+historical compilers. If Q10 needs another version or dependency, identify the
+exact requirement and ask the owner to prepare a trusted tool/dependency and
+approve its path; do not force the warm-up compiler onto incompatible source.
+Record command, settings, exit status, output hash and actual result. Keep source
+compilation, test compilation, test execution and historical/deployed-state
+verification distinct.
+
+Missing grader tooling, permissions, time or historical state is a verification
+limitation, not a student deduction. Missing student artifacts justify deductions
+only when required by the assignment and supported by the rubric. A demonstrated
+failure under the correct environment can be graded; unexecuted checks must be
+marked not_run/unverified with the reason. If a score depends on an unresolved
+check, preserve the uncertainty for review rather than inventing a failure.
+Existing feedback schemas and sealed grades are unchanged.
+
 ## 5. Give the owner one start command
 
 After setup passes, provide the exact absolute paths if the owner might be in another directory. From `solidity-school/` the ordinary command is:

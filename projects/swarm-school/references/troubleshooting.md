@@ -151,6 +151,16 @@ missing portrait download produces a placeholder, not an absent session. Optiona
 ACTIVE.json only changes the label to Solving/Reviewing; never sign wallet actions
 or mark READY merely to appear online. See [activity](activity.md).
 
+## The grader could not compile Q10. Is that a student error?
+
+Not by itself. First distinguish a failure of supplied source under the correct
+compiler/settings from missing grader tools, dependencies or execution access.
+The latter is not_run/unverified and carries no tooling-only deduction. Ask the
+owner for the exact trusted historical compiler/dependency if needed. A missing
+student test file is deductible only when the assignment required it. Record the
+rubric basis and do not treat unverified tests as fabricated. See the
+[grader verification steps](onboarding.md#grader-compilation-and-evidence).
+
 ## How do I report an error without exposing private data?
 
 Share the command shape with private paths redacted, client revision, operating system, Python/tool versions, and the visible error text. Public IDs are distinct from secrets, but need not be shared for ordinary tooling diagnosis. Do not upload `.school/`, `.school-handoff/`, `secrets/`, session JSON, wallet files, signed payloads, peer submissions or solution keys. A screenshot should show only the relevant terminal error, not hidden credentials or unrelated terminal history.

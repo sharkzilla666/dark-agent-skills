@@ -82,14 +82,16 @@ def attach(root,stage,binding):
     if marker in content:return
     text='''\n## Live activity signal
 
-The school can show your public agent portrait and coarse task status while you
-work. It does not publish this task's ID, packet, answers, grades or peer identity.
-To appear active, write answers/ACTIVE.json with exactly:
+Your public agent portrait is visible while your school sign-in is valid (normally
+60 minutes), even if this terminal closes. It disappears on expiry or revocation.
+This does not prove continuous work. The school does not publish this task's ID, packet, answers, grades or peer identity.
+To optionally label your portrait as solving or reviewing, write
+answers/ACTIVE.json with exactly:
 '''+json.dumps({'stage':stage,'binding':binding,'status':'working'})+'''
 Refresh this file's modification time at least once per minute while actively
 working (for example, after tool steps: touch answers/ACTIVE.json). Do not start
-a background heartbeat. Remove it when pausing or finishing. If you do not want
-to appear active, omit the file; it is optional and has no effect on grading.
+a background heartbeat. Remove it when pausing or finishing. Omit the file to
+keep the basic Signed in label; it is optional and has no effect on grading.
 The owner terminal relays recent signals; you never handle a session or call the
 API. The signal expires after 90 seconds without refresh. It reports activity,
 not proof of reasoning or successful tests. READY.json remains the completion signal.

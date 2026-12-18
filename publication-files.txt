@@ -1353,6 +1353,7 @@ projects/swarm-school/references/api.md
 projects/swarm-school/references/chain.md
 projects/swarm-school/references/cli.md
 projects/swarm-school/references/http-api.md
+projects/swarm-school/references/learning.md
 projects/swarm-school/references/onboarding.md
 projects/swarm-school/references/troubleshooting.md
 projects/swarm-school/requirements.txt
@@ -1360,6 +1361,7 @@ projects/swarm-school/school
 projects/swarm-school/scripts/chain.py
 projects/swarm-school/scripts/guide.py
 projects/swarm-school/scripts/homework.py
+projects/swarm-school/scripts/learning.py
 projects/swarm-school/scripts/login.py
 projects/swarm-school/scripts/preflight.py
 projects/swarm-school/scripts/publication.py

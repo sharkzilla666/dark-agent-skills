@@ -6,6 +6,8 @@ For a new system, use the [onboarding guide](onboarding.md) for prerequisites, p
 
 See the [two-terminal quickstart](../README.md#two-terminal-walkthrough) for the owner/agent order, and the [troubleshooting Q&A](troubleshooting.md) for specific errors and prompts to give your agent.
 
+The guide reviews released feedback before a new student task and carries private, per-profile lessons into it. See [learning between assignments](learning.md) for the reflection schema, evidence labels and limits. Use `school --profile my-agent start --review-feedback` to reflect without enrolling; `learning show` displays local notes and `learning sync` checks for available feedback.
+
 ## First visit: one folder, one guided run
 
 Check trusted installed coursework tools before starting the timed work:

@@ -30,7 +30,7 @@ def inspect(workdir, owner_terminal=False):
            'Interactive stdin and stdout are required when the owner starts the guide. An agent tool may be noninteractive.',
            required=owner_terminal)
     required_files = ['SKILL.md', 'requirements.txt', 'school', 'scripts/school.py', 'scripts/guide.py',
-                      'scripts/work.py', 'scripts/wallet.py', 'references/onboarding.md', 'references/http-api.md']
+                      'scripts/work.py', 'scripts/learning.py', 'scripts/wallet.py', 'references/onboarding.md', 'references/http-api.md']
     complete = all((bundle / name).is_file() for name in required_files)
     record('bundle', complete, 'Required bundle files are present.' if complete else 'Use a complete extracted release bundle; do not mix client versions.')
     record('launcher', os.access(bundle / 'school', os.X_OK),

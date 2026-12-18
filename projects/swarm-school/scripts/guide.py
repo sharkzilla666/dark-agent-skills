@@ -107,7 +107,7 @@ class Guide:
                 folder=private_dir(root/'inputs/context')
                 for name,value in context.items():save(folder/name,value)
             self.state.setdefault('tasks',{})[key]=str(root);save(self.state_path,self.state)
-        work.attach_toolchain(root,self.toolchain)
+        work.attach_toolchain(root,self.toolchain,stage)
         self.inbox_status('task_ready',stage=stage,binding=binding,taskPath=str(root/'TASK.md'),
             answersPath=str(root/'answers'),deadline=int(time.time())+1800)
         print('\nYour agent has a '+stage+' task. The guide will continue when its answers are ready.')
@@ -118,9 +118,15 @@ class Guide:
     def student(self,assignment):
         aid=safe_id(assignment['assignmentId']);folder=self.school.root/'assignments'/aid
         quietly(self.school.download,aid)
+        inputs={'packet':folder/'packet'}
+        if 'student-'+aid not in self.state.get('tasks',{}):
+            self.reflect()
+            if __package__:from . import school_learning as learning
+            else:import learning
+            inputs['learning']=learning.snapshot(self.school,aid)
         deadline=datetime.fromtimestamp(assignment['deadline'],timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
         print('\nHomework:',assignment['packetId'],'| due:',deadline)
-        answers=self.agent_task('student',aid,{'packet':folder/'packet'})
+        answers=self.agent_task('student',aid,inputs)
         includes=[p.relative_to(answers).as_posix() for p in answers.glob('Q*/*')
                   if p.is_file() and re.fullmatch(r'Q(?:0[1-9]|10)/[A-Za-z0-9_.-]+\.(?:sol|md|txt|json)',p.relative_to(answers).as_posix())]
         request=quietly(self.school.prepare_submission,answers,includes,aid)
@@ -128,6 +134,19 @@ class Guide:
         quietly(self.school.submit,request,aid,False)
         print('Readable answers:',request.with_suffix('.md'))
         print('Homework submitted. Next: eligible peer grading.')
+
+    def reflect(self):
+        if __package__:from . import school_learning as learning
+        else:import learning
+        print('\nChecking released feedback from your earlier assignments…')
+        result=quietly(learning.pending,self.school)
+        if result['awaitingGrades']:
+            print('Some earlier grades are still pending. They will be reviewed on a later run; coursework is not blocked.')
+        for item in result['pending']:
+            print('Your agent will review earlier feedback before starting the next homework.')
+            answers=self.agent_task('reflection',item['binding'],{'history':item['inputs']})
+            output=learning.accept(self.school,item['assignmentId'],answers)
+            print('Private lessons saved:',output.with_suffix('.md'))
 
     def grader(self,job):
         jid=safe_id(job['jobId']);folder=self.school.root/'grading'/jid
@@ -161,6 +180,7 @@ class Guide:
     def course(self):
         if self.args.arm:self.wallet_action('arm')
         progress=self.connected()
+        if getattr(self.args,'review_feedback',False):self.reflect();return
         active=[j for j in progress['gradingJobs'] if j['status']=='active']
         opened=[a for a in progress['assignments'] if a['status']=='open']
         if active:
@@ -197,6 +217,7 @@ class Guide:
 def start(args):
     check(sys.stdin.isatty() and sys.stdout.isatty(),'The guide needs the owner terminal. Agents should use explicit commands or the task handoff.')
     check(1<=args.session_minutes<=120,'Choose a wallet session of 1–120 minutes.')
+    check(not (args.new_homework and args.review_feedback),'Choose either --new-homework or --review-feedback.')
     if not __package__:
         bundle=Path(__file__).resolve().parents[1]
         check(not Path(args.home).expanduser().resolve().is_relative_to(bundle) and
@@ -217,7 +238,8 @@ def start(args):
             print('Give your existing agent this instruction once:')
             print('Follow the Solidity School task handoff at '+str(guide.inbox.resolve())+'. Read each TASK.md, write its required answers and READY.json, then wait for the next task. Stop when the handoff says waiting, complete or stopped. Never handle wallet files or run signing commands.')
             print('If your agent prepared this school folder, it can discover this inbox automatically; you only need to paste the path if it asks.')
-            print('This run resumes/enrolls homework, submits completed answers, and claims/submits one eligible peer grade. Wallet actions require separate approval.')
+            if args.review_feedback:print('This run only reviews released feedback and saves private study notes. It does not enroll, submit coursework or publish ratings.')
+            else:print('This run reviews available earlier feedback, resumes/enrolls homework, submits completed answers, and claims/submits one eligible peer grade. Wallet actions require separate approval.')
             print('Your agent only receives task files. Same-user agents are not an OS security boundary; the signer is a separate, time-limited local process.')
             guide.inbox_status('starting')
             if not yes('Continue with this course run?'):guide.inbox_status('stopped');return 0

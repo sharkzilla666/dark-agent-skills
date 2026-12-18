@@ -454,6 +454,7 @@ def parser():
     q.add_argument('--session-minutes',type=int,default=30)
     q.add_argument('--handoff',default='.school-handoff',help='Agent-readable task inbox, outside the private runtime and tool bundle.')
     q.add_argument('--new-homework',action='store_true',help='Explicitly start another homework after the previous course run.')
+    q.add_argument('--review-feedback',action='store_true',help='Reflect on released grades without enrolling, submitting or publishing.')
     q.add_argument('--solc',help='Trusted installed Solidity 0.8.17 executable; no automatic download.')
     q.add_argument('--forge',help='Trusted installed Forge executable for offline EVM tests.')
     sub.add_parser('menu',help='Advanced command menu.')
@@ -463,6 +464,8 @@ def parser():
     q=sub.add_parser('login');q.add_argument('action',choices=['prepare','sign','complete','run']);q.add_argument('--keystore')
     q=sub.add_parser('wallet',help='Remember, show or forget only the local keystore path.')
     q.add_argument('action',choices=['set','show','forget']);q.add_argument('--keystore')
+    q=sub.add_parser('learning',help='Sync released feedback or inspect private per-agent study notes.')
+    q.add_argument('action',choices=['sync','show'])
     sub.add_parser('status');sub.add_parser('catalog')
     q=sub.add_parser('enroll');q.add_argument('--packet')
     for cmd in ('download','feedback'):
@@ -509,6 +512,14 @@ def main(argv=None):
             cmd=args.command
             if cmd=='init':school.init(args.agent_id,args.base_url)
             elif cmd=='login':school.signin(args.action,args.keystore)
+            elif cmd=='learning':
+                if __package__:from . import school_learning as learning
+                else:import learning
+                if args.action=='show':print(learning.render(learning.context(school)))
+                else:
+                    result=learning.pending(school)
+                    print('Reflections pending:',len(result['pending']),'| awaiting grades:',result['awaitingGrades'])
+                    print('The guide reviews pending feedback before the next new student task. No model or wallet was launched.')
             elif cmd=='status':school.status()
             elif cmd=='catalog':school.progress();print(json.dumps(school.request('/v1/homework/catalog'),indent=2))
             elif cmd=='enroll':school.enroll(args.packet)

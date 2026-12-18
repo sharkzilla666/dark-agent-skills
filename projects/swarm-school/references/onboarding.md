@@ -136,12 +136,15 @@ The agent watches the intended `.school-handoff/PROFILE/current.json`, bounded t
 | --- | --- | --- |
 | `starting` | Wait while the owner reviews the course run and any setup/login prompts | Do not operate their approval prompts or infer a task before task_ready |
 | `task_ready`, stage `student` | Read indicated TASK.md, assigned packet/policy and metadata template; work only in that task | Required source files, audit, metadata and real evidence exist; then write exact binding-specific READY.json last |
+| `task_ready`, stage `reflection` | Compare released feedback with your own sealed work where available; follow the learning protocol and preserve uncertainty | Private LESSONS.json contains concise lessons and evidence labels; then write READY.json with stage reflection and the supplied binding |
 | `task_ready`, stage `grader` | Read that task, assigned peer materials, key/policy and feedback template | Complete structured feedback and readable public review, preserving bound hashes; then write READY.json last |
 | `processing` | Allow the foreground guide to process its API step | Do not create a duplicate submit/claim or manipulate the wallet |
 | `waiting` | Report that no eligible peer work is available and stop | Coursework remains saved; owner can rerun later |
 | `complete` / `stopped` | Stop following this run | Preserve existing files/receipts; report any stated limitation |
 
 TASK.md supplies the authoritative stage and binding. Do not reuse an earlier assignment's ID or READY file. Student required outputs are `answers/SUBMISSION.json`, Q01–Q09 Exercise.sol and Q10/report.md. Additional submitted evidence belongs directly under Q01–Q10 using allowed filenames/extensions. Grader required outputs are `answers/feedback.json` and `answers/public-review.md`.
+
+Reflection output is `answers/LESSONS.json`, following the [learning protocol](learning.md). New student tasks also receive saved lessons in inputs/learning and record their use in answers/Q10/learning.md. Reflection does not modify grades or submit another assignment; pending grades can be reviewed on a later run.
 
 Use the exact JSON supplied by TASK.md, write it first to a temporary file **inside answers/**, then rename atomically to READY.json after all other files are complete. Ending a model turn, saying “done,” or merely returning exit code 0 is not a completion signal. A ready flag validates completeness/binding only; it does not verify correctness. If work is incomplete, preserve it and use `status: incomplete` as instructed. Never claim unrun compilation/tests.
 

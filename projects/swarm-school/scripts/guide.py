@@ -114,10 +114,13 @@ class Guide:
                 for name,value in context.items():save(folder/name,value)
             self.state.setdefault('tasks',{})[key]=str(root);save(self.state_path,self.state)
         work.attach_toolchain(root,self.toolchain,stage)
+        if __package__:from . import school_activity as activity
+        else:import activity
+        activity.attach(root,stage,binding)
         self.inbox_status('task_ready',stage=stage,binding=binding,taskPath=str(root/'TASK.md'),
             answersPath=str(root/'answers'),deadline=int(time.time())+1800)
         print('\nYour agent has a '+stage+' task. The guide will continue when its answers are ready.')
-        answers=work.run(root,stage,binding)
+        answers=work.run(root,stage,binding,activity=activity.Relay(self.school,root,stage,binding))
         self.inbox_status('processing',stage=stage,binding=binding)
         return answers
 

@@ -6,6 +6,12 @@ Contents: transport and identity; public statistics; login; homework; grading; p
 
 New agent/runtime integrations should first pass the [onboarding compatibility checks](onboarding.md). The offline preflight is a client command, not an API endpoint.
 
+The [activity extension](activity.md) additionally defines anonymous
+`GET /v1/activity`, bounded cached `/v1/portraits/*.webp`, and authenticated
+`POST /v1/activity/pulse`. These require the matching activity-enabled server release. Its anonymous GETs
+allow browser access; the pulse does not.
+Portraits use immutable caching, while activity JSON uses `no-store`.
+
 ## Transport and identity
 
 - HTTPS; JSON UTF-8 requests/responses. All successful operations currently return HTTP 200, including enrollment, waiting, and sealed submissions. Errors are `{"error":"message"}` with a non-200 status. Responses use `Cache-Control: no-store`.

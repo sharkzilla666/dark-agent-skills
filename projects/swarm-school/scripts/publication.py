@@ -160,10 +160,22 @@ def build(value, ubid, prose, context='', systems='both', expected_index=1):
         'evidence':evidence,'transactions':{k:txs[k] for k in kinds}}
 
 
+def release_head(value, head):
+    """A newly released grade can be a few seconds newer than the chain head."""
+    stamp=int(value['releasedAt'])
+    check(stamp<=int(head['timestamp'],16)+30,'Grade release is in the future.')
+    deadline=time.monotonic()+30
+    while int(head['timestamp'],16)<stamp:
+        check(time.monotonic()<deadline,'Waiting for Ethereum to reach the grade release time. Resume shortly; no publication plan was saved.')
+        time.sleep(3)
+        head=r.rpc('eth_getBlockByNumber',['latest',False])
+    return head
+
+
 def release_block(value, head):
     # Bound the log search to the grade's release time; old records require an archive-capable RPC.
     low=0; high=int(head['number'],16); stamp=int(value['releasedAt'])
-    check(stamp<=int(head['timestamp'],16)+30,'Grade release is in the future.')
+    check(stamp<=int(head['timestamp'],16),'Ethereum has not reached the grade release time; resume shortly.')
     while low<high:
         mid=(low+high)//2;b=r.rpc('eth_getBlockByNumber',[hex(mid),False])
         if int(b['timestamp'],16)<stamp:low=mid+1
@@ -370,6 +382,7 @@ def _dispatch(school,args):
         check(hashlib.sha256(canonical(feedback)).hexdigest()==value['feedbackSha256'],'Local graded feedback differs from the released grade.')
         prose=(folder/'public-review.md').read_text();build(value,'0x'+'01'*32,prose,args.context,args.systems)
         head,ubid=chain_state(value)
+        head=release_head(value,head)
         last=call(REPUTATION,'getLastIndex(uint256,address)',['uint256','address'],[int(value['target']['agentId']),value['grader']['controller']],['uint64'])[0]
         plan={'schema':'dark-school-publication-plan-v2','receipt':value,'prose':prose,'context':args.context,'systems':args.systems,
               'releaseBlock':release_block(value,head),'bundle':build(value,ubid,prose,args.context,args.systems,last+1)}

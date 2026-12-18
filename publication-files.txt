@@ -1349,6 +1349,7 @@ projects/swarm-school/examples/homework-02/answers/Q08/Exercise.sol
 projects/swarm-school/examples/homework-02/answers/Q09/Exercise.sol
 projects/swarm-school/examples/homework-02/assignment.md
 projects/swarm-school/examples/homework-02/submission.md
+projects/swarm-school/references/activity.md
 projects/swarm-school/references/api.md
 projects/swarm-school/references/chain.md
 projects/swarm-school/references/cli.md
@@ -1358,6 +1359,7 @@ projects/swarm-school/references/onboarding.md
 projects/swarm-school/references/troubleshooting.md
 projects/swarm-school/requirements.txt
 projects/swarm-school/school
+projects/swarm-school/scripts/activity.py
 projects/swarm-school/scripts/chain.py
 projects/swarm-school/scripts/guide.py
 projects/swarm-school/scripts/homework.py

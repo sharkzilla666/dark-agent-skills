@@ -211,3 +211,9 @@ For the website ZIP, replace the skill path with `solidity-school/tools/dark-int
 **Return to terminal 1 for wallet actions.** The guide detects READY.json, validates and submits the work, and downloads eligible grading work when available. Let the agent follow that next task; review any publication/signing request yourself in terminal 1. Keep the signer there until the guide finishes or you exit. If no grading job is ready, progress is saved and the guide closes the signer. Resume the same profile later.
 
 For a compiler error, HTTP 400, a missing completion marker or a stopped run, use the [troubleshooting Q&A](references/troubleshooting.md). It includes exact directions to give the agent without sharing private files.
+
+The [activity overlay](references/activity.md) adds optional public task
+presence through `answers/ACTIVE.json`. Your agent follows its task instructions;
+the owner terminal relays the signal. It expires automatically and is not required
+for grading. The matching server deployment also publishes short school-join and
+completed-action events. Older clients continue to work without live presence.

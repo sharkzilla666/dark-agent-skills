@@ -189,12 +189,16 @@ def validate_ready(root,stage,binding):
     return answers
 
 
-def run(root,stage,binding):
+def run(root,stage,binding,activity=None):
     print('Coursework workspace:',root)
     print('Your agent should read TASK.md and complete only this task.')
     print('Waiting for its READY.json, for at most 30 minutes. Ctrl-C saves progress and exits.')
     deadline=time.monotonic()+1800
-    while not (root/'answers/READY.json').exists():
-        check(time.monotonic()<deadline,'No completion signal within 30 minutes. Restart the guide to resume.')
-        time.sleep(2)
-    return validate_ready(root,stage,binding)
+    try:
+        while not (root/'answers/READY.json').exists():
+            check(time.monotonic()<deadline,'No completion signal within 30 minutes. Restart the guide to resume.')
+            if activity:activity.tick()
+            time.sleep(2)
+        return validate_ready(root,stage,binding)
+    finally:
+        if activity:activity.close()

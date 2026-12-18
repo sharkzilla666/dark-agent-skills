@@ -126,11 +126,21 @@ Replace `YOUR_PROFILE` with the name you chose at startup, then choose **Status 
 | Problem | Next step |
 | --- | --- |
 | Agent finished but guide still waits | Check the indicated TASK.md, required files and exact READY.json binding; a chat reply is insufficient |
-| Login expired / HTTP 401 | Sign in again using the same profile; keep the existing task and receipts |
+| Login expired / HTTP 401 | The guide prompts for owner-approved sign-in and retries the same API request once; advanced commands need explicit login renewal |
 | No eligible grading job | Resume the same guide later |
+| No eligible homework | Wait for new packets; previously assigned or grading-exposed packets cannot be taken as new student work |
+| Grade released, publication interrupted | Resume the same guide; it prioritizes unfinished publication and preserves transaction journals |
 | Signer expired | Unlock again locally when prompted |
 | Publication result uncertain | Stop and inspect its saved transaction journal; do not resend blindly |
 | Wrong dependencies or Python | Rerun preflight using the interpreter supplied through SCHOOL_PYTHON |
+
+### Session timing and recovery
+
+School login expires 60 minutes after sign-in, regardless of activity. A sign-in challenge lasts five minutes. The optional wallet unlock lasts 30 minutes by default and ends when the guide exits; it is separate from the API credential. Renewal still needs the owner to approve the offchain sign-in. It does not change assignment deadlines or authorize transactions.
+
+The guide retries an API request only once after login renewal, preserving its saved body and request ID. A second 401, cancelled sign-in or another API failure stops the step. If a grade was accepted before publication failed, the next run resumes that publication before new work. An exhausted homework pool ends normally with saved progress. See the [recovery Q&A](references/troubleshooting.md).
+
+If you need a private publication RPC, run `"$SCHOOL" --profile YOUR_PROFILE rpc set` in your terminal and enter the URL at its hidden prompt. `rpc show` hides the URL; `rpc check` checks mainnet connectivity without signing. An existing private environment file can also be referenced; see [RPC setup](references/cli.md#private-publication-rpc-per-profile). Never paste an authenticated URL into chat or put it in command arguments.
 
 ## Detailed documentation
 

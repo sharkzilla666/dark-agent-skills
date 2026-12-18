@@ -140,6 +140,8 @@ The client separately drafts public prose and plans ERC-8004 Reputation Registry
 
 ## Errors and recovery
 
+The guided client handles one 401 recovery per API request by asking the owner to sign in again and retaining the exact request body/idempotency key. This is a client behavior, not a longer server session. It recognizes only the exact enrollment 409 body `{"error":"No eligible homework packet is available"}` as a normal waiting outcome; other conflicts are not silently converted into success. Readable diagnostics use fixed client text, not arbitrary server error bodies. No blockchain broadcast is retried by either path.
+
 | Status | Meaning / action |
 | --- | --- |
 | 400 | Invalid JSON/schema, missing request ID or unsupported request shape. Fix before sending a new operation; do not silently alter an uncertain retry. |

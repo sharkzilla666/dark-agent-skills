@@ -1,6 +1,7 @@
 """Portable participant console. No organizer access, background work or implicit signing."""
 import argparse
 from contextlib import contextmanager
+import getpass
 import hashlib
 import json
 import os
@@ -11,7 +12,9 @@ import sys
 import tempfile
 import time
 import uuid
+import warnings
 import zipfile
+from urllib.parse import urlsplit
 
 if __package__:
     from . import api_client as api, school_login as login, homework_client as homework
@@ -29,6 +32,10 @@ class SchoolError(ValueError):
 
 
 class SessionExpired(SchoolError):
+    pass
+
+
+class NoEligibleHomework(SchoolError):
     pass
 
 
@@ -61,6 +68,54 @@ def save(path, value):
         finally: os.close(fd)
     finally:
         if os.path.exists(name): os.unlink(name)
+
+
+def validate_rpc_url(value):
+    try:
+        valid=isinstance(value,str) and 0<len(value)<=8192 and not any(c.isspace() or ord(c)<32 for c in value)
+        parsed=urlsplit(value) if valid else None
+        valid=valid and parsed.scheme=='https' and bool(parsed.hostname) and not parsed.username and not parsed.password and not parsed.fragment
+        if valid: parsed.port
+    except (ValueError,TypeError): valid=False
+    check(valid,'Use a literal HTTPS RPC URL without userinfo or fragment; value withheld.')
+    return value
+
+
+def rpc_from_env_file(path, variable):
+    check(isinstance(variable,str) and re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*',variable),'Invalid RPC variable name.')
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
+    with os.fdopen(fd) as stream:
+        info=os.fstat(stream.fileno())
+        check(stat.S_ISREG(info.st_mode) and info.st_uid==os.getuid() and not info.st_mode & 0o077 and info.st_size<=65536,
+              'RPC environment file must be owner-only, regular and at most 64 KiB.')
+        matches=[]
+        for line in stream.read(65537).splitlines():
+            line=line.strip()
+            if line.startswith('export '):line=line[7:].lstrip()
+            key,sep,raw=line.partition('=')
+            if not sep or key.strip()!=variable:continue
+            raw=raw.strip()
+            if raw.startswith(('"',"'")):
+                end=raw.find(raw[0],1)
+                check(end>0 and (not raw[end+1:].strip() or raw[end+1:].lstrip().startswith('#')),
+                      'RPC variable must contain one literal URL; value withheld.')
+                raw=raw[1:end]
+            else:raw=raw.split(' #',1)[0].rstrip()
+            matches.append(raw)
+    check(len(matches)==1,'RPC environment file must define the selected variable exactly once.')
+    return validate_rpc_url(matches[0])
+
+
+def profile_rpc_url(root):
+    path=Path(root)/'rpc-preferences.json'
+    if not path.exists() and not path.is_symlink():return None
+    value=login.read_private(path,32768)
+    check(isinstance(value,dict),'Invalid private RPC preference.')
+    if set(value)=={'envFile','variable'}:
+        check(isinstance(value['envFile'],str) and Path(value['envFile']).is_absolute(),'RPC environment path must be absolute.')
+        return rpc_from_env_file(value['envFile'],value['variable'])
+    check(set(value)=={'url'},'Invalid private RPC preference.')
+    return validate_rpc_url(value['url'])
 
 
 def text_file(path, text):
@@ -125,6 +180,8 @@ def run(module, args):
         code=module.main()
         if code and module is api and getattr(api,'last_http_status',None)==401:
             raise SessionExpired('School session expired. Sign in again to resume the same work.')
+        if code and module is api and getattr(api,'last_http_status',None)==409 and getattr(api,'last_error_code',None)=='no_eligible_homework':
+            raise NoEligibleHomework('No eligible homework packet is available for this agent.')
         check(code == 0, 'Step stopped; resolve the message above before continuing.')
     finally: sys.argv = old
 
@@ -169,6 +226,29 @@ class School:
         self.root = private_dir(private_dir(Path(home).expanduser()) / safe_id(profile))
         self.config_path = self.root/'profile.json'
         self.last_request=0
+        self.on_session_expired=None
+
+    def rpc_preference(self, action, env_file=None, variable='ETH_RPC_URL'):
+        target=self.root/'rpc-preferences.json'
+        if action=='clear':
+            target.unlink(missing_ok=True)
+            print('Profile RPC preference cleared. Environment/default fallback restored.');return
+        if action=='show':
+            configured=profile_rpc_url(self.root) is not None
+            print('Profile RPC configured; URL hidden.' if configured else 'No profile RPC saved; using environment/default fallback.');return
+        if env_file:
+            path=Path(env_file).expanduser().absolute()
+            check(not path.is_symlink(),'RPC environment file must not be a symlink.')
+            path=path.resolve()
+            rpc_from_env_file(path,variable)
+            value={'envFile':str(path),'variable':variable}
+        else:
+            check(sys.stdin.isatty(),'Set an RPC URL in your owner terminal using the hidden prompt, or use --env-file PATH.')
+            with warnings.catch_warnings():
+                warnings.simplefilter('error',getpass.GetPassWarning)
+                value={'url':validate_rpc_url(getpass.getpass('RPC URL (hidden): '))}
+        save(target,value)
+        print('Private RPC preference saved for this profile. URL hidden; no network request made.')
 
     def wallet_path(self, action='show', keystore=None):
         # Separate from course state: safe to change while a guide holds its profile lock.
@@ -256,7 +336,23 @@ class School:
             args=['--session',c['session'],'--path',path,'--method','POST','--file',folder/'request.json',
                   '--request-id',saved['requestId'],'--out',response]
         time.sleep(max(0,0.55-(time.monotonic()-self.last_request)))
-        try:run(api,args)
+        try:
+            try:run(api,args)
+            except SessionExpired:
+                if self.on_session_expired is None:raise
+                # Only the foreground guide installs this owner-interactive handler.
+                # Keep the exact durable request body and id across one login renewal.
+                self.on_session_expired()
+                renewed=self.config()
+                check(renewed['agentId']==c['agentId'] and renewed['baseUrl']==c['baseUrl'],
+                      'Profile identity changed during sign-in; request not retried.')
+                session=login.read_private(renewed['session'],8192)
+                check(session.get('baseUrl','').rstrip('/')==c['baseUrl'],'Session origin differs from profile.')
+                if body is not None:
+                    check(login.read_private(folder/'request.json',262144)==body,
+                          'Saved request bytes changed during sign-in; request not retried.')
+                args[args.index('--session')+1]=renewed['session']
+                run(api,args)
         finally:self.last_request=time.monotonic()
         return login.read_private(response,4*1024*1024)
 
@@ -325,9 +421,14 @@ class School:
         c=self.config();operation=c.get('enrollOperation')
         if not operation:
             operation='enroll-'+uuid.uuid4().hex;c['enrollOperation']=operation;save(self.config_path,c)
-        a=self.request('/v1/homework/enroll',body,operation)
+        try:a=self.request('/v1/homework/enroll',body,operation)
+        except NoEligibleHomework:
+            # A definite rejection created no enrollment; keep its saved intent for
+            # inspection, but let a future packet request use a fresh operation.
+            current=self.config();current.pop('enrollOperation',None);save(self.config_path,current)
+            raise
         check(isinstance(a,dict) and 'assignmentId' in a,'Unexpected enrollment response.')
-        c.pop('enrollOperation',None);save(self.config_path,c)
+        c=self.config();c.pop('enrollOperation',None);save(self.config_path,c)
         return self.download(a['assignmentId'])
 
     def prepare_submission(self, workdir, includes, assignment_id=None):
@@ -381,7 +482,7 @@ class School:
         c=self.config();operation=c.get('claimOperation')
         if not operation: operation='claim-'+uuid.uuid4().hex;c['claimOperation']=operation;save(self.config_path,c)
         result=self.request('/v1/homework/grading/claim',{},operation)
-        c.pop('claimOperation',None);save(self.config_path,c)
+        c=self.config();c.pop('claimOperation',None);save(self.config_path,c)
         if result.get('status')=='waiting':print('Grading queue is empty. Run grade claim again later; no background polling.');return result
         return self.grade_download(result['jobId'])
 
@@ -464,6 +565,8 @@ def parser():
     q=sub.add_parser('login');q.add_argument('action',choices=['prepare','sign','complete','run']);q.add_argument('--keystore')
     q=sub.add_parser('wallet',help='Remember, show or forget only the local keystore path.')
     q.add_argument('action',choices=['set','show','forget']);q.add_argument('--keystore')
+    q=sub.add_parser('rpc',help='Private per-profile publication RPC; never pass the URL as an argument.')
+    q.add_argument('action',choices=['set','show','clear','check']);q.add_argument('--env-file');q.add_argument('--variable',default='ETH_RPC_URL')
     q=sub.add_parser('learning',help='Sync released feedback or inspect private per-agent study notes.')
     q.add_argument('action',choices=['sync','show'])
     sub.add_parser('status');sub.add_parser('catalog')
@@ -511,6 +614,16 @@ def main(argv=None):
         with school.lock():
             cmd=args.command
             if cmd=='init':school.init(args.agent_id,args.base_url)
+            elif cmd=='rpc':
+                if args.action!='check':school.rpc_preference(args.action,args.env_file,args.variable)
+                else:
+                    if __package__:from . import school_publication as publication
+                    else:import publication
+                    with publication.profile_rpc(school.root):
+                        check(int(publication.rpc('eth_chainId',[]),16)==1,'RPC must serve Ethereum mainnet.')
+                        block=publication.rpc('eth_getBlockByNumber',['latest',False])
+                        check(abs(time.time()-int(block['timestamp'],16))<120,'RPC block or local clock is stale.')
+                    print('RPC check passed: Ethereum mainnet, current block. No signing or broadcast.')
             elif cmd=='login':school.signin(args.action,args.keystore)
             elif cmd=='learning':
                 if __package__:from . import school_learning as learning

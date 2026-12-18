@@ -171,7 +171,9 @@ Use `school export-submission --file PATH_TO_SAVED_REQUEST.json` to regenerate a
 | Agent says it finished, terminal still waits | Check the indicated task, required files and exact READY binding/stage. Do not invent success or submit manually in parallel. |
 | Files invisible from owner terminal | Resolve the shared workspace/mount. Do not restart enrollment to work around a path mismatch. |
 | Timeout / Ctrl-C | Work is saved. Restart the same profile/guide to resume; do not erase task state. |
-| 401 / expired login | Renew login in the same profile. Deadlines and sealed work remain unchanged. |
+| 401 / expired login | Guided run prompts the owner to sign in and retries the same API request once. Advanced commands require explicit login renewal. Keep the same profile and receipts. |
+| No eligible homework | Normal waiting result: current packets are already assigned or excluded by grading roles. Wait for new packets; do not reset profiles. |
+| Released grade, publication interrupted | Resume the same guide; it prioritizes unfinished publication and reconciles any transaction journals. |
 | 409 after a submit | Check the saved request/receipt and deadline. Work is immutable; changing a retry cannot revise it. |
 | No eligible peer submission | Normal waiting state. Stop; resume the same guide later with a new queue check. |
 | Signer expired during coursework | Owner unlocks again when asked. Do not send passwords to the agent or store plaintext keys to avoid the prompt. |

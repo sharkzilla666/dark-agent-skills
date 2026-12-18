@@ -1,6 +1,7 @@
 """Portable school publication: readable reviews, exact evidence, owner-terminal signing."""
 import base64
 from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime, timezone
 from decimal import Decimal
 import getpass
@@ -22,12 +23,12 @@ if __package__:
     from .school_chain import rating, canonical
     from .school_siwe import ADAPTER, REGISTRY, COLLECTION
     from .school_login import read_private, NoRedirect
-    from .school_cli import SchoolError, check, save, private_dir, safe_id
+    from .school_cli import SchoolError, check, save, private_dir, safe_id, profile_rpc_url
 else:
     from chain import rating, canonical
     from school_siwe import ADAPTER, REGISTRY, COLLECTION
     from login import read_private, NoRedirect
-    from school import SchoolError, check, save, private_dir, safe_id
+    from school import SchoolError, check, save, private_dir, safe_id, profile_rpc_url
 
 require = check
 REPUTATION='0x8004baa17c55a88189ae136b182e5fda19de9b63'
@@ -41,8 +42,18 @@ FEEDBACK_EVENT='0x'+keccak(text='NewFeedback(uint256,address,uint64,int128,uint8
 ATTEST_EVENT='0x'+keccak(text='Attested(address,uint8,bytes32,bytes32,bytes32,bytes)').hex()
 
 
+_profile_endpoint=ContextVar('school_profile_rpc',default=None)
+
+
+@contextmanager
+def profile_rpc(root):
+    token=_profile_endpoint.set(profile_rpc_url(root))
+    try:yield
+    finally:_profile_endpoint.reset(token)
+
+
 def rpc(method,params):
-    endpoint=os.environ.get('DARK_SCHOOL_RPC_URL','https://ethereum-rpc.publicnode.com')
+    endpoint=_profile_endpoint.get() or os.environ.get('DARK_SCHOOL_RPC_URL','https://ethereum-rpc.publicnode.com')
     parsed=urlsplit(endpoint)
     check(parsed.scheme=='https' and parsed.hostname and not parsed.username and not parsed.password and not parsed.fragment,'Use an HTTPS RPC endpoint; value withheld.')
     request=Request(endpoint,data=json.dumps({'jsonrpc':'2.0','id':1,'method':method,'params':params}).encode(),headers={'Content-Type':'application/json'})
@@ -346,6 +357,10 @@ def status(journal):
 
 
 def dispatch(school,args):
+    with profile_rpc(school.root):return _dispatch(school,args)
+
+
+def _dispatch(school,args):
     folder=private_dir(school.root/'grading'/safe_id(args.job));path=folder/'publication-plan.json'
     if args.command=='review':
         check(not path.exists(),'Plan exists. Review or publish it; do not overwrite publication history.')

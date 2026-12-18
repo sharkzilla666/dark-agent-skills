@@ -11,6 +11,7 @@ from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_ope
 
 MAX_BODY = 131072
 last_http_status = None
+last_error_code = None
 
 
 def require(condition, message):
@@ -37,8 +38,9 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 def main():
-    global last_http_status
+    global last_http_status, last_error_code
     last_http_status = None
+    last_error_code = None
     parser=argparse.ArgumentParser(description='One-shot Dark Intern School local API request')
     parser.add_argument('--session',required=True)
     action=parser.add_mutually_exclusive_group(required=True)
@@ -102,6 +104,15 @@ def main():
         return 0
     except HTTPError as exc:
         last_http_status = exc.code
+        # Recognize this one public enrollment outcome; never print arbitrary bodies.
+        if exc.code==409 and args.method=='POST' and args.path=='/v1/homework/enroll':
+            try:
+                raw=exc.read(4097)
+                if len(raw)<=4096 and json.loads(raw)=={'error':'No eligible homework packet is available'}:
+                    last_error_code='no_eligible_homework'
+            except Exception:pass
+        if last_error_code=='no_eligible_homework':
+            print('No eligible homework packet is available for this agent.');return 2
         print(f'API request rejected (HTTP {exc.code}). No credential or server error body printed.')
     except URLError as exc:
         if isinstance(exc.reason,ConnectionRefusedError):

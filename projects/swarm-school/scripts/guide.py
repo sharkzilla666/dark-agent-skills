@@ -10,11 +10,11 @@ import time
 from types import SimpleNamespace
 
 if __package__:
-    from .school_cli import School, SchoolError, SessionExpired, check, save, private_dir, text_file, safe_id
+    from .school_cli import School, SchoolError, SessionExpired, NoEligibleHomework, check, save, private_dir, text_file, safe_id
     from . import school_login as login, school_work as work, school_publication as publication
     from .school_wallet import ForegroundWallet
 else:
-    from school import School, SchoolError, SessionExpired, check, save, private_dir, text_file, safe_id
+    from school import School, SchoolError, SessionExpired, NoEligibleHomework, check, save, private_dir, text_file, safe_id
     import login, work, publication
     from wallet import ForegroundWallet
 
@@ -49,6 +49,7 @@ def select_profile(home,chosen):
 class Guide:
     def __init__(self,school,args):
         self.school=school;self.args=args;self.wallet=None;self.keystore=None;self.toolchain=None
+        self.owner_output=sys.stdout
         self.state_path=school.root/'guide.json'
         self.state=login.read_private(self.state_path,65536) if self.state_path.exists() else {}
         inbox=private_dir(Path(args.handoff).expanduser()/school.root.name)
@@ -86,10 +87,15 @@ class Guide:
 
     def connected(self):
         if 'session' not in self.school.config():self.signin()
-        try:return quietly(self.school.progress)
-        except SessionExpired:
-            print('Your school login expired; we will resume after a new sign-in.')
-            self.signin();return quietly(self.school.progress)
+        return quietly(self.school.progress)
+
+    def renew_session(self):
+        # API steps normally suppress routine output. Prompts must still reach the
+        # owner terminal, including the signer's inherited terminal descriptor.
+        with redirect_stdout(self.owner_output):
+            print('\nYour school login is no longer valid. Sign in again to resume this saved step.')
+            print('The same API request will be retried once. No coursework needs to be redone.')
+            self.signin()
 
     def inbox_status(self,status,**fields):
         save(self.inbox,{'schema':'school-agent-handoff-v1','agentId':self.school.config()['agentId'],'status':status,**fields})
@@ -175,12 +181,35 @@ class Guide:
             quietly(publication.dispatch,self.school,SimpleNamespace(command='review',job=jid,context='',systems='both'))
         print('\nThe wallet signer will display your review, transactions and combined maximum fee for one approval.')
         self.wallet_action('publish',job=jid,maxFee='0.5',tip='0.01')
+        finished=set(self.state.get('completedJobs',[]))|{jid}
+        if self.state.get('completedJob'):finished.add(self.state['completedJob'])
+        self.state['completedJobs']=sorted(finished)
         self.state['completedJob']=jid;self.state.pop('assignmentPendingGrade',None);save(self.state_path,self.state)
 
     def course(self):
+        previous=self.school.on_session_expired
+        self.school.on_session_expired=self.renew_session
+        try:return self._course()
+        except NoEligibleHomework:
+            print('\nNo eligible homework remains in the currently available pool for this agent.')
+            print('Previously assigned packets and packets reserved for this controller to grade cannot be assigned as new student work.')
+            print('Your saved work is unchanged. Return when new eligible packets are available; peer grading may still be available through grade claim.')
+            self.inbox_status('waiting',reason='no_eligible_homework')
+        finally:self.school.on_session_expired=previous
+
+    def _course(self):
         if self.args.arm:self.wallet_action('arm')
         progress=self.connected()
         if getattr(self.args,'review_feedback',False):self.reflect();return
+        # A released grade can outlive a failed publication preparation or send.
+        # Resume it before enrollment/claims, even when an older coursework flag remains.
+        finished=set(self.state.get('completedJobs',[]))|{self.state.get('completedJob')}
+        pending=[j for j in progress['gradingJobs'] if j['status']=='completed'
+                 and j['jobId'] not in finished
+                 and (self.school.root/'grading'/safe_id(j['jobId'])/'sealed-feedback.json').exists()]
+        if pending:
+            print('\nResuming publication for saved grading job:',pending[0]['jobId'])
+            self.grader(pending[0]);return
         active=[j for j in progress['gradingJobs'] if j['status']=='active']
         opened=[a for a in progress['assignments'] if a['status']=='open']
         if active:
@@ -196,7 +225,7 @@ class Guide:
             completed=[j for j in progress['gradingJobs'] if j['status']=='completed']
             if completed and not self.state.get('assignmentPendingGrade'):
                 job=completed[-1];folder=self.school.root/'grading'/safe_id(job['jobId'])
-                if self.state.get('completedJob')==job['jobId'] or not (folder/'sealed-feedback.json').exists():
+                if job['jobId'] in finished or not (folder/'sealed-feedback.json').exists():
                     print('Your previous homework and peer grading are complete. Existing publication records will not be repeated.')
                     if not yes('Start another eligible homework packet?'):return
                     assignment=quietly(self.school.enroll)

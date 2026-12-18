@@ -126,8 +126,9 @@ def handle(session,root,message):
         check(folder.resolve().is_relative_to(root) and not folder.is_symlink(),'Publication files must belong to this profile.')
         plan=login.read_private(folder/'publication-plan.json',262144)
         check(plan['receipt']['grader']['agentId']==config['agentId'],'Publication belongs to another agent.')
-        publication.publish_group(plan,folder,session.unlock,publication.fees(message['maxFee']),
-            publication.fees(message['tip']),session.alive)
+        with publication.profile_rpc(root):
+            publication.publish_group(plan,folder,session.unlock,publication.fees(message['maxFee']),
+                publication.fees(message['tip']),session.alive)
         return
     raise SchoolError('Unsupported wallet action.')
 

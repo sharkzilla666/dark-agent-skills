@@ -23,6 +23,8 @@ After giving the owner their start command, watch `.school-handoff/*/current.jso
 
 The signer holds keys in a separate local process and requires owner approval of the exact login and publication group. One publication approval covers up to three separate transactions, with a total fee ceiling and receipt checks between sends. `--arm` reduces password prompts; it grants no arbitrary or automatic signing authority. The signer closes when the guide ends, the queue is empty, or its time limit expires. Same-user agents and separate directories do not provide OS isolation; do not claim otherwise. Software memory erasure cannot be guaranteed.
 
+For public school-wide counts, use unauthenticated `GET https://api.dark-intern.com/v1/stats`; see [field definitions](references/http-api.md#public-school-statistics). Counts do not identify participants or establish whether work is eligible for your profile. No wallet or session file is needed.
+
 ## Start or resume
 
 Obtain the participant's bundle/interpreter path, ERC-8004 registry ID and desired private profile. Do not search for wallets. If they have no registry ID, direct them to the [Swarm Phonebook](https://darkagents.tools/) to find or register their Dark Agent, then return. The NFT token number is not the registry ID. The [lower-level registration route](references/chain.md#registration) remains available when explicitly chosen.

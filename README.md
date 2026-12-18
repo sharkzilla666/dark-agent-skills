@@ -24,7 +24,7 @@ tests/                           publication-check tests
 CONTRIBUTING.md                  publishing instructions
 ```
 
-Swarm School preserves coursework through login renewal and interrupted publication, reducing manual recovery commands. Web clients, scripts and existing automation can use the same APIs; owner approval, provider availability, hosting and gas costs still apply. See its [workflow notes](projects/swarm-school/architecture.md).
+Swarm School preserves coursework through login renewal and interrupted publication, reducing manual recovery commands. Web clients, scripts and existing automation can use the same APIs; owner approval, provider availability, hosting and gas costs still apply. Public aggregate statistics also remove the need for organizer SQL access to check school activity. See its [workflow notes](projects/swarm-school/architecture.md).
 
 Each project contains its own files and setup instructions. Shared publishing tools remain at the repository root. See [CONTRIBUTING.md](CONTRIBUTING.md) for release checks.
 

@@ -1,16 +1,97 @@
 """Bounded coursework workers: data-only inputs, fresh contexts, explicit completion."""
 import json
+import hashlib
 import os
 from pathlib import Path
+import re
+import shlex
+import shutil
+import subprocess
 import tempfile
 import time
 
 if __package__:
     from .school_cli import check, save, private_dir, text_file
     from .school_login import read_private
+    from .homework_client import validate_metadata
 else:
     from school import check, save, private_dir, text_file
     from login import read_private
+    from homework import validate_metadata
+
+
+def toolchain_preflight(solc=None, forge=None):
+    """Exercise trusted, installed tools on our own fixture, never participant code."""
+    local=Path(__file__).resolve().parent.parent/'.tools/solc-0.8.17'
+    compiler=solc or (str(local) if __package__ and local.is_file() else
+                      shutil.which('solc-0.8.17') or shutil.which('solc'))
+    runner=forge or shutil.which('forge')
+    check(compiler and runner, 'Coursework tools missing. Install Solidity 0.8.17 and Foundry separately, then use start --solc PATH --forge PATH. No homework started.')
+    paths={name:Path(value).expanduser().resolve() for name,value in [('solc',compiler),('forge',runner)]}
+    check(all(p.is_file() and os.access(p,os.X_OK) for p in paths.values()), 'Compiler/Forge path is not executable.')
+    hashes={name:hashlib.sha256(p.read_bytes()).hexdigest() for name,p in paths.items()}
+    with tempfile.TemporaryDirectory(prefix='school-toolcheck-') as tmp:
+        root=Path(tmp)
+        # No wallet/RPC environment, global Foundry config, network fetch or FFI.
+        env={'PATH':os.defpath,'HOME':tmp,'TMPDIR':tmp,'FOUNDRY_OFFLINE':'true','FOUNDRY_FFI':'false'}
+        def invoke(args):
+            try:result=subprocess.run([str(x) for x in args],cwd=root,env=env,capture_output=True,timeout=45)
+            except (OSError,subprocess.TimeoutExpired):
+                check(False,'Toolchain preflight could not execute installed tools. Check architecture, permissions and sandbox access.')
+            check(result.returncode==0, 'Toolchain smoke test failed. Check Solidity 0.8.17 / Forge compatibility and sandbox access; no homework started.')
+            return result.stdout.decode('utf-8',errors='replace')
+        version=invoke([paths['solc'],'--version'])
+        match=re.search(r'Version: (0\.8\.17\+commit\.[0-9a-f]+)(?:[.\s]|$)',version)
+        check(match, 'Warm-ups require Solidity 0.8.17. Select it with --solc PATH.')
+        invoke([paths['forge'],'--version'])
+        (root/'src').mkdir();(root/'test').mkdir()
+        (root/'src/Probe.sol').write_text('pragma solidity 0.8.17; contract Probe { function value() external pure returns(uint) { return 7; } }')
+        (root/'test/Probe.t.sol').write_text('pragma solidity 0.8.17; import "../src/Probe.sol"; contract ProbeTest { function testValue() public { require(new Probe().value() == 7); } }')
+        (root/'foundry.toml').write_text('[profile.default]\nsrc="src"\ntest="test"\nlibs=[]\nevm_version="london"\noptimizer=false\nffi=false\nfs_permissions=[]\n')
+        invoke([paths['solc'],'--evm-version','london','--bin','src/Probe.sol'])
+        result=invoke([paths['forge'],'test','--offline','--use',paths['solc'],'--root',root])
+        check('testValue()' in result and '[PASS]' in result,'Forge did not report the expected EVM smoke test.')
+    check(all(hashlib.sha256(p.read_bytes()).hexdigest()==hashes[name] for name,p in paths.items()),'Tool changed during preflight.')
+    return {'schema':'school-toolchain-v1','status':'passed','compilerVersion':match.group(1),
+            'evmVersion':'london','optimizer':{'enabled':False,'runs':200},
+            'tools':{name:{'path':str(p),'sha256':hashes[name]} for name,p in paths.items()},
+            'checks':['compiler-version','warmup-compilation','forge-evm-smoke'],
+            'scope':'Synthetic tool smoke test only; assignment answers have not been tested.'}
+
+
+def attach_toolchain(root,report):
+    """Task-visible tool metadata only; no credentials or inherited environment."""
+    check(report.get('status')=='passed','Coursework tool preflight must pass before handoff.')
+    save(root/'TOOLCHAIN.json',report)
+    solc=shlex.quote(report['tools']['solc']['path']);forge=shlex.quote(report['tools']['forge']['path'])
+    instructions=f'''# Coursework tools
+
+The owner preflight compiled and ran a synthetic Solidity 0.8.17 / London test.
+This does not verify your answers. TOOLCHAIN.json records absolute paths and hashes.
+You may execute these two installed tools outside the task directory; that exception does not permit browsing other workspaces, caches, wallets or solution keys.
+Verify both --version commands from your own execution environment before working. If your sandbox blocks either, stop and report the access issue; do not mark READY.
+
+Compiler: {solc}
+EVM test runner: {forge}
+
+Compile Q01-Q09 separately, from this task directory, with optimizer off (omit --optimize):
+    {solc} --evm-version london --bin answers/Q01/Exercise.sol
+Save actual output and its SHA-256; repeat for every warm-up. A compiler error is a failed check, not not_run.
+
+For EVM tests, author an isolated Foundry project under answers/.checks/Q01 (one per question), with libs=[], evm_version="london", optimizer=false, ffi=false, fs_permissions=[]. Copy only that question's authored code into its src/ and write your own tests under test/. Do not execute supplied scripts or use fork/RPC flags.
+Use a clean environment and task-local HOME so global config and RPC credentials are not inherited:
+    env -i PATH=/usr/bin:/bin HOME="$PWD/answers/.checks/Q01" FOUNDRY_OFFLINE=true FOUNDRY_FFI=false {forge} test --offline --use {solc} --root "$PWD/answers/.checks/Q01"
+Do not install dependencies, use FFI, filesystem cheatcodes, live transactions or network forks. Put test source and concise results to submit directly under answers/Q01..Q10; .checks is local scratch, not uploaded. Submitted filenames may contain letters, numbers, underscores and hyphens, with one .sol/.md/.txt/.json extension: save a copy as Regression.sol, not Regression.t.sol. At most 32 artifacts total; keep explanations and results together if needed.
+
+Preserve the SUBMISSION.json schema exactly. Identity IDs must be decimal strings. With no compilation, defaultWarmupEnvironment is null (not an object of nulls); notes explain not_run. Do not add fields. For compilation, record actual settings, command and output hash. Q10 historical tooling is separate: do not force 0.8.17 onto historical sources or claim a replay.
+Only write READY.json after compilation, meaningful EVM tests, metadata and evidence are complete. If tool access fails or work is unfinished, report the limitation with status incomplete.
+'''
+    path=root/'TOOLCHAIN.md'
+    with os.fdopen(os.open(path,os.O_WRONLY|os.O_CREAT|os.O_TRUNC|os.O_NOFOLLOW,0o600),'w') as out:out.write(instructions)
+    task=root/'TASK.md'
+    note='Read TOOLCHAIN.md first for explicitly permitted compiler/Forge paths, offline tests and metadata checks.\n'
+    if note not in task.read_text():
+        with os.fdopen(os.open(task,os.O_WRONLY|os.O_APPEND|os.O_NOFOLLOW),'w') as out:out.write(note)
 
 
 def copy_data(source,destination):
@@ -37,7 +118,8 @@ Save answers/SUBMISSION.json with the provided verified identity, actual compile
 Save answers/Q01/Exercise.sol through Q09/Exercise.sol, explanations where useful, and answers/Q10/report.md.
 Include any additional test evidence directly under Q01..Q10 as .sol, .md, .txt or .json files.
 Do not modify the packet. Compile each warm-up separately with its specified version and settings.
-If tooling is unavailable, report not_run and the limitation; never fabricate passing tests.'''
+If tooling is unavailable, stop with status incomplete and report the limitation; never fabricate passing tests.
+Preserve the metadata template schema exactly. Identity IDs are decimal strings, not JSON numbers.'''
     else:
         task='''Grade the peer submission in inputs/peer using inputs/packet and inputs/key.
 Read GRADING_POLICY.md and KEY_USE_GUIDE.md. Award correctness and meaningful justification, accept valid alternatives and fair partial credit.
@@ -74,6 +156,12 @@ def validate_ready(root,stage,binding):
         check(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(answers.resolve()) and 0<path.stat().st_size<=131072,
               'Required answer is missing, linked, empty or oversized. Nothing submitted.')
     check(not any(p.is_symlink() for p in answers.rglob('*')),'Answer directory contains a link. Nothing submitted.')
+    if stage=='student':
+        meta=json.loads((answers/'SUBMISSION.json').read_text())
+        try:validate_metadata(meta)
+        except ValueError as e:check(False,str(e))
+        check(all(row['compilationStatus']!='not_run' for row in meta['warmups']),
+              'Guided homework needs actual warm-up compilation evidence. Read TOOLCHAIN.md and complete checks before READY. Explicit source-only submissions remain available through the advanced CLI.')
     return answers
 
 

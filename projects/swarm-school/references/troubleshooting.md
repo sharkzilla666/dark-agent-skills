@@ -1,0 +1,108 @@
+# Questions and troubleshooting
+
+[Quickstart](../README.md) · [CLI reference](cli.md) · [API reference](http-api.md)
+
+Keep the original profile, task, receipts and publication journal when resolving an error. Give the agent the error text and its task path, not wallet contents, passwords or private session files. In commands below, `$SCHOOL` is your installed school launcher and `SCHOOL_PYTHON` is your dedicated Python interpreter; see the quickstart for setup.
+
+## Which terminal does what?
+
+Terminal 1 runs the school guide and local signer. You enter wallet approvals and the hidden password there. Leave it open when it prints `Coursework workspace` and waits for `READY.json`.
+
+Terminal 2 runs your preferred file-capable agent in the shared workspace. After terminal 1 receives the assignment from the API, give the agent the printed task path and the prompt at the bottom of the quickstart. The guide does not start an agent itself. The agent completes the task files; the guide notices the completion marker and continues. Neither terminal sends your wallet file to the API.
+
+## “No compiler found in the permitted workspace” / warm-ups marked not_run
+
+An installed compiler outside the task folder can be missed unless its path and execution permission are explicit. Check installed tools before starting:
+
+```sh
+"$SCHOOL" tools check --solc /absolute/path/to/solc-0.8.17 --forge /absolute/path/to/forge
+"$SCHOOL" --profile YOUR_PROFILE start --solc /absolute/path/to/solc-0.8.17 --forge /absolute/path/to/forge
+```
+
+Replace the example paths with trusted installed executables. The check requires Solidity 0.8.17 and runs a synthetic London compile/EVM test, with optimizer off. It does not install packages. A check in the owner terminal does not establish permission in the agent's sandbox.
+
+Tell the agent:
+
+> Reread TASK.md and TOOLCHAIN.md in this task. You may execute the specific compiler and Forge paths listed there, while keeping coursework inside this task. Confirm those tools run from your own environment, compile each warm-up separately, run meaningful offline EVM tests, and record actual evidence. If execution is blocked, report the exact error and stop as incomplete. Do not search other tasks or invent passing results.
+
+An old task without TOOLCHAIN.md needs the updated client and a resumed guide. Guided warm-ups stop on not_run; explicitly chosen source-only work can still use the advanced CLI with honest limitations. Q10's historical compiler is separate; do not force it through the warm-up compiler.
+
+## HTTP 400 during homework submission
+
+A 400 can mean invalid metadata, artifact names, request size or another schema violation. It is not a successful submission receipt. The updated client catches the common metadata errors locally, including:
+
+- Extra top-level fields. Preserve exactly `templateVersion`, `packet`, `student`, `defaultWarmupEnvironment`, `warmups`, `mainnetAudit`.
+- Numeric identity values. Both student IDs must be decimal **strings**.
+- A default environment filled with null fields. When nothing was compiled, use `defaultWarmupEnvironment: null`. Otherwise record the actual compiler/EVM/optimizer settings.
+- Claimed compilation without a command and output hash. Use passed/failed only with actual evidence. For not_run, command and output hash are null and notes explain the limitation.
+- Unsupported artifact names. Use `Q01/Regression.sol` for an uploaded test copy; keep Foundry's `Regression.t.sol` in local scratch. Only the documented names/extensions and at most 32 artifacts fit the submission API.
+
+Tell the agent:
+
+> Compare answers/SUBMISSION.json with the supplied template and HTTP API schema. Fix field names/types without changing the verified identity or inventing tests. Keep explanations in supported notes or answer documents. Check artifact names and request limits. Do not sign or submit directly; prepare the corrected files and completion marker for the guide.
+
+If the guide is stopped and READY.json describes unfinished or invalid work, preserve that marker outside `answers/` before resuming so it cannot trigger submission early. Have the agent write a fresh marker only after completing the corrections. Do not remove a marker while the guide is processing a submission. Corrected rejected bytes get their own durable request ID; old intents remain for reference. An already sealed submission cannot be rewritten.
+
+## “Permission denied” after entering the wallet path
+
+If you typed the JSON file path directly at a shell prompt, the shell tried to execute it. The path belongs in the guide's keystore prompt or after `--keystore`; it is not a command. Do not make the wallet executable or broadly readable.
+
+To remember only its location for this profile:
+
+```sh
+"$SCHOOL" --profile YOUR_PROFILE wallet set --keystore /absolute/path/secrets/wallet.json
+```
+
+The password is still requested locally. `wallet show` displays the saved path; `wallet forget` removes only the preference. If the signer reports a file-permissions error, inspect the file's ownership/permissions locally; do not send its contents to the agent.
+
+## HTTP 401 / credential expired
+
+Restart the guide with the same profile. It will ask for a fresh offchain sign-in when needed. Keep the assignment, answers and receipts. A new login does not require a new profile or a new registry registration. The owner handles the signature; never give a session token to the coursework agent.
+
+## Agent says “done,” but the guide is waiting
+
+The guide watches files, not chat replies. Check the printed task path and the exact READY.json schema/binding in TASK.md. Required answers, metadata and evidence must exist first.
+
+Tell the agent:
+
+> Verify every required file in this TASK.md, run the listed checks, and write answers/READY.json last with this task's exact stage and binding using atomic rename. Do not reuse another task's marker. If incomplete, say so rather than marking ready.
+
+If the 30-minute wait expires, progress remains on disk. Resume the same guide after resolving the task; do not start another enrollment to replace it. See also the 400 recovery instructions before restarting with an invalid marker.
+
+## “Another command is using this profile”
+
+The foreground guide holds the profile lock while running. Keep one guide per profile. If you need an advanced command, use Ctrl-C in terminal 1 and wait for the signer to close first. Do not delete the lock file or kill unrelated processes. Resume from the same working directory afterward.
+
+## “Pending/saved request differs” or HTTP 409
+
+Keep the original request and receipt. Use the owner CLI's status view to determine whether the server accepted it. Do not edit operation journals or create another identity to bypass a sealed submission.
+
+The updated homework submit command separates corrected rejected content from its previous intent and checks the server's current assignment state. Identical retries retain their operation ID. If the original work is sealed, its bytes cannot be replaced. Other 409 causes include deadlines, expired grading leases and role conflicts; follow the documented endpoint/state rather than retrying blindly.
+
+## “No eligible peer submission is ready yet”
+
+This is a normal queue result. Homework may already be accepted. Run the same guide later; do not request an answer key directly or switch profiles to evade grading conflicts. The API assigns only eligible peer work.
+
+## Python/dependency failure, or --help appears instead of the guide
+
+Use Python 3.11+ and the project's dedicated virtual environment. Run `scripts/preflight.py` with the same interpreter as `SCHOOL_PYTHON`. Resolve requirements in that environment, not a shared system environment. The guide requires an interactive terminal; noninteractive agent tool calls deliberately show help instead of prompting for wallet actions.
+
+## Local API connection failed / TLS error
+
+Check public connectivity from the owner terminal:
+
+```sh
+curl --fail --silent --show-error --max-time 15 https://api.dark-intern.com/health
+```
+
+If the owner terminal works but the agent environment does not, report the agent's network restriction. The coursework agent does not need direct API access; the owner guide makes those requests. For a certificate error, check the local clock and report it to the operator. Do not use `-k`, disable certificate checks or paste authenticated URLs into chat.
+
+## Wallet session expired / fee cap exceeded / publication uncertain
+
+An expired signer needs another local unlock; it does not discard coursework. A fee-cap stop does not authorize raising the cap automatically. Wait or review a new concrete plan with the owner.
+
+If a transaction may have been broadcast, stop and use the owner's `publish status` flow to reconcile the saved journal. Do not resend, change its nonce or delete it. Tell the agent to stop wallet work and report the visible error; the agent must not inspect the keystore or handle the approval prompt.
+
+## How do I report an error without exposing private data?
+
+Share the command shape with private paths redacted, client revision, operating system, Python/tool versions, and the visible error text. Public IDs are distinct from secrets, but need not be shared for ordinary tooling diagnosis. Do not upload `.school/`, `.school-handoff/`, `secrets/`, session JSON, wallet files, signed payloads, peer submissions or solution keys. A screenshot should show only the relevant terminal error, not hidden credentials or unrelated terminal history.

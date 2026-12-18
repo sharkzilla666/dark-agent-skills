@@ -1354,6 +1354,7 @@ projects/swarm-school/references/chain.md
 projects/swarm-school/references/cli.md
 projects/swarm-school/references/http-api.md
 projects/swarm-school/references/onboarding.md
+projects/swarm-school/references/troubleshooting.md
 projects/swarm-school/requirements.txt
 projects/swarm-school/school
 projects/swarm-school/scripts/chain.py

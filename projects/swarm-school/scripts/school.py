@@ -170,6 +170,30 @@ class School:
         self.config_path = self.root/'profile.json'
         self.last_request=0
 
+    def wallet_path(self, action='show', keystore=None):
+        # Separate from course state: safe to change while a guide holds its profile lock.
+        # Atomic replacement gives concurrent preference writes last-writer-wins semantics.
+        target=self.root/'wallet-preferences.json'
+        if action=='forget':
+            target.unlink(missing_ok=True)
+            return None
+        if action=='set':
+            check(isinstance(keystore,str) and keystore.strip(), 'Provide --keystore PATH.')
+            path=Path(keystore).expanduser().absolute()
+            check(not path.is_symlink(), 'Keystore must not be a symlink.')
+            path=path.resolve(strict=True)
+            info=path.stat()
+            check('secrets' in path.parts and stat.S_ISREG(info.st_mode)
+                  and info.st_uid==os.getuid() and not info.st_mode & 0o077,
+                  'Use an owner-only encrypted keystore file under secrets/.')
+            # Metadata only. Contents and controller are checked by the signer at unlock.
+            save(target,{'keystorePath':str(path)})
+            return str(path)
+        if not target.exists():return None
+        value=login.read_private(target).get('keystorePath')
+        check(isinstance(value,str) and Path(value).is_absolute(), 'Reset the saved wallet path with wallet set --keystore PATH.')
+        return value
+
     @contextmanager
     def lock(self):
         import fcntl
@@ -200,6 +224,7 @@ class School:
             check('loginDirectory' in c, 'Run login prepare first.')
             folder=Path(c['loginDirectory'])
         if action in ('sign','run'):
+            keystore=keystore or self.wallet_path()
             check(keystore, 'Provide --keystore with an encrypted local file under secrets/.')
             run(login,['--base-url',c['baseUrl'],'sign','--challenge',folder/'challenge.json','--keystore',keystore,'--out',folder/'proof.json'])
         if action in ('complete','run'):
@@ -307,12 +332,16 @@ class School:
 
     def prepare_submission(self, workdir, includes, assignment_id=None):
         a=self.assignment(assignment_id);folder=private_dir(self.root/'assignments'/safe_id(a['assignmentId']));save(folder/'enrollment.json',a)
-        work=Path(workdir).resolve();body=homework.prepare(folder/'enrollment.json',work)
+        work=Path(workdir).resolve()
+        try:body=homework.prepare(folder/'enrollment.json',work)
+        except ValueError as e:
+            if str(e).startswith('SUBMISSION.json:'):raise SchoolError(str(e)) from None
+            raise
         # Known authored explanations are included; tests/evidence require explicit selection.
         names={f'Q{n:02}/explanation.md' for n in range(1,10) if (work/f'Q{n:02}/explanation.md').exists()} | set(includes)
         existing={a['path'] for a in body['artifacts']}
         for name in sorted(names-existing):
-            check(re.fullmatch(r'Q(?:0[1-9]|10)/[A-Za-z0-9_.-]+\.(?:sol|md|txt|json)',name),'Unsupported extra artifact path.')
+            check(re.fullmatch(r'Q(?:0[1-9]|10)/[A-Za-z0-9][A-Za-z0-9_-]{0,75}\.(?:sol|md|txt|json)',name),'Unsupported extra artifact path. Use a simple name such as Regression.sol; keep Foundry .t.sol files in local scratch.')
             file=work/name;check(not file.is_symlink() and file.resolve().is_relative_to(work) and file.is_file() and file.stat().st_size<=50000,'Extra artifact leaves workdir or is oversized.')
             body['artifacts'].append({'path':name,'text':file.read_bytes().decode('utf-8')})
         check(len(body['artifacts'])<=32 and len(canonical(body))<=api.MAX_BODY,'Submission exceeds API limits.')
@@ -324,8 +353,17 @@ class School:
 
     def submit(self, file, assignment_id=None, claim=True):
         a=self.assignment(assignment_id);body=login.read_private(file,api.MAX_BODY)
+        try:homework.validate_metadata(body.get('metadata'))
+        except ValueError as e:raise SchoolError(str(e)) from None
         check(body.get('packetSha256')==a['packetSha256'],'Submission belongs to another packet.')
-        aid=safe_id(a['assignmentId']);result=self.request('/v1/homework/assignments/'+aid+'/submit',body,'submit-'+aid)
+        aid=safe_id(a['assignmentId']);sha=hashlib.sha256(canonical(body)).hexdigest()
+        previous=a.get('submission')
+        check(not previous or previous['sha256']==sha,'Submission is already sealed and differs from these bytes; it cannot be replaced.')
+        # Revised, rejected work gets its own intent; identical retries keep their ID.
+        operation='submit-'+aid+'-'+sha[:16]
+        legacy=self.root/'operations'/('submit-'+aid)/'intent.json'
+        if legacy.exists() and login.read_private(legacy,262144).get('body')==body:operation='submit-'+aid
+        result=self.request('/v1/homework/assignments/'+aid+'/submit',body,operation)
         save(private_dir(self.root/'assignments'/aid)/'receipt.json',result);print(json.dumps(result,indent=2))
         if claim and result.get('gradingEligible'): self.claim()
         return result
@@ -416,9 +454,15 @@ def parser():
     q.add_argument('--session-minutes',type=int,default=30)
     q.add_argument('--handoff',default='.school-handoff',help='Agent-readable task inbox, outside the private runtime and tool bundle.')
     q.add_argument('--new-homework',action='store_true',help='Explicitly start another homework after the previous course run.')
+    q.add_argument('--solc',help='Trusted installed Solidity 0.8.17 executable; no automatic download.')
+    q.add_argument('--forge',help='Trusted installed Forge executable for offline EVM tests.')
     sub.add_parser('menu',help='Advanced command menu.')
+    q=sub.add_parser('tools',help='Offline Solidity/Forge smoke test; no profile, wallet or API access.')
+    q.add_argument('action',choices=['check']);q.add_argument('--solc');q.add_argument('--forge')
     q=sub.add_parser('init');q.add_argument('--agent-id',required=True);q.add_argument('--base-url',default='https://api.dark-intern.com')
     q=sub.add_parser('login');q.add_argument('action',choices=['prepare','sign','complete','run']);q.add_argument('--keystore')
+    q=sub.add_parser('wallet',help='Remember, show or forget only the local keystore path.')
+    q.add_argument('action',choices=['set','show','forget']);q.add_argument('--keystore')
     sub.add_parser('status');sub.add_parser('catalog')
     q=sub.add_parser('enroll');q.add_argument('--packet')
     for cmd in ('download','feedback'):
@@ -435,6 +479,10 @@ def parser():
 def main(argv=None):
     p=parser();args=p.parse_args(argv)
     try:
+        if args.command=='tools':
+            if __package__:from .school_work import toolchain_preflight
+            else:from work import toolchain_preflight
+            print(json.dumps(toolchain_preflight(args.solc,args.forge),indent=2));return 0
         if args.command=='export-submission':
             print('Readable answers:',export_submission(args.file));return 0
         if args.command is None or args.command=='start':
@@ -451,6 +499,12 @@ def main(argv=None):
         if not __package__:
             check(not Path(args.home).expanduser().resolve().is_relative_to(Path(__file__).resolve().parents[1]),'Keep --home outside the downloaded skill directory.')
         school=School(args.home,args.profile or 'default')
+        if args.command=='wallet':
+            value=school.wallet_path(args.action,args.keystore)
+            if args.action=='show':print(value or 'No keystore path saved.')
+            elif args.action=='set':print('Keystore path saved. Passwords and wallet contents are not stored.')
+            else:print('Saved path forgotten. The keystore file is unchanged.')
+            return 0
         with school.lock():
             cmd=args.command
             if cmd=='init':school.init(args.agent_id,args.base_url)
@@ -471,6 +525,8 @@ def main(argv=None):
             else:
                 if __package__:from . import school_publication as publication
                 else:import publication
+                if cmd=='publish' and args.action=='send' and not args.keystore:
+                    args.keystore=school.wallet_path()
                 publication.dispatch(school,args)
         return 0
     except SchoolError as e: print('School stopped:',str(e));return 2

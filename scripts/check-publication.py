@@ -13,7 +13,7 @@ import tempfile
 import struct
 
 ROOT = Path(__file__).resolve().parents[1]
-PRIVATE_PARTS = {"secrets", "state", "keystore", "keystores", "credentials", ".ssh", ".aws", ".venv", "node_modules"}
+PRIVATE_PARTS = {"secrets", "state", "keystore", "keystores", "credentials", ".school", ".school-handoff", ".ssh", ".aws", ".venv", "node_modules"}
 
 
 def require(condition, message):

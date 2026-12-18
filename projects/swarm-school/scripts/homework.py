@@ -4,6 +4,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 
 if __package__:
@@ -30,12 +31,57 @@ else:
 REQUIRED_PATHS = {f'Q{q:02}/Exercise.sol' for q in range(1,10)} | {'Q10/report.md'}
 
 
+def validate_metadata(meta):
+    """Offline schema checks; the API still verifies identity and assigned scope."""
+    def valid(ok,message):
+        if not ok:raise ValueError('SUBMISSION.json: '+message)
+    def environment(value):
+        valid(isinstance(value,dict) and set(value)=={'compilerVersion','evmVersion','optimizer'},'use a complete environment object or null when compilation was not run.')
+        valid(isinstance(value['compilerVersion'],str) and re.fullmatch(r'0\.[0-9]+\.[0-9]+(?:\+[A-Za-z0-9.]+)?',value['compilerVersion']), 'compilerVersion must be the actual exact version.')
+        valid(value['evmVersion'] in ('homestead','tangerineWhistle','spuriousDragon','byzantium','constantinople','petersburg','istanbul','berlin','london','paris','shanghai','cancun','prague','osaka'),'evmVersion must name the actual EVM target.')
+        opt=value['optimizer']
+        valid(isinstance(opt,dict) and set(opt)=={'enabled','runs'} and type(opt['enabled']) is bool,'optimizer requires boolean enabled and runs.')
+        valid((opt['runs'] is None and not opt['enabled']) or (type(opt['runs']) is int and 0<=opt['runs']<=2**32-1),'optimizer runs must be a valid count (or null when disabled).')
+    def note(value):
+        valid(isinstance(value,str) and bool(value.strip()) and len(value.encode())<=2000,'include a concise explanation for not_run.')
+    valid(isinstance(meta,dict) and set(meta)=={'templateVersion','packet','student','defaultWarmupEnvironment','warmups','mainnetAudit'},'preserve the supplied template fields exactly; put extra explanation in notes or an answer document.')
+    valid(type(meta['templateVersion']) is int and meta['templateVersion']==1 and type(meta['packet']) is int,'templateVersion must be 1 and packet must be an integer.')
+    student=meta['student']
+    valid(isinstance(student,dict) and set(student)=={'darkAgentTokenId','erc8004AgentId'},'preserve the student identity fields.')
+    valid(all(isinstance(v,str) and re.fullmatch(r'[0-9]{1,78}',v) for v in student.values()),'identity IDs must be decimal strings, not JSON numbers.')
+    default=meta['defaultWarmupEnvironment']
+    if default is not None:environment(default)
+    rows=meta['warmups'];valid(isinstance(rows,list) and len(rows)==9,'include exactly nine warm-up records.')
+    for n,row in enumerate(rows,1):
+        valid(isinstance(row,dict) and set(row)=={'question','artifact','compilationStatus','environmentOverride','compileCommand','compileOutputSha256','notes'},'preserve all warm-up record fields.')
+        valid(type(row['question']) is int and row['question']==n and row['artifact']==f'Q{n:02}/Exercise.sol','warm-up question and artifact must match their position.')
+        valid(row['compilationStatus'] in ('passed','failed','not_run'),'use passed, failed or not_run for compilationStatus.')
+        if row['environmentOverride'] is not None:environment(row['environmentOverride'])
+        if row['compilationStatus']=='not_run':
+            note(row['notes']);valid(row['compileCommand'] is None and row['compileOutputSha256'] is None,'not_run must not claim compile evidence.')
+        else:
+            environment(row['environmentOverride'] or default)
+            note(row['compileCommand'])
+            valid(isinstance(row['compileOutputSha256'],str) and re.fullmatch('[0-9a-f]{64}',row['compileOutputSha256']),'record a SHA-256 of actual compiler output.')
+    audit=meta['mainnetAudit']
+    valid(isinstance(audit,dict) and set(audit)=={'case','reportArtifact','compilationStatus','environments','notes'},'preserve the mainnetAudit fields.')
+    valid(isinstance(audit['case'],str) and audit['reportArtifact']=='Q10/report.md','use the assigned mainnet case and Q10/report.md.')
+    valid(audit['compilationStatus'] in ('passed','failed','not_run'),'mainnet compilationStatus must be passed, failed or not_run.')
+    valid(isinstance(audit['environments'],list) and len(audit['environments'])<=16,'mainnet environments must be a list of at most 16 actual environments.')
+    if audit['compilationStatus']=='not_run':
+        valid(not audit['environments'],'not_run cannot claim historical compiled environments.');note(audit['notes'])
+    else:
+        valid(bool(audit['environments']),'record historical environments actually compiled.')
+        for env in audit['environments']:environment(env)
+
+
 def prepare(assignment, workspace):
     assignment=decode(Path(assignment).read_bytes())
     root=Path(workspace).resolve()
     metadata_file=root/'SUBMISSION.json'
     require(not metadata_file.is_symlink() and metadata_file.is_file() and metadata_file.stat().st_size<=50000,'Invalid metadata file')
     metadata=decode(metadata_file.read_bytes())
+    validate_metadata(metadata)
     artifacts=[]
     # Exact filenames, not a recursive workspace upload. Optional test files must be
     # added explicitly to the generated request after review.
@@ -83,7 +129,9 @@ def main():
         else: save_archive(args.response,args.out,args.expected_sha256)
         print('Private file saved. No network request or code execution was performed.')
         return 0
-    except (OSError,ValueError,TypeError,KeyError):
+    except (OSError,ValueError,TypeError,KeyError) as e:
+        if isinstance(e,ValueError) and str(e).startswith('SUBMISSION.json:'):
+            print(str(e));return 2
         print('Preparation rejected. Check paths, private output-directory permissions, required files and hashes. No file contents printed.')
         return 2
 

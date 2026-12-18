@@ -88,7 +88,7 @@ def inspect(workdir, owner_terminal=False):
            else 'CLI import not ready. Resolve Python, platform, dependency or bundle checks first; no sensitive traceback printed.')
     for tool in ('solc', 'forge'):
         record('optional:' + tool, shutil.which(tool) is not None,
-               tool + (' found on PATH; verify the assigned version/settings separately.' if shutil.which(tool) else ' not on PATH; an explicit installed path may still work. Compiler/testing setup is separate.'), required=False)
+               tool + (' found on PATH; run school tools check to verify compilation and offline EVM execution.' if shutil.which(tool) else ' not on PATH; use school tools check with explicit --solc / --forge paths to installed tools.'), required=False)
     return {'status': 'passed' if not any(r['status'] == 'fail' for r in rows) else 'not_ready',
             'checks': rows, 'networkChecked': False, 'agentFileAccessChecked': False,
             'walletChecked': False, 'limits': 'Environment preflight only. Verify agent-to-owner file visibility separately; no model, key, account or deployment compatibility is certified.'}

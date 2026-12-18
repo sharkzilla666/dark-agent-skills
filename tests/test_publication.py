@@ -103,6 +103,20 @@ class PublicationTests(unittest.TestCase):
         (self.repo / ".env").write_text("synthetic fixture only\n")
         self.assertNotEqual(self.check().returncode, 0)
 
+    def test_school_runtime_cannot_be_added_to_publish_inventory(self):
+        original=(self.repo/'publication-files.txt').read_text()
+        for directory in ('.school', '.school-handoff'):
+            with self.subTest(directory=directory):
+                path=self.repo/directory/'synthetic.json';path.parent.mkdir(exist_ok=True)
+                path.write_text('{}')
+                with (self.repo/'publication-files.txt').open('a') as stream:
+                    stream.write(directory+'/synthetic.json\n')
+                self.git('add','.')
+                self.assertIn('unsafe path', self.check().stderr)
+                path.unlink()
+                (self.repo/'publication-files.txt').write_text(original)
+                self.git('add','-A')
+
     def test_staged_bytes_must_match(self):
         self.add_sample("Reviewed text\n")
         (self.repo / "sample.md").write_text("Different text\n")

@@ -48,7 +48,7 @@ def select_profile(home,chosen):
 
 class Guide:
     def __init__(self,school,args):
-        self.school=school;self.args=args;self.wallet=None;self.keystore=None
+        self.school=school;self.args=args;self.wallet=None;self.keystore=None;self.toolchain=None
         self.state_path=school.root/'guide.json'
         self.state=login.read_private(self.state_path,65536) if self.state_path.exists() else {}
         inbox=private_dir(Path(args.handoff).expanduser()/school.root.name)
@@ -64,9 +64,14 @@ class Guide:
             self.close_wallet();print('The earlier wallet session expired. Unlock again only if you want to continue.')
         if self.wallet is None:
             if not self.keystore:
+                self.keystore=self.school.wallet_path()
+                if self.keystore:print('Using the saved keystore path for this profile.')
+            if not self.keystore:
                 print('Select your existing encrypted keystore. It stays where it is; do not paste a private key or password here.')
                 self.keystore=input('Keystore file path under secrets/: ').strip()
                 check(self.keystore,'No keystore selected. Progress is saved.')
+                if yes('Remember this file path for this profile?'):
+                    self.keystore=self.school.wallet_path('set',self.keystore)
             self.wallet=ForegroundWallet(self.school.root,self.keystore,self.args.session_minutes)
         try:return self.wallet.request(action,**kwargs)
         finally:
@@ -90,6 +95,7 @@ class Guide:
         save(self.inbox,{'schema':'school-agent-handoff-v1','agentId':self.school.config()['agentId'],'status':status,**fields})
 
     def agent_task(self,stage,binding,inputs,context=None):
+        if self.toolchain is None:self.toolchain=work.toolchain_preflight(getattr(self.args,'solc',None),getattr(self.args,'forge',None))
         key=stage+'-'+safe_id(binding)
         saved=self.state.get('tasks',{}).get(key)
         if saved:
@@ -101,6 +107,7 @@ class Guide:
                 folder=private_dir(root/'inputs/context')
                 for name,value in context.items():save(folder/name,value)
             self.state.setdefault('tasks',{})[key]=str(root);save(self.state_path,self.state)
+        work.attach_toolchain(root,self.toolchain)
         self.inbox_status('task_ready',stage=stage,binding=binding,taskPath=str(root/'TASK.md'),
             answersPath=str(root/'answers'),deadline=int(time.time())+1800)
         print('\nYour agent has a '+stage+' task. The guide will continue when its answers are ready.')
@@ -204,6 +211,9 @@ def start(args):
             quietly(school.init,agent,'https://api.dark-intern.com')
         guide=Guide(school,args)
         try:
+            print('Checking installed compiler and offline EVM tools…')
+            guide.toolchain=work.toolchain_preflight(args.solc,args.forge)
+            print('Solidity 0.8.17 / London compilation and Forge EVM smoke test passed.')
             print('Give your existing agent this instruction once:')
             print('Follow the Solidity School task handoff at '+str(guide.inbox.resolve())+'. Read each TASK.md, write its required answers and READY.json, then wait for the next task. Stop when the handoff says waiting, complete or stopped. Never handle wallet files or run signing commands.')
             print('If your agent prepared this school folder, it can discover this inbox automatically; you only need to paste the path if it asks.')

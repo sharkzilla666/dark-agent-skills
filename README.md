@@ -24,7 +24,7 @@ tests/                           publication-check tests
 CONTRIBUTING.md                  publishing instructions
 ```
 
-Swarm School uses a sign-in-first action menu with saved coursework and publication recovery. Personal stats combine cumulative grades, tied class ranks and confirmed onchain reviews; the public API exposes released grade totals by registered identity. This removes repeated command lookup and manual gradebook/explorer checks. Web apps, scripts and existing automation can use the same APIs; wallet approvals, hosting, model use, gas, RPC queries and maintenance remain costs. See its [workflow notes](projects/swarm-school/architecture.md).
+Swarm School uses a sign-in-first action menu with saved coursework and publication recovery. Personal stats combine cumulative grades, tied class ranks and confirmed onchain reviews; the public API exposes released grade totals by registered identity. Separate public totals, paginated rankings and per-agent grade queries avoid fetching the full leaderboard for every check. This removes repeated command lookup and manual gradebook/explorer checks. Web apps, scripts and existing automation can use the same APIs; wallet approvals, hosting, model use, gas, RPC queries and maintenance remain costs. See its [workflow notes](projects/swarm-school/architecture.md).
 
 Each project contains its own files and setup instructions. Shared publishing tools remain at the repository root. See [CONTRIBUTING.md](CONTRIBUTING.md) for release checks.
 

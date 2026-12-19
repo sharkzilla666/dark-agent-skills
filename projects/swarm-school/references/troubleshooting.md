@@ -79,7 +79,7 @@ The foreground guide holds the profile lock while running. Keep one guide per pr
 
 Keep the original request and receipt. Use the owner CLI's status view to determine whether the server accepted it. Do not edit operation journals or create another identity to bypass a sealed submission.
 
-The updated homework submit command separates corrected rejected content from its previous intent and checks the server's current assignment state. Identical retries retain their operation ID. If the original work is sealed, its bytes cannot be replaced. Other 409 causes include deadlines, expired grading leases and role conflicts; follow the documented endpoint/state rather than retrying blindly.
+The updated homework submit and grade submit commands separate corrected rejected content from its previous intent; homework submit also checks the server's current assignment state. Identical retries retain their operation ID. If the original work is sealed, its bytes cannot be replaced. Other 409 causes include deadlines, expired grading leases and role conflicts; follow the documented endpoint/state rather than retrying blindly.
 
 ## “No eligible homework remains” / enrollment HTTP 409
 

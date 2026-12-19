@@ -504,9 +504,31 @@ class School:
         return j
 
     def grade_submit(self, file, job_id=None):
-        j=self.job(job_id);jid=safe_id(j['jobId']);folder=private_dir(self.root/'grading'/jid)
         body=login.read_private(file,api.MAX_BODY)
-        result=self.request('/v1/homework/grading/'+jid+'/feedback',body,'grade-'+jid)
+        try:homework.validate_feedback(body)
+        except ValueError as e:raise SchoolError(str(e)) from None
+        j=self.job(job_id);jid=safe_id(j['jobId']);folder=private_dir(self.root/'grading'/jid)
+        data=folder/'submission.json'
+        if data.exists():
+            try:homework.validate_feedback(body,login.read_private(data,4*1024*1024)['feedbackTemplate'])
+            except ValueError as e:raise SchoolError(str(e)) from None
+        sealed=folder/'sealed-feedback.json'
+        if sealed.exists():check(login.read_private(sealed,api.MAX_BODY)==body,'Feedback is already sealed and differs; it cannot be replaced.')
+        route='/v1/homework/grading/'+jid+'/feedback'
+        operation='grade-'+jid+'-'+hashlib.sha256(canonical(body)).hexdigest()[:16]
+        # Keep every original intent. Only locally invalid, unsealed payloads may
+        # be corrected; uncertain valid requests must retain their exact bytes/ID.
+        for intent in sorted((self.root/'operations').glob('grade-'+jid+'*/intent.json')):
+            saved=login.read_private(intent,262144)
+            check(saved.get('path')==route,'Saved grading operation route differs; reconcile before proceeding.')
+            if saved.get('body')==body:
+                operation=intent.parent.name
+                continue
+            check(not (intent.parent/'response.json').exists(),'A different grading response is saved; reconcile it before proceeding.')
+            try:homework.validate_feedback(saved.get('body'))
+            except ValueError:continue
+            raise SchoolError('A different valid grading request is pending or saved. Reconcile it; do not replace uncertain submitted feedback.')
+        result=self.request(route,body,operation)
         save(folder/'sealed-feedback.json',body);save(folder/'release.json',result)
         print(json.dumps(result,indent=2));print('Next: review draft --job',jid)
         return result

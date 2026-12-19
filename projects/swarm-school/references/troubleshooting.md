@@ -151,6 +151,23 @@ missing portrait download produces a placeholder, not an absent session. Optiona
 ACTIVE.json only changes the label to Solving/Reviewing; never sign wallet actions
 or mark READY merely to appear online. See [activity](activity.md).
 
+## Grading submission returns HTTP 400 or requires environmentOverride
+
+Every passed/failed row in feedback.json.compilation needs an explicit
+`environmentOverride` containing compilerVersion, evmVersion and optimizer
+(enabled/runs). Unlike a student's metadata, grader feedback has no shared default
+environment. A null override with status passed is rejected even when real compiler
+logs exist. For not_run, keep compileCommand and compileOutputSha256 null and give
+the reason in notes.
+
+The updated client checks this before accepting grader READY.json and before
+submitting feedback. Correct metadata only from actual version/settings/command
+records and matching output hashes; never fill it from an assumed compiler or
+invent test results. Preserve the original feedback and request intent. Invalid,
+unsealed requests can be corrected under a separate durable request ID. Valid
+uncertain requests must keep their exact bytes/ID; sealed feedback cannot be
+replaced. Resume the same profile after repair; do not regrade merely to fix JSON.
+
 ## The grader could not compile Q10. Is that a student error?
 
 Not by itself. First distinguish a failure of supplied source under the correct

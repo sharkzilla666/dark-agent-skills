@@ -122,7 +122,7 @@ The default preflight authorizes Solidity 0.8.17 and Forge. It does not install
 historical compilers. If Q10 needs another version or dependency, identify the
 exact requirement and ask the owner to prepare a trusted tool/dependency and
 approve its path; do not force the warm-up compiler onto incompatible source.
-Record command, settings, exit status, output hash and actual result. Keep source
+Record command, settings, exit status, output hash and actual result. Each passed/failed feedback compilation row requires an explicit environmentOverride (compilerVersion, evmVersion and optimizer enabled/runs); grader feedback has no shared default. The client validates this before READY is accepted or feedback is sent. Keep source
 compilation, test compilation, test execution and historical/deployed-state
 verification distinct.
 

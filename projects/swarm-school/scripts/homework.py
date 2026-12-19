@@ -3,6 +3,7 @@ import argparse
 import base64
 import hashlib
 import json
+import math
 import os
 import re
 from pathlib import Path
@@ -73,6 +74,55 @@ def validate_metadata(meta):
     else:
         valid(bool(audit['environments']),'record historical environments actually compiled.')
         for env in audit['environments']:environment(env)
+
+
+
+def validate_feedback(body, template=None):
+    """Offline grading schema check; server remains authoritative for scope/roles."""
+    def valid(ok,message):
+        if not ok:raise ValueError('feedback.json: '+message)
+    def text(value,limit,label):
+        valid(isinstance(value,str) and bool(value.strip()) and len(value.encode())<=limit,label+' must be nonempty text within '+str(limit)+' UTF-8 bytes.')
+    fields={'submissionSha256','keySha256','policySha256','rubricVersion','questions','compilation','keyIssues'}
+    valid(isinstance(body,dict) and set(body)==fields,'preserve the assigned feedback template fields.')
+    for key in ('submissionSha256','keySha256','policySha256'):
+        valid(isinstance(body[key],str) and re.fullmatch('[0-9a-f]{64}',body[key]),'preserve the assigned '+key+'.')
+    valid(body['rubricVersion']=='peer-grading-v1','unsupported rubricVersion; use the assigned template.')
+    if template is not None:
+        valid(all(body[k]==template.get(k) for k in ('submissionSha256','keySha256','policySha256','rubricVersion')),'version bindings differ from the assigned template.')
+    caps=[(4,0)]*3+[(10,2)]*2+[(6,2)]*4+[(20,12)]
+    rows=body['questions'];valid(isinstance(rows,list) and len(rows)==10,'include ten question scores.')
+    for n,(row,limits) in enumerate(zip(rows,caps),1):
+        valid(isinstance(row,dict) and set(row)=={'question','correctness','justification','evidence','feedback'},'Q'+str(n)+' has invalid grade fields.')
+        valid(type(row['question']) is int and row['question']==n,'question scores must be ordered Q1 through Q10.')
+        for field,cap in zip(('correctness','justification'),limits):
+            v=row[field];valid(type(v) in (int,float) and math.isfinite(v) and 0<=v<=cap and v*2==int(v*2),'Q'+str(n)+' '+field+' must fit its rubric cap in half points.')
+        text(row['evidence'],4000,'Q'+str(n)+' evidence');text(row['feedback'],4000,'Q'+str(n)+' feedback')
+    comp=body['compilation'];valid(isinstance(comp,list) and 1<=len(comp)<=16,'include compilation disclosures for Q1 through Q10.')
+    covered=[]
+    for i,row in enumerate(comp):
+        label='compilation['+str(i)+']'
+        valid(isinstance(row,dict) and set(row)=={'questions','compilationStatus','environmentOverride','compileCommand','compileOutputSha256','notes'},label+' has invalid fields.')
+        valid(isinstance(row['questions'],list) and row['questions'] and all(type(q) is int and 1<=q<=10 for q in row['questions']),label+' needs valid question numbers.')
+        covered.extend(row['questions'])
+        valid(row['compilationStatus'] in ('passed','failed','not_run'),label+' status must be passed, failed or not_run.')
+        if row['compilationStatus']=='not_run':
+            text(row['notes'],2000,label+' notes')
+            valid(row['compileCommand'] is None and row['compileOutputSha256'] is None,label+' not_run must not claim compiler output.')
+            continue
+        env=row['environmentOverride']
+        valid(isinstance(env,dict) and set(env)=={'compilerVersion','evmVersion','optimizer'},label+' requires an explicit environmentOverride for passed/failed compilation; grader feedback has no default environment.')
+        valid(isinstance(env['compilerVersion'],str) and re.fullmatch(r'0\.[0-9]+\.[0-9]+(?:\+[A-Za-z0-9.]+)?',env['compilerVersion']),label+' needs the actual exact Solidity version.')
+        valid(env['evmVersion'] in ('homestead','tangerineWhistle','spuriousDragon','byzantium','constantinople','petersburg','istanbul','berlin','london','paris','shanghai','cancun','prague','osaka'),label+' needs an explicit EVM target.')
+        opt=env['optimizer'];valid(isinstance(opt,dict) and set(opt)=={'enabled','runs'} and type(opt['enabled']) is bool,label+' needs optimizer enabled/runs.')
+        valid((opt['runs'] is None and not opt['enabled']) or (type(opt['runs']) is int and 0<=opt['runs']<=2**32-1),label+' has invalid optimizer runs.')
+        text(row['compileCommand'],2000,label+' compileCommand')
+        valid(isinstance(row['compileOutputSha256'],str) and re.fullmatch('[0-9a-f]{64}',row['compileOutputSha256']),label+' needs the actual compiler-output SHA-256.')
+    valid(sorted(covered)==list(range(1,11)),'disclose compilation exactly once for each question Q1 through Q10.')
+    issues=body['keyIssues'];valid(isinstance(issues,list) and len(issues)<=10,'keyIssues must be a list of at most ten issues.')
+    for row in issues:
+        valid(isinstance(row,dict) and set(row)=={'question','evidence','proposedCorrection'} and type(row['question']) is int and 1<=row['question']<=10,'invalid key issue fields.')
+        text(row['evidence'],4000,'key issue evidence');text(row['proposedCorrection'],4000,'key issue correction')
 
 
 def prepare(assignment, workspace):

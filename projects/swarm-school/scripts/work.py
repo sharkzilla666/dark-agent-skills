@@ -13,11 +13,11 @@ import time
 if __package__:
     from .school_cli import check, save, private_dir, text_file
     from .school_login import read_private
-    from .homework_client import validate_metadata
+    from .homework_client import validate_metadata, validate_feedback
 else:
     from school import check, save, private_dir, text_file
     from login import read_private
-    from homework import validate_metadata
+    from homework import validate_metadata, validate_feedback
 
 
 def toolchain_preflight(solc=None, forge=None):
@@ -99,7 +99,7 @@ For Q10, inspect the submitted source, tests, mocks, dependencies, compiler/EVM/
 
 Run checks in a fresh task-local project with a clean environment, ffi=false, fs_permissions=[] and offline mode. Do not execute peer shell/Python/package scripts, install dependencies, use wallets, RPC/network forks, live transactions or exploit-reproduction tests. These workspace rules are not OS isolation. If Q10 requires a different compiler or missing dependency, report the exact requirement and ask the owner to prepare a trusted matching tool/dependency and grant the needed path before using it. Do not substitute a different compiler or search private caches.
 
-Record exact versions/settings, commands, exit codes, output hashes and concise results under answers/; reflect actual checks in the existing feedback fields and public review. Distinguish passed, failed and not_run with its reason. A real compiler error is failed, while missing grader tooling or blocked execution is not_run. Do not invent test results or claim a historical replay from an ordinary local test.
+Record exact versions/settings, commands, exit codes, output hashes and concise results under answers/; reflect actual checks in the existing feedback fields and public review. Distinguish passed, failed and not_run with its reason. Every passed/failed compilation row requires its own explicit environmentOverride object (compilerVersion, evmVersion, optimizer enabled/runs): grader feedback has no default environment. Preserve the assigned template fields. A real compiler error is failed, while missing grader tooling or blocked execution is not_run. Do not invent test results or claim a historical replay from an ordinary local test.
 
 Do not deduct student points merely because the grader lacks a compiler, dependency, execution permission, historical state or time. Deduct for missing student artifacts only when the assignment explicitly required them; identify the missing artifact and applicable rubric item. If supplied code fails under verified correct settings, assess that demonstrated issue under the rubric. Record unverified student claims as unverified, not fabricated. If a scoring decision depends on unavailable verification, report that uncertainty for review rather than inventing a failure or silently awarding verified credit.
 
@@ -201,6 +201,11 @@ def validate_ready(root,stage,binding):
         except ValueError as e:check(False,str(e))
         check(all(row['compilationStatus']!='not_run' for row in meta['warmups']),
               'Guided homework needs actual warm-up compilation evidence. Read TOOLCHAIN.md and complete checks before READY. Explicit source-only submissions remain available through the advanced CLI.')
+    elif stage=='grader':
+        template=root/'inputs/context/feedback-template.json'
+        try:validate_feedback(json.loads((answers/'feedback.json').read_text()),
+                              json.loads(template.read_text()) if template.is_file() else None)
+        except ValueError as e:check(False,str(e))
     elif stage=='reflection':
         if __package__:from .school_learning import validate_lessons
         else:from learning import validate_lessons

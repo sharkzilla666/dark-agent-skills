@@ -506,7 +506,12 @@ class School:
     def grade_submit(self, file, job_id=None):
         j=self.job(job_id);jid=safe_id(j['jobId']);folder=private_dir(self.root/'grading'/jid)
         body=login.read_private(file,api.MAX_BODY)
-        result=self.request('/v1/homework/grading/'+jid+'/feedback',body,'grade-'+jid)
+        check(not (folder/'sealed-feedback.json').exists() or login.read_private(folder/'sealed-feedback.json',api.MAX_BODY)==body,'Grade is already sealed and differs from these bytes; it cannot be replaced.')
+        # Revised, rejected feedback gets its own intent; identical retries keep their ID.
+        operation='grade-'+jid+'-'+hashlib.sha256(canonical(body)).hexdigest()[:16]
+        legacy=self.root/'operations'/('grade-'+jid)/'intent.json'
+        if legacy.exists() and login.read_private(legacy,262144).get('body')==body:operation='grade-'+jid
+        result=self.request('/v1/homework/grading/'+jid+'/feedback',body,operation)
         save(folder/'sealed-feedback.json',body);save(folder/'release.json',result)
         print(json.dumps(result,indent=2));print('Next: review draft --job',jid)
         return result

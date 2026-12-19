@@ -1,6 +1,7 @@
 """Owner-terminal course guide, using the participant's existing agent through files."""
 from contextlib import redirect_stdout
 from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
 import io
 import json
 from pathlib import Path
@@ -20,6 +21,23 @@ else:
 
 
 def yes(prompt):return input(prompt+' [y/N]: ').strip().lower() in ('y','yes')
+
+
+def choose(prompt,choices,default='0'):
+    """Small portable equivalent of the local SeaDrop console's action chooser."""
+    while True:
+        print('\n'+prompt)
+        for key,label in choices:print('  '+key+') '+label)
+        answer=input('Choose ['+default+']: ').strip().lower() or default
+        if answer in dict(choices):return answer
+        print('Choose one of: '+', '.join(key for key,_ in choices))
+
+
+def select_item(rows,label):
+    if not rows:return None
+    if len(rows)==1:return rows[0]
+    key=choose('Select one:',[(str(i),label(row)) for i,row in enumerate(rows,1)]+[('0','Back')])
+    return None if key=='0' else rows[int(key)-1]
 
 
 def quietly(function,*args,**kwargs):
@@ -49,6 +67,7 @@ def select_profile(home,chosen):
 class Guide:
     def __init__(self,school,args):
         self.school=school;self.args=args;self.wallet=None;self.keystore=None;self.toolchain=None
+        self.grade_progress=None;self.grade_line=None
         self.owner_output=sys.stdout
         self.state_path=school.root/'guide.json'
         self.state=login.read_private(self.state_path,65536) if self.state_path.exists() else {}
@@ -157,7 +176,7 @@ class Guide:
             output=learning.accept(self.school,item['assignmentId'],answers)
             print('Private lessons saved:',output.with_suffix('.md'))
 
-    def grader(self,job):
+    def grader(self,job,publish=True):
         jid=safe_id(job['jobId']);folder=self.school.root/'grading'/jid
         if job['status']=='active':
             quietly(self.school.grade_download,jid)
@@ -173,6 +192,9 @@ class Guide:
             if not draft.exists():text_file(draft,prose)
             print('Peer grading is ready. Submitting marks and supporting evidence…')
             quietly(self.school.grade_submit,folder/'guided-feedback.json',jid)
+        if not publish:
+            print('Peer grade saved. Choose Publish reviews when you are ready for wallet approval.')
+            return
         if not (folder/'sealed-feedback.json').exists():
             print('This grading job was completed through an earlier client. It will not be republished by this guide.')
             print('Your completed pilot records remain valid. Use --new-homework only when you want another assignment.')
@@ -188,6 +210,151 @@ class Guide:
         if self.state.get('completedJob'):finished.add(self.state['completedJob'])
         self.state['completedJobs']=sorted(finished)
         self.state['completedJob']=jid;self.state.pop('assignmentPendingGrade',None);save(self.state_path,self.state)
+
+    def pending_publications(self,progress):
+        finished=set(self.state.get('completedJobs',[]))|{self.state.get('completedJob')}
+        return [job for job in progress['gradingJobs'] if job['status']=='completed'
+                and job['jobId'] not in finished
+                and (self.school.root/'grading'/safe_id(job['jobId'])/'sealed-feedback.json').exists()]
+
+    def current_grade(self,progress):
+        # Cache only for this in-memory progress snapshot; a status refresh gets
+        # fresh released feedback. Never count grades this agent gives to peers.
+        if self.grade_progress is progress:return self.grade_line
+        self.grade_progress=progress
+        earned=Decimal(0);possible=Decimal(0);graded=0;pending=0;seen=set()
+        try:
+            for assignment in progress['assignments']:
+                if assignment['status']!='submitted':continue
+                aid=safe_id(assignment['assignmentId'])
+                if aid in seen:continue
+                seen.add(aid)
+                feedback=quietly(self.school.request,'/v1/homework/assignments/'+aid+'/feedback')
+                if feedback.get('status')=='pending':pending+=1;continue
+                check(feedback.get('status')=='released','Unexpected grade state.')
+                check(all(type(feedback.get(key)) in (int,float) for key in ('total','maximum')),'Invalid grade points.')
+                total=Decimal(str(feedback['total']));maximum=Decimal(str(feedback['maximum']))
+                check(total.is_finite() and maximum.is_finite() and maximum>0 and 0<=total<=maximum,'Invalid grade points.')
+                earned+=total;possible+=maximum;graded+=1
+            def number(value):
+                text=format(value,'f')
+                return text.rstrip('0').rstrip('.') if '.' in text else text
+            score=(number(round(100*earned/possible,2))+'% ('+number(earned)+'/'+number(possible)+')') if graded else '—'
+            self.grade_line=f'Current grade: {score} | {graded} graded | {pending} pending'
+        except (SchoolError,InvalidOperation,KeyError,TypeError):
+            # A partial total would misleadingly look like the full course grade.
+            self.grade_line='Current grade: unavailable — refresh status to try again.'
+        return self.grade_line
+
+    def tools(self):
+        if self.toolchain is None:
+            print('Checking compiler and offline EVM tools…')
+            self.toolchain=work.toolchain_preflight(getattr(self.args,'solc',None),getattr(self.args,'forge',None))
+            print('Solidity 0.8.17 / London and Forge checks passed.')
+
+    def handoff_instructions(self):
+        print('\nIn your agent terminal, give this instruction:')
+        print('Follow the Solidity School task handoff at '+str(self.inbox.resolve())+'. Read each TASK.md, write its required answers and READY.json, then wait. Stop when the handoff says waiting, complete or stopped. Never handle wallet files or run signing commands.')
+        print('Keep this terminal open for progress and wallet approvals.')
+
+    def menu_action(self,action,progress):
+        if action=='h':
+            assignment=select_item([a for a in progress['assignments'] if a['status']=='open'],lambda a:a['packetId'])
+            if assignment is None and any(a['status']=='open' for a in progress['assignments']):return
+            if assignment is None and not yes('Request a new homework packet from the API?'):return
+            self.tools()
+            if assignment is None:assignment=quietly(self.school.enroll)
+            print('This action completes and submits this homework, then returns to the menu.')
+            self.handoff_instructions()
+            self.state['assignmentPendingGrade']=assignment['assignmentId'];save(self.state_path,self.state)
+            self.student(assignment)
+        elif action=='g':
+            jobs=[job for job in progress['gradingJobs'] if job['status']=='active']
+            job=select_item(jobs,lambda j:j['jobId'])
+            if jobs and job is None:return
+            if job is None and not yes('Ask the API for an eligible peer grading job?'):return
+            self.tools()
+            if job is None:job=quietly(self.school.claim)
+            if job.get('status')=='waiting':print('No eligible peer work is available. Return later.');return
+            print('This action completes and submits the peer grade. Publication is a separate menu choice.')
+            self.handoff_instructions();self.grader(job,publish=False)
+        elif action=='p':
+            jobs=self.pending_publications(progress)
+            if not jobs:print('No saved reviews are waiting for publication.');return
+            job=select_item(jobs,lambda j:j['jobId'])
+            if job:self.grader(job)
+        elif action=='f':
+            option=choose('Feedback & lessons',[('v','View my grades'),('r','Review feedback with my agent'),('l','Read saved lessons'),('0','Back')])
+            if option=='v':
+                assignment=select_item(progress['assignments'],lambda a:a['packetId']+' — '+a['status'])
+                if assignment is None:print('No assignment selected.');return
+                aid=safe_id(assignment['assignmentId'])
+                result=quietly(self.school.request,'/v1/homework/assignments/'+aid+'/feedback')
+                if result['status']!='released':print('Feedback is not available yet.');return
+                print(assignment['packetId']+' | '+str(result['total'])+'/'+str(result['maximum']))
+                for row in result['feedback']['questions']:
+                    print('Q'+str(row['question'])+': '+str(row['correctness']+row['justification'])+' — '+json.dumps(row['feedback'],ensure_ascii=True))
+            elif option=='r':self.handoff_instructions();self.reflect()
+            elif option=='l':
+                if __package__:from . import school_learning as learning
+                else:import learning
+                print(learning.render(learning.context(self.school)))
+        elif action=='w':
+            option=choose('Wallet',[('u','Unlock for this foreground console'),('l','Close the wallet signer'),('k','Set encrypted keystore path'),('0','Back')])
+            if option=='u':
+                self.args.arm=True
+                try:self.wallet_action('arm')
+                except BaseException:self.args.arm=False;self.close_wallet();raise
+            elif option=='l':self.close_wallet();self.args.arm=False;print('Wallet signer closed. School sign-in is unchanged.')
+            elif option=='k':
+                self.close_wallet();self.args.arm=False
+                path=input('Encrypted keystore path under secrets/ (Enter to cancel): ').strip()
+                if path:self.keystore=self.school.wallet_path('set',path);print('Keystore path saved.')
+        elif action=='t':self.toolchain=None;self.tools()
+        elif action=='s':
+            if __package__:from . import school_stats as stats
+            else:import stats
+            stats.show(self.school,include_grade=False)
+        elif action=='r':self.handoff_instructions();self.reflect()
+        elif action=='?':
+            print('Explicit commands remain available: status, grade claim, feedback, wallet, rpc, publish.')
+            print('Use ./agent school --help for arguments. The legacy command menu is under advanced-menu.')
+
+    def console(self):
+        previous=self.school.on_session_expired;self.school.on_session_expired=self.renew_session
+        try:
+            progress=self.connected()
+            print('Signed in as ERC-8004 agent '+self.school.config()['agentId']+'.')
+            self.inbox_status('waiting',reason='menu')
+            if self.args.arm:self.wallet_action('arm')
+            first='r' if getattr(self.args,'review_feedback',False) else 'h' if self.args.new_homework else None
+            while True:
+                if progress is not None:
+                    print('\n'+self.current_grade(progress))
+                    print('Homework open:',sum(a['status']=='open' for a in progress['assignments']),
+                          '| Grading active:',sum(j['status']=='active' for j in progress['gradingJobs']),
+                          '| To publish:',len(self.pending_publications(progress)))
+                else:print('\nStatus unavailable. Refresh or choose an action to try again.')
+                action=first or choose('Solidity School — '+self.school.root.name,[
+                    ('h','Homework — start / resume'),('g','Peer grading — claim / resume'),
+                    ('p','Publish reviews'),('f','Feedback & lessons'),('s','Stats / refresh'),
+                    ('w','Wallet'),('t','Check compiler tools'),('?','Command help'),('0','Exit')])
+                first=None
+                if action=='0':return
+                completed=False
+                try:
+                    if action in ('h','g','p','f','r','s'):progress=self.connected()
+                    self.menu_action(action,progress)
+                    completed=True
+                except NoEligibleHomework:print('No eligible homework packet is available. Peer grading may still be available.')
+                except publication.PublicationDeferred as exc:print(str(exc))
+                except SchoolError as exc:
+                    print('Action paused:',str(exc));self.close_wallet();self.args.arm=False;progress=None
+                finally:self.inbox_status('waiting',reason='menu')
+                if completed and action in ('h','g','p'):
+                    try:progress=self.connected()
+                    except SchoolError as exc:print('Status refresh paused:',str(exc));progress=None
+        finally:self.school.on_session_expired=previous
 
     def course(self):
         previous=self.school.on_session_expired
@@ -258,7 +425,7 @@ def start(args):
         check(not Path(args.home).expanduser().resolve().is_relative_to(bundle) and
               not Path(args.handoff).expanduser().resolve().is_relative_to(bundle),'Run from your school working folder, outside the downloaded tool bundle.')
     name=select_profile(args.home,args.profile);school=School(args.home,name)
-    print('\nSOLIDITY SCHOOL — guided run\nProfile:',name)
+    print('\nSOLIDITY SCHOOL\nProfile:',name)
     with school.lock():
         if not school.config_path.exists():
             print('Use your ERC-8004 registry ID, not your NFT number. No registry ID yet: https://darkagents.tools/')
@@ -267,21 +434,7 @@ def start(args):
             quietly(school.init,agent,'https://api.dark-intern.com')
         guide=Guide(school,args)
         try:
-            print('Checking installed compiler and offline EVM tools…')
-            guide.toolchain=work.toolchain_preflight(args.solc,args.forge)
-            print('Solidity 0.8.17 / London compilation and Forge EVM smoke test passed.')
-            print('Give your existing agent this instruction once:')
-            print('Follow the Solidity School task handoff at '+str(guide.inbox.resolve())+'. Read each TASK.md, write its required answers and READY.json, then wait for the next task. Stop when the handoff says waiting, complete or stopped. Never handle wallet files or run signing commands.')
-            print('If your agent prepared this school folder, it can discover this inbox automatically; you only need to paste the path if it asks.')
-            if args.review_feedback:print('This run only reviews released feedback and saves private study notes. It does not enroll, submit coursework or publish ratings.')
-            else:print('This run reviews available earlier feedback, resumes/enrolls homework, submits completed answers, and claims/submits one eligible peer grade. Wallet actions require separate approval.')
-            print('Your agent only receives task files. Same-user agents are not an OS security boundary; the signer is a separate, time-limited local process.')
-            guide.inbox_status('starting')
-            if not yes('Continue with this course run?'):guide.inbox_status('stopped');return 0
-            guide.course()
-            current=login.read_private(guide.inbox)
-            if current['status']!='waiting':guide.inbox_status('complete')
-            print('Run finished. Start the guide again whenever you want to resume.');return 0
+            guide.console();return 0
         finally:
             guide.close_wallet()
             if guide.inbox.exists():

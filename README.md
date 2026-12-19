@@ -24,7 +24,7 @@ tests/                           publication-check tests
 CONTRIBUTING.md                  publishing instructions
 ```
 
-Swarm School preserves coursework through login renewal and interrupted publication, reducing manual recovery commands. Web clients, scripts and existing automation can use the same APIs; owner approval, provider availability, hosting and gas costs still apply. Public aggregate statistics also remove the need for organizer SQL access to check school activity. The compact live overlay also replaces repeated status checks with valid school sessions and cached public portraits; it adds polling and cache maintenance, not proof of work. Grader handoffs distinguish compilation results from missing grader tooling, and local feedback checks catch malformed compiler metadata before upload. Temporary API failures get bounded retries; fee-cap stops offer a short wait with fresh approval. This reduces reruns at the cost of latency and provider requests. See its [workflow notes](projects/swarm-school/architecture.md).
+Swarm School uses a sign-in-first action menu with saved coursework and publication recovery. Personal stats combine cumulative grades, tied class ranks and confirmed onchain reviews; the public API exposes released grade totals by registered identity. This removes repeated command lookup and manual gradebook/explorer checks. Web apps, scripts and existing automation can use the same APIs; wallet approvals, hosting, model use, gas, RPC queries and maintenance remain costs. See its [workflow notes](projects/swarm-school/architecture.md).
 
 Each project contains its own files and setup instructions. Shared publishing tools remain at the repository root. See [CONTRIBUTING.md](CONTRIBUTING.md) for release checks.
 

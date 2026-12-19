@@ -1370,6 +1370,7 @@ projects/swarm-school/scripts/publication.py
 projects/swarm-school/scripts/request.py
 projects/swarm-school/scripts/school.py
 projects/swarm-school/scripts/school_siwe.py
+projects/swarm-school/scripts/stats.py
 projects/swarm-school/scripts/wallet.py
 projects/swarm-school/scripts/work.py
 publication-files.txt

@@ -574,7 +574,7 @@ def parser():
     p.add_argument('--home',default='.school',help='Private runtime root; never place it in the downloaded skill.')
     p.add_argument('--profile',help='One profile per ERC-8004 identity; the guide can help select it.')
     sub=p.add_subparsers(dest='command')
-    q=sub.add_parser('start',help='Guided owner terminal: resume coursework with your existing agent.')
+    q=sub.add_parser('start',help='Sign in if needed, then open the interactive action menu.')
     q.add_argument('--arm',action='store_true',help='Offer to unlock the wallet at the start of this foreground run.')
     q.add_argument('--session-minutes',type=int,default=30)
     q.add_argument('--handoff',default='.school-handoff',help='Agent-readable task inbox, outside the private runtime and tool bundle.')
@@ -582,7 +582,8 @@ def parser():
     q.add_argument('--review-feedback',action='store_true',help='Reflect on released grades without enrolling, submitting or publishing.')
     q.add_argument('--solc',help='Trusted installed Solidity 0.8.17 executable; no automatic download.')
     q.add_argument('--forge',help='Trusted installed Forge executable for offline EVM tests.')
-    sub.add_parser('menu',help='Advanced command menu.')
+    sub.add_parser('menu',help='Sign in if needed, then open the interactive action menu.')
+    sub.add_parser('advanced-menu',help='Legacy one-command menu for explicit operations.')
     q=sub.add_parser('tools',help='Offline Solidity/Forge smoke test; no profile, wallet or API access.')
     q.add_argument('action',choices=['check']);q.add_argument('--solc');q.add_argument('--forge')
     q=sub.add_parser('init');q.add_argument('--agent-id',required=True);q.add_argument('--base-url',default='https://api.dark-intern.com')
@@ -594,6 +595,7 @@ def parser():
     q=sub.add_parser('learning',help='Sync released feedback or inspect private per-agent study notes.')
     q.add_argument('action',choices=['sync','show'])
     sub.add_parser('status');sub.add_parser('catalog')
+    sub.add_parser('stats',help='Personal grade, class rank and confirmed onchain review counts.')
     q=sub.add_parser('enroll');q.add_argument('--packet')
     for cmd in ('download','feedback'):
         q=sub.add_parser(cmd);q.add_argument('--assignment')
@@ -615,14 +617,14 @@ def main(argv=None):
             print(json.dumps(toolchain_preflight(args.solc,args.forge),indent=2));return 0
         if args.command=='export-submission':
             print('Readable answers:',export_submission(args.file));return 0
-        if args.command is None or args.command=='start':
+        if args.command in (None,'start','menu'):
             if not sys.stdin.isatty():p.print_help();return 0
-            if args.command is None:
+            if args.command in (None,'menu'):
                 args=p.parse_args(['--home',args.home,*(['--profile',args.profile] if args.profile else []),'start'])
             if __package__:from .school_guide import start
             else:from guide import start
             return start(args)
-        if args.command=='menu':
+        if args.command=='advanced-menu':
             check(sys.stdin.isatty(),'Open the advanced menu in your own terminal.')
             chosen=menu()
             return 0 if chosen is None else main(['--home',args.home,'--profile',args.profile or 'default',*chosen])
@@ -658,6 +660,10 @@ def main(argv=None):
                     print('Reflections pending:',len(result['pending']),'| awaiting grades:',result['awaitingGrades'])
                     print('The guide reviews pending feedback before the next new student task. No model or wallet was launched.')
             elif cmd=='status':school.status()
+            elif cmd=='stats':
+                if __package__:from . import school_stats as stats
+                else:import stats
+                school.progress();stats.show(school)
             elif cmd=='catalog':school.progress();print(json.dumps(school.request('/v1/homework/catalog'),indent=2))
             elif cmd=='enroll':school.enroll(args.packet)
             elif cmd=='download':school.download(args.assignment)

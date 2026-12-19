@@ -182,6 +182,8 @@ def run(module, args):
             raise SessionExpired('School session expired. Sign in again to resume the same work.')
         if code and module is api and getattr(api,'last_http_status',None)==409 and getattr(api,'last_error_code',None)=='no_eligible_homework':
             raise NoEligibleHomework('No eligible homework packet is available for this agent.')
+        if code and module is api and getattr(api,'last_http_status',None) in (429,502,503,504):
+            raise SchoolError('The school API is temporarily unavailable. Saved work and request IDs are retained. Resume the same command later.')
         check(code == 0, 'Step stopped; resolve the message above before continuing.')
     finally: sys.argv = old
 

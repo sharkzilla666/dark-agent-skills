@@ -4,6 +4,8 @@ import json
 import os
 import re
 import stat
+import sys
+import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
@@ -12,6 +14,34 @@ from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_ope
 MAX_BODY = 131072
 last_http_status = None
 last_error_code = None
+
+
+def open_with_retry(opener, request):
+    """Retry only explicit temporary HTTP failures, preserving bytes and request ID."""
+    path=urlsplit(request.full_url).path
+    mutation=re.fullmatch(r'/v1/homework/(?:enroll|grading/claim|assignments/[A-Za-z0-9_-]{1,80}/submit|grading/[A-Za-z0-9_-]{1,80}/feedback)',path)
+    request_id=request.get_header('Idempotency-key','')
+    safe=request.get_method()=='GET' or (request.get_method()=='POST' and mutation
+        and re.fullmatch(r'[A-Za-z0-9_.-]{1,120}',request_id))
+    for attempt in range(3):
+        try:return opener.open(request,timeout=120)
+        except HTTPError as exc:
+            if not safe or exc.code not in (429,502,503,504):raise
+            if attempt==2:
+                print('Temporary API failure persisted after 3 attempts. Saved work is retained; resume the same command later.',file=sys.stderr,flush=True)
+                raise
+            delay=(2,5)[attempt]
+            retry_after=exc.headers.get('Retry-After') if exc.headers else None
+            if retry_after is not None:
+                # Never retry earlier than a server-requested delay. Long or date
+                # values require a later owner resume instead of an unbounded wait.
+                if not re.fullmatch(r'[0-9]{1,3}',retry_after) or int(retry_after)>30:
+                    print('The API requested a longer pause. Resume the same command later; saved work is retained.',file=sys.stderr,flush=True)
+                    raise
+                delay=max(delay,int(retry_after))
+            code=exc.code;exc.close()
+            print(f'API temporarily unavailable (HTTP {code}). Retrying the same request in {delay}s ({attempt+2}/3)…',file=sys.stderr,flush=True)
+            time.sleep(delay)
 
 
 def require(condition, message):
@@ -86,7 +116,7 @@ def main():
         if args.request_id: headers['Idempotency-Key']=args.request_id
         request=Request(base.rstrip('/')+path,data=data,headers=headers,method=args.method)
         opener=build_opener(ProxyHandler({}),NoRedirect())
-        with opener.open(request,timeout=120) as response:
+        with open_with_retry(opener,request) as response:
             body=response.read(4*1024*1024+1)
             require(len(body)<=4*1024*1024,'Response too large')
             result=json.loads(body)

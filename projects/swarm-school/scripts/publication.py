@@ -226,6 +226,16 @@ def fees(raw):
     result=int(Decimal(raw)*10**9);check(result<=100*10**9,'Fee cap above client limit.');return result
 
 
+class FeeCapExceeded(SchoolError):
+    def __init__(self,required,cap):
+        self.required=required;self.cap=cap
+        super().__init__('Current fees exceed the cap; wait or explicitly select --max-fee-gwei.')
+
+
+class PublicationDeferred(SchoolError):
+    pass
+
+
 def preflight(plan,kind,max_fee,tip,approved=None):
     validate_plan(plan);check(kind in plan['bundle']['transactions'],'Step is not in this plan.')
     check(0<=tip<=max_fee<=100*10**9 and max_fee>0,'Invalid fee limits.')
@@ -234,7 +244,8 @@ def preflight(plan,kind,max_fee,tip,approved=None):
     no_duplicate(plan,kind,head);sender=plan['bundle']['sender']
     nonce=int(r.rpc('eth_getTransactionCount',[sender,'latest']),16)
     check(nonce==int(r.rpc('eth_getTransactionCount',[sender,'pending']),16),'Wallet has a pending transaction.')
-    check(int(head['baseFeePerGas'],16)+tip<=max_fee,'Current fees exceed the cap; wait or explicitly select --max-fee-gwei.')
+    required=int(head['baseFeePerGas'],16)+tip
+    if required>max_fee:raise FeeCapExceeded(required,max_fee)
     tx=dict(plan['bundle']['transactions'][kind],type=2,nonce=nonce,gas=GAS[kind],maxFeePerGas=max_fee,maxPriorityFeePerGas=tip,**{'from':sender})
     if approved:check(tx==approved['transaction'] and time.time()<approved['expiresAt'],'Transaction changed or review expired.')
     check(int(r.rpc('eth_getBalance',[sender,'pending']),16)>=GAS[kind]*max_fee,'Insufficient balance for the gas ceiling.')
@@ -313,35 +324,57 @@ def publish_group(plan,folder,unlock,max_fee,tip,alive=lambda:None):
     """One human approval, sequential transactions, bounded receipt polling, no resend."""
     check(sys.stdin.isatty() and sys.stdout.isatty(),'Use the owner interactive terminal for publication.')
     with wallet_lock(folder.parent.parent,plan['bundle']['sender']):
-        approvals=prepare_group(plan,folder,max_fee,tip)
-        if not approvals:
-            print('All publication transactions are already confirmed.');return True
-        print('\nPUBLIC REVIEW\n'+plan['bundle']['reviewText'])
-        print('Supporting evidence:',folder/'public-evidence.json')
-        for a in approvals:
-            tx=a['transaction']
-            print(a['kind'],'| contract:',tx['to'],'| nonce:',tx['nonce'],'| gas limit:',tx['gas'])
-        ceiling=sum(a['transaction']['gas']*a['transaction']['maxFeePerGas'] for a in approvals)
-        print('Wallet:',plan['bundle']['sender'],'| Ethereum mainnet | ETH transferred: 0')
-        print('Maximum total gas cost:',Decimal(ceiling)/10**18,'ETH | transactions:',len(approvals))
-        print('This approves only the displayed review and these exact transactions. Changed terms require another approval.')
-        phrase='PUBLISH '+hashlib.sha256(canonical(approvals)).hexdigest()[:12]
-        check(input('Type '+phrase+' to publish, or press Enter to cancel: ').strip()==phrase,'Publication cancelled.')
-        alive();account=unlock(plan['bundle']['sender'])
-        try:
-            save(folder/'group-approval.json',{'approvedAt':time.time(),'transactions':approvals})
-            for index,approval in enumerate(approvals,1):
-                alive();kind=approval['kind'];journal=folder/(kind+'-transaction.json')
-                print(f'Publishing {index}/{len(approvals)}: {kind}…',flush=True)
-                sign_and_send(plan,approval,account,journal)
-                deadline=time.monotonic()+120
-                while True:
-                    alive()
-                    if status(journal):break
-                    check(time.monotonic()<deadline,'Confirmation is taking longer than expected. Run status; no remaining transaction was sent.')
-                    time.sleep(5)
-            print('Publication complete. All records confirmed.');return True
-        finally:account=None
+        deadline=None
+        while True:
+            alive()
+            try:return publish_group_once(plan,folder,unlock,max_fee,tip,alive)
+            except FeeCapExceeded as exc:
+                # Raised only before signing/broadcasting the blocked transaction.
+                # A new pass reconciles journals and requests a fresh approval.
+                print('Current base fee + tip:',Decimal(exc.required)/10**9,'gwei | your cap:',Decimal(exc.cap)/10**9,'gwei.')
+                print('The blocked transaction was not signed or sent. Your grade and earlier transaction records are saved.')
+                if deadline is None:
+                    choice=input('Type WAIT to check every 15s for up to 5 minutes at this cap, or press Enter to resume later: ').strip()
+                    if choice!='WAIT':raise PublicationDeferred('Publication paused at your fee cap. Run the same guide later; saved transactions will be reconciled.') from None
+                    deadline=time.monotonic()+300
+                remaining=deadline-time.monotonic()
+                if remaining<=0:raise PublicationDeferred('Fees remain above your cap after the wait. Run the same guide later; no fee increase was made.') from None
+                print('Waiting at the unchanged cap. Ctrl-C exits with progress saved.',flush=True)
+                alive();time.sleep(min(15,remaining));alive()
+                if time.monotonic()>=deadline:
+                    raise PublicationDeferred('Fee wait ended. Run the same guide later; no fee increase was made.') from None
+
+
+def publish_group_once(plan,folder,unlock,max_fee,tip,alive):
+    approvals=prepare_group(plan,folder,max_fee,tip)
+    if not approvals:
+        print('All publication transactions are already confirmed.');return True
+    print('\nPUBLIC REVIEW\n'+plan['bundle']['reviewText'])
+    print('Supporting evidence:',folder/'public-evidence.json')
+    for a in approvals:
+        tx=a['transaction']
+        print(a['kind'],'| contract:',tx['to'],'| nonce:',tx['nonce'],'| gas limit:',tx['gas'])
+    ceiling=sum(a['transaction']['gas']*a['transaction']['maxFeePerGas'] for a in approvals)
+    print('Wallet:',plan['bundle']['sender'],'| Ethereum mainnet | ETH transferred: 0')
+    print('Maximum total gas cost:',Decimal(ceiling)/10**18,'ETH | transactions:',len(approvals))
+    print('This approves only the displayed review and these exact transactions. Changed terms require another approval.')
+    phrase='PUBLISH '+hashlib.sha256(canonical(approvals)).hexdigest()[:12]
+    check(input('Type '+phrase+' to publish, or press Enter to cancel: ').strip()==phrase,'Publication cancelled.')
+    alive();account=unlock(plan['bundle']['sender'])
+    try:
+        save(folder/'group-approval.json',{'approvedAt':time.time(),'transactions':approvals})
+        for index,approval in enumerate(approvals,1):
+            alive();kind=approval['kind'];journal=folder/(kind+'-transaction.json')
+            print(f'Publishing {index}/{len(approvals)}: {kind}…',flush=True)
+            sign_and_send(plan,approval,account,journal)
+            deadline=time.monotonic()+120
+            while True:
+                alive()
+                if status(journal):break
+                check(time.monotonic()<deadline,'Confirmation is taking longer than expected. Run status; no remaining transaction was sent.')
+                time.sleep(5)
+        print('Publication complete. All records confirmed.');return True
+    finally:account=None
 
 
 def status(journal):

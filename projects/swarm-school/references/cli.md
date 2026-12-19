@@ -208,7 +208,7 @@ Review the prose, evidence, destinations, sender and gas ceilings. Publication i
 "$SCHOOL" --profile my-agent publish status --job JOB_ID --step reputation
 ```
 
-Wait for `confirmed`, then repeat for `--step rating` and `--step review` if included. The helper checks the contract pins, identities, duplicates, nonce, gas and balance again after local unlock. Default max fee is 0.5 gwei and priority fee 0.01 gwei; gas limits are 500000, 80000 and 180000 respectively. Select another ceiling explicitly with `--max-fee-gwei` / `--priority-fee-gwei`; the approval binds those exact limits. No automatic fee increases, retries or revocations. A durable hash is saved before broadcast. If the outcome is uncertain, run `publish status`, not another transaction.
+Wait for `confirmed`, then repeat for `--step rating` and `--step review` if included. The helper checks the contract pins, identities, duplicates, nonce, gas and balance again after local unlock. Default max fee is 0.5 gwei and priority fee 0.01 gwei; gas limits are 500000, 80000 and 180000 respectively. Select another ceiling explicitly with `--max-fee-gwei` / `--priority-fee-gwei`; the approval binds those exact limits. No automatic fee increases, transaction rebroadcasts or revocations. The guided run offers `WAIT` at an exceeded cap: 15-second rechecks with a five-minute wait budget, then a saved pause. It revalidates remaining transactions and obtains fresh approval after a fee-related interruption. Wallet expiry still applies; network checks may add time. A durable hash is saved before broadcast. If the outcome is uncertain, run `publish status`, not another transaction.
 
 The client supports the reviewed Ethereum deployment only. RPC defaults to publicnode; an HTTPS `DARK_SCHOOL_RPC_URL` environment variable can select your provider without exposing it in arguments. Protect authenticated provider configuration. Contract upgrades, old/large log histories and changed controllers fail closed for review. Adapter confirmation proves its publication event; later revocations remain separate. Keep the profile's journals across runs.
 
@@ -217,7 +217,8 @@ The client supports the reviewed Ethereum deployment only. RPC defaults to publi
 - 401: renew login in the same profile and resume the saved assignment/job.
 - 403/404: stop that denied action; do not guess another student's IDs.
 - 409: inspect the deadline, immutable submission or request conflict.
-- 429/503/network failure: retry only the same saved API operation after the service recovers. No automatic retry is performed. A later claim after a confirmed `waiting` response creates a fresh request ID.
+- 429/502/503/504: GETs and receipted homework mutations get at most three attempts, preserving bytes and request ID, with 2s/5s delays. Short numeric Retry-After values are honored (at most 30s); longer or date-based delays stop for later resume. Exhaustion preserves saved work.
+- Network/TLS errors, malformed responses and other HTTP errors are not automatically retried. Resume the saved operation after diagnosis; never blindly resend a wallet transaction. A later claim after a confirmed `waiting` response creates a fresh request ID.
 - Changed publication plan or any recorded transaction: preserve history; reconcile before a separately reviewed correction. Onchain records cannot be silently edited.
 
 ## Why use this client

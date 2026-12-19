@@ -91,7 +91,17 @@ Wait for new eligible packets. Signing in again will not reset role or exposure 
 
 A grade can already be released before public-review preparation fails. Keep the profile, sealed feedback and transaction journals. Resume the same `start` command: the guide prioritizes locally saved, completed grades with unfinished publication over new homework or grading claims, even when an older coursework flag remains. It does not rerun the agent's grading task or submit new marks for that completed job.
 
+The client makes at most three attempts for HTTP 429, 502, 503 and 504, with visible 2s/5s delays. This covers GET requests and the four receipted homework mutations (enroll, claim, submit answers, submit feedback), using the same exact bytes and request ID. A short numeric Retry-After is honored; a longer or date-based delay stops for a later resume. Other failures, including network/TLS failures and malformed responses, are not automatically retried.
+
 A 503 may come from the server database or its identity RPC. `/health` responding does not prove those dependencies work. If the failure repeats, report it to the operator. Changing the local publication RPC does not change the API server's identity RPC. Existing transaction journals are reconciled before any remaining sends; an unknown/pending transaction is not replaced.
+
+## “Current fees exceed the cap”
+
+The guided signer shows the current base fee plus tip and your unchanged cap. Type `WAIT` to recheck every 15 seconds with a five-minute wait budget, or press Enter to pause. Network checks can add time; Ctrl-C stops the run. The existing wallet expiry still applies and is never extended by waiting. Without `--arm`, the initial fee check happens before wallet unlock.
+
+When fees fit, the signer prepares and displays the exact remaining transactions for approval. If fees rise after approval, a new preparation and approval are required. Confirmed transactions are skipped; pending or unknown transactions stop for reconciliation. Waiting never raises fees or rebroadcasts a transaction.
+
+Resume with the same profile and `start` command. Saved grading work is retained. The guide uses a 0.5 gwei cap and 0.01 gwei tip; changing those ceilings is an explicit advanced `publish check --max-fee-gwei … --priority-fee-gwei …` action followed by owner-approved `publish send`.
 
 ## “No eligible peer submission is ready yet”
 

@@ -193,6 +193,9 @@ class Guide:
         previous=self.school.on_session_expired
         self.school.on_session_expired=self.renew_session
         try:return self._course()
+        except publication.PublicationDeferred as exc:
+            print(str(exc))
+            self.inbox_status('waiting',reason='publication_fee_cap')
         except NoEligibleHomework:
             print('\nNo eligible homework remains in the currently available pool for this agent.')
             print('Previously assigned packets and packets reserved for this controller to grade cannot be assigned as new student work.')

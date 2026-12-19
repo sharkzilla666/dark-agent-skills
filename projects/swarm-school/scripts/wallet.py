@@ -83,8 +83,12 @@ class ForegroundWallet:
             result=json.loads(line)
             if result.get('error')=='terminal_unavailable':
                 print('The signer could not open the owner terminal (OS error '+str(result.get('errno'))+'). Start the guide directly in your terminal.')
+            if result.get('error')=='publication_deferred':
+                raise publication.PublicationDeferred('Publication paused at your fee cap. Run the same guide later; completed transactions will not be repeated.')
             check(result.get('ok') is True,'Wallet action stopped. See the owner-terminal message above; no automatic retry.')
             return result
+        except SchoolError:
+            self.close();raise
         except (OSError,ValueError):
             self.close();raise SchoolError('Wallet session stopped. Resume saved work; reconcile any recorded transaction before sending again.') from None
 
@@ -163,8 +167,11 @@ def worker(args):
                     handle(session,root,message)
                     protocol_out.write('{"ok":true}\n');protocol_out.flush()
             except (Exception,KeyboardInterrupt) as exc:
-                print('Wallet session stopped:',str(exc) if isinstance(exc,SchoolError) else 'Check inputs, permissions and saved transaction status. Details withheld.')
-                protocol_out.write('{"ok":false}\n');protocol_out.flush()
+                label='Publication paused:' if isinstance(exc,publication.PublicationDeferred) else 'Wallet session stopped:'
+                print(label,str(exc) if isinstance(exc,SchoolError) else 'Check inputs, permissions and saved transaction status. Details withheld.')
+                result={'ok':False}
+                if isinstance(exc,publication.PublicationDeferred):result['error']='publication_deferred'
+                protocol_out.write(json.dumps(result)+'\n');protocol_out.flush()
             finally:
                 signal.setitimer(signal.ITIMER_REAL,0)
                 if session:session.close()

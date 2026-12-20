@@ -1389,10 +1389,14 @@ projects/swarm-school/scripts/guide.py
 projects/swarm-school/scripts/homework.py
 projects/swarm-school/scripts/lab_assurance.py
 projects/swarm-school/scripts/lab_creator.py
+projects/swarm-school/scripts/lab_delivery.py
+projects/swarm-school/scripts/lab_documents.py
 projects/swarm-school/scripts/lab_evidence.py
 projects/swarm-school/scripts/lab_handoff.py
+projects/swarm-school/scripts/lab_menu.py
 projects/swarm-school/scripts/lab_publication.py
 projects/swarm-school/scripts/lab_reports.py
+projects/swarm-school/scripts/lab_review.py
 projects/swarm-school/scripts/lab_toolchain.py
 projects/swarm-school/scripts/labs.py
 projects/swarm-school/scripts/learning.py

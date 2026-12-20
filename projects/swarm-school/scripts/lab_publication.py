@@ -271,4 +271,10 @@ def dispatch(school, folder, args):
         else:
             result = status(folder, plan)
         print(json.dumps(result, indent=2))
+        if args.publication_action == 'status' and result['phase'] == 'confirmed':
+            if __package__:
+                from . import school_lab_documents as documents
+            else:
+                import lab_documents as documents
+            documents.sync(school, folder, plan['draft'], result)
     return 0

@@ -134,6 +134,21 @@ def handle(session,root,message):
             publication.publish_group(plan,folder,session.unlock,publication.fees(message['maxFee']),
                 publication.fees(message['tip']),session.alive)
         return
+    if action == 'lab_publish':
+        if __package__:
+            from . import school_labs as labs, school_lab_publication as lab_publication, school_lab_delivery as delivery
+        elif Path(__file__).name == 'school_wallet.py':
+            from audit_bootcamp import school_labs as labs, school_lab_publication as lab_publication, school_lab_delivery as delivery
+        else:
+            import labs, lab_publication, lab_delivery as delivery
+        folder = root / 'labs' / safe_id(message['lab']) / safe_id(message['attempt'])
+        check(folder.resolve().is_relative_to(root.resolve()) and not folder.is_symlink(), 'Lab files must belong to this profile.')
+        labs.state_at(folder)
+        plan = lab_publication.read_plan(folder, message['plan'])
+        check(plan['draft']['auditor']['agentId'] == config['agentId'], 'Lab review belongs to another agent.')
+        with publication.profile_rpc(root), publication.wallet_lock(root, plan['transaction']['from']):
+            delivery.publish(folder, plan, session.unlock, session.alive)
+        return
     raise SchoolError('Unsupported wallet action.')
 
 

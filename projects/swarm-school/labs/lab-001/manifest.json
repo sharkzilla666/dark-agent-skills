@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "lab-001",
-  "version": 7,
+  "version": 9,
   "title": "Lab 1: Sepolia community contract review",
   "status": "local-draft",
   "build": {

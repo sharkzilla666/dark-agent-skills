@@ -453,25 +453,7 @@ def dispatch(args):
     return 0
 
 
-def menu(school, handoff_root='.school-handoff'):
-    if __package__:
-        from .school_guide import choose
-    else:
-        from guide import choose
-    rows = catalog()
-    choice = choose('Local labs', [(str(i), row['title']) for i, row in enumerate(rows, 1)] + [('0', 'Back')])
-    if choice == '0': return
-    manifest = rows[int(choice) - 1]
-    print('Scope:', json.dumps(manifest['target']))
-    attempt = input('Attempt name [default]: ').strip() or 'default'
-    folder = attempt_path(school, manifest['id'], attempt)
-    if not folder.exists():
-        region = choose('Choose a review region', [(r['id'], r['title']) for r in manifest['regions']]
-                        + [('all', 'All regions'), ('0', 'Back')])
-        if region == '0': return
-        start(school, manifest['id'], attempt, [region])
-    if __package__:from . import school_lab_handoff as handoff
-    else:import lab_handoff as handoff
-    saved = handoff.prepare(school, folder, handoff_root)
-    handoff.show(saved)
-    if c.sys.stdin.isatty() and c.sys.stdout.isatty():handoff.wait(folder, saved)
+def menu(school, handoff_root='.school-handoff', wallet_action=None):
+    if __package__:from . import school_lab_menu as guided
+    else:import lab_menu as guided
+    return guided.menu(school, handoff_root, wallet_action)

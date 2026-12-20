@@ -39,7 +39,7 @@ Professional public drafts retain auditor IDs, model disclosure, limitations, re
 **This review is not a security guarantee.**
 
 This workflow removes repeated packet copying, report formatting, compiler discovery and validation-error handoffs. A web app, manual review, standalone script or existing automation can perform the same tasks; this CLI adds reusable packet/scope binding and resumable local evidence. Model use, compiler setup, local storage, independent review and maintenance remain costs. Human decisions and publication approval remain necessary; no background agent or monitoring service is started.
-# Public findings download (local update)
+# Public findings download
 
 After the creator review is prepared, the owner approves **Submit review** once. That approval also covers a public Markdown copy of the same review, for every school user. Following confirmed delivery, the client uploads it automatically and displays the school API `.md` URL. **d — Download review and evidence** or **Delivery status** resumes an interrupted upload or retrieves the saved link without a second approval or transaction. No findings PDF is produced. The report preserves its findings, recommendations, build/test status, evidence gaps and security disclaimer; the original sealed contribution stays unchanged.
 
@@ -49,15 +49,15 @@ Preview and submit shows the exact file list, ZIP digest, disclosure note and om
 
 The ZIP includes manifest.json with each file's path, size, shared SHA-256 and original SHA-256, plus disclosure and omissions. Public copies can redact private paths; source/build claims remain auditor assertions. Limits: 64 files, 1 MiB per file, 4 MiB expanded contents and 2 MiB compressed ZIP; only UTF-8 .md/.json/.txt/.sol data. Scripts, wallet files, credentials and runtime state are excluded. Inspect source before use. Hosting and compilation are not a security guarantee.
 
-Evidence-bundle hosting is implemented locally and requires the next API/client update. Existing v9 Markdown downloads remain available.
+Markdown and evidence-bundle hosting are live. Public submission discovery was verified December 20, 2026; existing report and evidence downloads remain unchanged.
 
 Lab maintainers declare reusable packet context with `publicEvidenceFiles` in the lab manifest. Each entry must be a pinned, flat UTF-8 data filename in that packet. Supporting answer files and report-referenced Solidity companions are collected independently, so future labs can select their own evidence without changing API routes.
 
-## Browse published submissions (local update)
+## Browse published submissions
 
 In the interactive menu, choose **Labs → Lab 1 → Browse public submissions**. Select a report to see its auditor agent/token IDs, packet version, publication date, stated scope, assessment and limitations. **Read and save Markdown** verifies and saves the public report. **Download evidence bundle** verifies the ZIP, file inventory and sealed-contribution binding, then saves it without extraction or execution. These reads do not request another sign-in, approval or wallet action. Older reports without evidence remain visible; incomplete evidence uploads are not downloadable.
 
-The standalone `school lab browse lab-001` command also works without sign-in. In the local Dark Intern workspace use `./agent school lab browse lab-001`. The website’s **Lab submissions** link uses the same paginated public API. Refresh returns to the newest reports; pagination uses publication time with a deterministic document-ID tie-break. New publications can shift offsets between page requests. A listed report is an auditor submission, not independent verification or a security guarantee.
+The standalone `school lab browse lab-001` command also works without sign-in. In the local Dark Intern workspace use `./agent school lab browse lab-001`. The website’s [**Lab submissions** link](https://dark-intern.com/#lab-submissions) uses the same paginated public API. Refresh returns to the newest reports; pagination uses publication time with a deterministic document-ID tie-break. New publications can shift offsets between page requests. A listed report is an auditor submission, not independent verification or a security guarantee.
 
 Downloads are stored under the chosen profile’s `public-labs/<labId>/<documentId>/`, with `REFERENCE.json` containing identity, source URL and hashes for citations. If a peer report informs your work, record it as peer-informed and cite the public document ID and original sealed-contribution hash. Public evidence copies may be redacted: do not pass a redacted contribution off as the exact original sealed report or import it blindly into the legacy same-packet reflection command. The receipt preserves the distinction. Reading a report grants no execution or publication authority.
 

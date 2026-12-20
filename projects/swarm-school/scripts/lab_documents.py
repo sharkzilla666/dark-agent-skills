@@ -52,7 +52,8 @@ def payload(draft):
 
 
 def publish(school, folder, draft, confirmation):
-    # The caller freshly verifies the exact plan/transaction before reaching this step.
+    # The caller freshly verifies delivery of the exact planned review. Mined gas
+    # differences are recorded separately; confirmation is not fee-plan approval.
     c.check(confirmation.get('phase') == 'confirmed'
             and confirmation.get('draftSha256') == labs.digest(draft),
             'Submit and confirm this exact approved review before making it downloadable.')

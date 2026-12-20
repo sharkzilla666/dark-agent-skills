@@ -127,6 +127,7 @@ def show_delivery(folder, plan, school=None):
     result = publication.status(folder, plan)
     print('Delivery:', result['phase'])
     if result.get('transactionHash'): print('Transaction: https://etherscan.io/tx/' + result['transactionHash'])
+    publication.show_fee_comparison(result)
     if result['phase'] == 'confirmed':
         print('Creator REVIEW confirmed onchain. AdapterScan indexing is not verified.')
         if school is not None: documents.sync(school, folder, plan['draft'], result)

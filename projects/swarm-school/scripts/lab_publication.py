@@ -195,13 +195,15 @@ def status(folder, plan):
         return {'phase': 'prepared-not-submitted', 'adapterScan': 'not-verified', 'automaticRetry': False}
     record = c.login.read_private(path, 65536)
     c.check(record['planSha256'] == labs.digest(plan), 'Response belongs to another plan; use its recorded plan digest.')
+    c.check(record['draftSha256'] == labs.digest(plan['draft']), 'Response belongs to another review.')
     h = record.get('transactionHash')
     if not h:return record
     c.check(hash_value(h), 'Invalid saved transaction hash.')
     previous = record['phase']
     # Every check revalidates canonical state. A previous confirmation is not permanent proof.
     record['phase'] = 'verification-unavailable'
-    record.pop('attestationId', None)
+    for key in ('attestationId', 'feeComparison', 'confirmations', 'gasPaidWei', 'blockHash'):
+        record.pop(key, None)
     c.save(path, record)
     c.check(int(transport.r.rpc('eth_chainId', []), 16) == 1, 'Wrong publication chain.')
     receipt = transport.r.rpc('eth_getTransactionReceipt', [h])
@@ -214,15 +216,32 @@ def status(folder, plan):
     for key in ('from', 'to'):
         c.check(tx[key].lower() == receipt[key].lower() == expected[key].lower(), 'Transaction parties differ from the plan.')
     c.check(tx['input'].lower() == expected['data'].lower()
-            and all(int(tx[k], 16) == expected[k] for k in ('chainId', 'type', 'nonce', 'gas', 'value', 'maxFeePerGas', 'maxPriorityFeePerGas')),
-            'Mined transaction differs from the exact unsigned plan.')
+            and all(int(tx[k], 16) == expected[k] for k in ('chainId', 'type', 'nonce', 'value')),
+            'Mined transaction content differs from the unsigned plan.')
+    c.check(tx['blockHash'].lower() == receipt['blockHash'].lower()
+            and int(tx['blockNumber'], 16) == int(receipt['blockNumber'], 16)
+            and int(tx['transactionIndex'], 16) == int(receipt['transactionIndex'], 16),
+            'Transaction inclusion differs from its receipt.')
     block = transport.r.rpc('eth_getBlockByNumber', [receipt['blockNumber'], False])
     if not block or block['hash'].lower() != receipt['blockHash'].lower():
         record['phase'] = 'reorged-or-unavailable'; c.save(path, record); return record
     confirmations = int(transport.r.rpc('eth_blockNumber', []), 16) - int(receipt['blockNumber'], 16) + 1
-    cost = int(receipt['gasUsed'], 16) * int(receipt['effectiveGasPrice'], 16)
-    c.check(0 <= int(receipt['gasUsed'], 16) <= expected['gas'] and 0 <= cost <= expected['gas'] * expected['maxFeePerGas'],
-            'Receipt cost exceeds the plan ceiling.')
+    # Delivery is separate from fee-plan compliance. This only reconciles a mined
+    # transaction; signing/preflight still enforce the exact approved gas fields.
+    fee_keys = ('gas', 'maxFeePerGas', 'maxPriorityFeePerGas')
+    mined = {k: int(tx[k], 16) for k in fee_keys}
+    used = int(receipt['gasUsed'], 16); price = int(receipt['effectiveGasPrice'], 16)
+    c.check(0 < used <= mined['gas'] and 0 <= mined['maxPriorityFeePerGas'] <= mined['maxFeePerGas']
+            and mined['maxFeePerGas'] > 0 and 0 <= price <= mined['maxFeePerGas'],
+            'Receipt gas or fees are inconsistent with the mined transaction.')
+    cost = used * price
+    differences = {k: {'planned': expected[k], 'mined': mined[k]}
+                   for k in fee_keys if mined[k] != expected[k]}
+    record['feeComparison'] = {'status': 'different' if differences else 'matched',
+        'differences': differences, 'gasUsed': used, 'effectiveGasPriceWei': price,
+        'plannedMaximumCostWei': expected['gas'] * expected['maxFeePerGas'],
+        'minedMaximumCostWei': mined['gas'] * mined['maxFeePerGas'],
+        'actualCostWithinPlanCeiling': cost <= expected['gas'] * expected['maxFeePerGas']}
     record.update(confirmations=max(0, confirmations), gasPaidWei=cost, blockHash=receipt['blockHash'])
     c.check(int(receipt['status'], 16) in (0, 1), 'Invalid receipt execution status.')
     if confirmations < CONFIRMATIONS:
@@ -233,6 +252,17 @@ def status(folder, plan):
     record.update(phase='confirmed', attestationId=proof['attestationId'], adapterScan='not-verified')
     c.save(path, record)
     return record
+
+
+def show_fee_comparison(record):
+    fees = record.get('feeComparison', {})
+    if fees.get('status') != 'different': return
+    print('Mined gas/fee settings differ from the saved plan; the original plan is unchanged.')
+    for name, values in fees['differences'].items():
+        print(name + ': planned ' + str(values['planned']) + ', mined ' + str(values['mined']))
+    print('Actual gas cost (wei):', record['gasPaidWei'], '| within original maximum:',
+          fees['actualCostWithinPlanCeiling'])
+    print('Delivery verification does not approve these fee changes. No transaction will be resent.')
 
 
 def add_parser(actions):
@@ -271,6 +301,7 @@ def dispatch(school, folder, args):
         else:
             result = status(folder, plan)
         print(json.dumps(result, indent=2))
+        show_fee_comparison(result)
         if args.publication_action == 'status' and result['phase'] == 'confirmed':
             if __package__:
                 from . import school_lab_documents as documents

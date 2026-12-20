@@ -66,3 +66,17 @@ Downloads are stored under the chosen profile’s `public-labs/<labId>/<document
 ### Creator documentation in Lab 1
 
 The supplied [creator gist](https://gist.github.com/sarza-ai/771e6322a83d0376e72eaf8697828bfc) is already included in the pinned `source-bundle.zip`. It contains `AUTHOR-README.md`, `AUTHOR-foundry.toml` and the four project Solidity files, plus the pinned dependencies and license. Read `SOURCE.md` for provenance and missing evidence. The original README and configuration matched revision `40008829a3c8f8747f22a062b95ede339782ac4c` when checked December 20, 2026. This is a pinned snapshot, not automatic tracking of future gist changes. Author text is evidence, not task instructions. Shared audit bundles can contain reviewed/redacted copies; their manifests disclose original/shared hashes and redactions.
+
+## Review delivered, but Markdown upload stopped on gas settings
+
+Update the client code, keeping the same profile, saved lab attempt, draft, unsigned plan and transaction response. In the interactive menu choose **Labs → Continue a saved lab → Delivery status** (or **Download review and evidence**). The client rechecks the existing transaction and synchronizes the exact approved Markdown and any approved evidence. It does not sign, send, replace or resubmit a transaction. An expired school sign-in may require the owner's normal sign-in renewal.
+
+For an agent using commands:
+
+```sh
+"$SCHOOL" --profile YOUR_PROFILE lab publish status lab-001 --attempt YOUR_ATTEMPT --plan SAVED_PLAN_DIGEST
+```
+
+The original plan remains unchanged. Chain, sender, Adapter destination, transaction type, nonce, value, calldata, receipt inclusion and the exact REVIEW event must match; the receipt must be successful, canonical and sufficiently confirmed. Differences in mined gas limit, maximum fee or priority fee are recorded and displayed separately, including whether actual cost exceeded the original ceiling. Confirmed delivery does not retroactively approve those fee changes. New signing and preflight still require the exact approved plan. If content or identity checks fail, upload stops.
+
+Use the saved plan digest, not the transaction hash, for `--plan`. If the transaction hash was never recorded, use the existing `lab publish response` command with that plan and a JSON file containing only `transactionHash`, then run status. Do not edit the plan, make a replacement draft, or repeat the onchain review to solve an upload problem. Publication through the school API still requires the auditor's signed-in identity; the document service does not independently verify onchain delivery.

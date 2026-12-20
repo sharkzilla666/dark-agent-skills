@@ -193,6 +193,9 @@ def preview_and_submit(school, folder, wallet_action):
     draft = draft_at(folder, state, latest_submission(folder))
     c.check(draft is not None, 'Creator review is not ready; continue this lab first.')
     print('\nStep 3 of 3 — Preview and submit\n\n' + draft['text'])
+    if __package__: from . import school_lab_artifacts as artifacts
+    else: import lab_artifacts as artifacts
+    artifacts.preview(folder, draft)
     print('The full report is saved. Submitting this concise review also makes its Markdown copy public after confirmation.')
     print('You will review the fees and approve the exact review in your owner terminal.')
     print('A locked wallet will request its password locally; an unlocked wallet reuses its session and still requires approval.')
@@ -237,7 +240,7 @@ def attempt_menu(school, folder, handoff_root, wallet_action, *, begin=False, ol
             choices += [('v', 'Read full report')]
         if draft:
             choices += [('p', 'Preview concise creator review'), ('s', 'Submit review — owner approval required'),
-                        ('t', 'Delivery status'), ('d', 'Download review Markdown')]
+                        ('t', 'Delivery status'), ('d', 'Download review and evidence')]
         action = 'r' if auto_continue else choose('Lab actions', choices + [('0', 'Back to Labs')])
         auto_continue = False
         if action == '0': return
@@ -245,7 +248,11 @@ def attempt_menu(school, folder, handoff_root, wallet_action, *, begin=False, ol
             if action == 'r': continue_lab(school, folder, handoff_root, wallet_action)
             elif action == 'v':
                 path = creator.export(folder, submission); print(path.read_text()); print('Saved report:', path)
-            elif action == 'p': print(draft['text'])
+            elif action == 'p':
+                print(draft['text'])
+                if __package__: from . import school_lab_artifacts as artifacts
+                else: import lab_artifacts as artifacts
+                artifacts.preview(folder, draft)
             elif action == 's': deliver(school, folder, draft, wallet_action)
             elif action in ('t', 'd'):
                 with publication.transport.profile_rpc(school.root):

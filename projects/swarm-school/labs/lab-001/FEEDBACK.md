@@ -29,3 +29,7 @@ Show the exact public text and recipient to the owner. Any wallet transaction re
 Packet version 7 applies the TESTBENCHES.md build policy to original code and every suggested modification: prefer local execution, then the auditor's own hosted build capability. If neither can run, record not-run with capability-check evidence and a reason. Preserve failed results and creator choice; do not claim a proposal is build-verified without passing compiler output. Earlier packets retain their original policy.
 
 Professional report v4 ends with a copy-ready handoff for the creator's own agent. The section carries existing conclusions and next steps, not additional findings. The creator chooses whether to adapt proposed changes after reviewing their actual compilation/test results. Existing sealed drafts are preserved.
+
+## Supporting evidence disclosure
+
+The same owner approval covers the previewed concise review and exact evidence bundle. Include the full report, available build/source evidence and any supplied marked Solidity companions. Review public copies, disclose redactions and list omissions; never export wallet/session files or runtime directories. A missing or unrun check stays missing or not-run. The bundle manifest records original and shared hashes. See PUBLICATION.md for upload, size and recovery rules. This review is not a security guarantee.

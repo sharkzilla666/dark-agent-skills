@@ -6,10 +6,10 @@ from decimal import Decimal
 from eth_utils import to_checksum_address
 
 if __package__:
-    from . import school_cli as c, school_labs as labs, school_lab_publication as publication
+    from . import school_cli as c, school_labs as labs, school_lab_publication as publication, school_lab_artifacts as artifacts
 else:
     import school as c
-    import labs, lab_publication as publication
+    import labs, lab_publication as publication, lab_artifacts as artifacts
 
 
 def publish(folder, plan, unlock, alive=lambda: None):
@@ -32,7 +32,8 @@ def publish(folder, plan, unlock, alive=lambda: None):
     print('Maximum gas cost:', Decimal(tx['gas'] * tx['maxFeePerGas']) / 10**18, 'ETH')
     print('This sends one Adapter REVIEW. The exact report and transaction are bound to this plan.')
     print('Approving this review also makes the same text publicly downloadable as Markdown through the school API after confirmation.')
-    print('Public identity/hash metadata is included. Evidence files and Solidity companions remain local.')
+    if plan['draft'].get('evidenceBundle'): artifacts.preview(folder, plan['draft'])
+    else: print('This older draft does not include a public evidence bundle.')
     phrase = 'PUBLISH LAB ' + labs.digest(plan)[:12]
     c.check(input('Type ' + phrase + ' to approve, or Enter to cancel: ').strip() == phrase,
             'Lab publication cancelled. Report saved; nothing signed or sent.')
@@ -41,6 +42,7 @@ def publish(folder, plan, unlock, alive=lambda: None):
     try:
         c.check(account.address.lower() == tx['from'].lower(), 'Wallet differs from the review author.')
         alive(); publication.preflight(plan)
+        artifacts.load(folder, plan['draft'])
         signing = dict(tx); signing.pop('from'); signing['to'] = to_checksum_address(signing['to'])
         signed = account.sign_transaction(signing)
         transaction_hash = '0x' + bytes(signed.hash).hex()

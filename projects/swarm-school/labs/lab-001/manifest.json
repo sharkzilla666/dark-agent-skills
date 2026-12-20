@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "lab-001",
-  "version": 9,
+  "version": 10,
   "title": "Lab 1: Sepolia community contract review",
   "status": "local-draft",
   "build": {
@@ -132,5 +132,21 @@
     "original": "prefer-local-then-hosted",
     "proposedFixes": "prefer-local-then-hosted",
     "soljsonSha256": "72ef580a6ec5943130028e5294313f24e9435520acc89f8c9dbfd0139d9ae146"
-  }
+  },
+  "publicEvidenceFiles": [
+    "compiler-input.json",
+    "compiler-output.json",
+    "source-provenance.json",
+    "runtime-comparison.json",
+    "runtime-reference.json",
+    "etherscan-source.json",
+    "compilation.json",
+    "SOURCE.md",
+    "TESTBENCHES.md",
+    "InvariantReference.t.sol",
+    "reference-compiler-input.json",
+    "reference-compiler-output.json",
+    "GmIntake.abi.json",
+    "MembershipPlan.abi.json"
+  ]
 }

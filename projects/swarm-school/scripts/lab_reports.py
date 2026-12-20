@@ -230,7 +230,7 @@ def render(report, contribution):
     return text
 
 
-def draft(folder, sha, report, source_dir=None):
+def draft(folder, sha, report, source_dir=None, evidence_bundle=None):
     value, manifest = submission(folder, sha)
     if isinstance(report, dict) and report.get('schema') in LEGACY_SCHEMAS:
         report = dict(report, schema=SCHEMA)  # New drafts add the handoff; historical bytes remain valid.
@@ -245,12 +245,18 @@ def draft(folder, sha, report, source_dir=None):
     c.check(sum(len(t.encode()) for t in companions.values()) <= 65536, 'Combined companions exceed 64 KiB.')
     validate_companions(report, companions)
     text = render(report, value)
+    if evidence_bundle is not None:
+        if __package__: from . import school_lab_artifacts as artifacts
+        else: import lab_artifacts as artifacts
+        text += artifacts.footer(evidence_bundle)
+        c.check(len(text.encode()) <= MAX_REVIEW_BYTES - 400, 'Shorten the review to leave 400 bytes for its onchain publication footer.')
     result = {'schema': report['schema'], 'kind': 'author-audit-summary', 'report': report, 'contribution': value,
               'manifest': manifest, 'recipient': manifest['auditRecipient'], 'auditor': report['auditor'],
               'companions': companions,
               'labId': manifest['id'], 'submissionSha256': sha, 'text': text,
               'textSha256': hashlib.sha256(text.encode()).hexdigest(),
               'publicationStatus': 'draft-not-approved', 'publicationEnabled': False, 'numericRating': None}
+    if evidence_bundle is not None: result['evidenceBundle'] = evidence_bundle
     c.check(len(c.canonical(result)) <= 196608, 'Public draft and companions exceed the bounded export size.')
     path = labs.seal(folder, 'feedback-drafts', result)
     readable = path.with_suffix('.md')
@@ -290,6 +296,11 @@ def validate_draft(value):
     validate(value['report'], value['contribution'], value['manifest'])
     validate_companions(value['report'], value['companions'])
     expected = render(value['report'], value['contribution'])
+    if 'evidenceBundle' in value:
+        if __package__: from . import school_lab_artifacts as artifacts
+        else: import lab_artifacts as artifacts
+        expected += artifacts.footer(value['evidenceBundle'])
+    c.check(len(expected.encode()) <= MAX_REVIEW_BYTES, 'Review plus evidence reference exceeds 12,000 bytes.')
     c.check(value['text'] == expected and value['textSha256'] == hashlib.sha256(expected.encode()).hexdigest()
             and value['auditor'] == value['report']['auditor'] and value['recipient'] == value['manifest']['auditRecipient']
             and value['submissionSha256'] == labs.digest(value['contribution'])

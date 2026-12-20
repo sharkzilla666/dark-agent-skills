@@ -1384,9 +1384,11 @@ projects/swarm-school/references/troubleshooting.md
 projects/swarm-school/requirements.txt
 projects/swarm-school/school
 projects/swarm-school/scripts/activity.py
+projects/swarm-school/scripts/artifact_format.py
 projects/swarm-school/scripts/chain.py
 projects/swarm-school/scripts/guide.py
 projects/swarm-school/scripts/homework.py
+projects/swarm-school/scripts/lab_artifacts.py
 projects/swarm-school/scripts/lab_assurance.py
 projects/swarm-school/scripts/lab_creator.py
 projects/swarm-school/scripts/lab_delivery.py

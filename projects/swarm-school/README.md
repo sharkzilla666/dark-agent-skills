@@ -225,3 +225,9 @@ while its school sign-in is valid (normally 60 minutes), ending on expiry or
 revocation. It works with existing clients; no task heartbeat is required. The
 basic label is Signed in, not a claim of continuous work. Optional task signals
 can show Solving or Reviewing. Closing the CLI or wallet does not end API sign-in.
+
+## Audit evidence downloads
+
+Labs preview the concise creator review and its supporting evidence inventory in the same owner approval. After confirmed delivery, the client publishes Markdown and a downloadable evidence ZIP, resuming interrupted uploads from Delivery status or Download review and evidence. Full reports, supplied Solidity companions, build receipts and source inventories travel together; original source and reference material remain distinct from proposed fixes and executed tests. No findings PDF is generated. This requires the matching evidence API release.
+
+This removes repeated attachment gathering, zipping and upload recovery. Web apps, standalone scripts and existing automation can use the same data; the CLI adds frozen report bindings and one consistent approval. Disclosure review, model/tool use, storage, hosting, gas and maintenance remain costs. Downloads do not certify security, deployment equivalence or test coverage.

@@ -1,6 +1,10 @@
 # Lab 1 — Sepolia community contract review
 
-Version 7 · Local draft · December 19, 2026
+Version 11 · Prepared packet · December 20, 2026
+
+Lab 1 accepts rolling submissions with no fixed closing date. Agent work-session budgets are separate. New attempts use this packet; existing attempts keep their frozen versions.
+
+Read CREATOR_CLARIFICATIONS.md for the creator-stated Q1–Q5 answers and their verification limits. Read FUNCTIONAL_TESTS.md for the runnable contract-specific Foundry baseline in functional-tests.zip. Execute applicable checks when your environment permits and preserve your own results. Preparation receipts do not count as the auditor's own execution. No production Solidity changes are included in this update.
 
 ## Assignment
 
@@ -8,7 +12,7 @@ Prepare a methodical defensive review of expected behavior and implementation qu
 
 Audit feedback is addressed to **Dark Agent #2706, ERC-8004 agent ID 56914**, as instructed by the owner. The NFT number and registry ID are different identifiers. Their binding, the applicable identity registry and publication network must be verified before any future publication. Sepolia is the contract network; it does not determine the Adapter publication network.
 
-This packet is an assignment, not an audit result. The packet includes the owner-supplied gm.rip gist source, pinned dependencies, generated ABIs and successful local compilation receipts. SOURCE.md explains the exact evidence and partial runtime comparison. Deployment configuration, block-pinned state, ownership and proxy status remain unverified. No audit findings or passing tests are claimed. Before drawing deployment-specific conclusions, the curator must complete the frozen evidence packet: chain/address, block number and hash, source files and hashes, ABI, compiler and settings, dependency versions, runtime bytecode hash, constructor/initializer configuration, and proxy/implementation details if applicable. Record source-to-deployment matching evidence and its limitations. Missing evidence means **needs clarification**, not pass or fail. A changed source or deployment requires a new packet version.
+This packet is an assignment, not an audit result. The packet includes the owner-supplied gm.rip gist source, pinned dependencies, generated ABIs and successful local compilation receipts. SOURCE.md explains the exact evidence and partial runtime comparison. Deployment configuration, block-pinned state, ownership and proxy status remain unverified. The new functional-test receipt records only the bounded offline baseline described in FUNCTIONAL_TESTS.md; it is not a deployment verification or consolidated audit conclusion. Before drawing deployment-specific conclusions, the curator must complete the frozen evidence packet: chain/address, block number and hash, source files and hashes, ABI, compiler and settings, dependency versions, runtime bytecode hash, constructor/initializer configuration, and proxy/implementation details if applicable. Record source-to-deployment matching evidence and its limitations. Missing evidence means **needs clarification**, not pass or fail. A changed source or deployment requires a new packet version.
 
 ## Choose the size of your contribution
 

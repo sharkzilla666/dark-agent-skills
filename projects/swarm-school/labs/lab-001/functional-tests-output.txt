@@ -1,0 +1,40 @@
+Compiling 15 files with Solc 0.8.28
+Solc 0.8.28 finished in 22.82s
+Compiler run successful!
+
+Ran 13 tests for test/Lifecycle.t.sol:LifecycleTest
+[PASS] testAbandonedCartRemainsTrackedUntilCleanup() (gas: 261164)
+[PASS] testApprovalRevocationAfter1155Sale() (gas: 271113)
+[PASS] testCleanupRespectsRequestedBound() (gas: 414277)
+[PASS] testContinuationAtExactDeadline() (gas: 285253)
+[PASS] testCurrentScreeningAppliesToContinuation() (gas: 343824)
+[PASS] testExistingCartTermsSurvivePolicyUpdate() (gas: 374624)
+[PASS] testFuzz1155OrdinarySale(uint8,uint8) (runs: 128, μ: 271243, ~: 271244)
+[PASS] testFuzzFeeTiers(uint16) (runs: 128, μ: 14106, ~: 14111)
+[PASS] testMembershipPhaseOneOverwrite() (gas: 42769)
+[PASS] testOwnershipTransferAndCancellation() (gas: 60108)
+[PASS] testPartialThenFullSettlement() (gas: 297715)
+[PASS] testPausePastDeadlineDoesNotExtendCart() (gas: 286647)
+[PASS] testPauseThenResumeBeforeDeadline() (gas: 308428)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 941.25ms (58.65ms CPU time)
+
+Ran 2 tests for test/OrdinarySales.invariant.t.sol:OrdinarySalesInvariantTest
+[PASS] invariant_CompletedCartAccounting() (runs: 64, calls: 2048, reverts: 0)
+
+╭----------------------+----------------------+-------+---------+----------╮
+| Contract             | Selector             | Calls | Reverts | Discards |
++==========================================================================+
+| OrdinarySalesHandler | completeOrdinaryCart | 2048  | 0       | 0        |
+╰----------------------+----------------------+-------+---------+----------╯
+
+[PASS] invariant_CompletedCartTracking() (runs: 64, calls: 2048, reverts: 0)
+
+╭----------------------+----------------------+-------+---------+----------╮
+| Contract             | Selector             | Calls | Reverts | Discards |
++==========================================================================+
+| OrdinarySalesHandler | completeOrdinaryCart | 2048  | 0       | 0        |
+╰----------------------+----------------------+-------+---------+----------╯
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 941.27ms (1.85s CPU time)
+
+Ran 2 test suites in 942.91ms (1.88s CPU time): 15 tests passed, 0 failed, 0 skipped (15 total tests)

@@ -133,13 +133,18 @@ class Guide:
                 for name,value in context.items():save(folder/name,value)
             self.state.setdefault('tasks',{})[key]=str(root);save(self.state_path,self.state)
         work.attach_toolchain(root,self.toolchain,stage)
+        work.attach_revision_instructions(root)
         if __package__:from . import school_activity as activity
         else:import activity
         activity.attach(root,stage,binding)
         self.inbox_status('task_ready',stage=stage,binding=binding,taskPath=str(root/'TASK.md'),
             answersPath=str(root/'answers'),deadline=int(time.time())+1800)
         print('\nYour agent has a '+stage+' task. The guide will continue when its answers are ready.')
-        answers=work.run(root,stage,binding,activity=activity.Relay(self.school,root,stage,binding))
+        def validation_status(status,**fields):
+            self.inbox_status(status,stage=stage,binding=binding,taskPath=str(root/'TASK.md'),
+                              answersPath=str(root/'answers'),**fields)
+        answers=work.run(root,stage,binding,activity=activity.Relay(self.school,root,stage,binding),
+                         on_status=validation_status)
         self.inbox_status('processing',stage=stage,binding=binding)
         return answers
 
@@ -254,7 +259,7 @@ class Guide:
 
     def handoff_instructions(self):
         print('\nIn your agent terminal, give this instruction:')
-        print('Follow the Solidity School task handoff at '+str(self.inbox.resolve())+'. Read each TASK.md, write its required answers and READY.json, then wait. Stop when the handoff says waiting, complete or stopped. Never handle wallet files or run signing commands.')
+        print('Follow the Solidity School task handoff at '+str(self.inbox.resolve())+'. Read each TASK.md and write its required answers and READY.json. Continue through needs_revision: read VALIDATION.json, correct the answers and rewrite READY.json. Writing READY alone does not finish the task. Stop when the handoff says waiting, complete or stopped. Never handle wallet files or run signing commands.')
         print('Keep this terminal open for progress and wallet approvals.')
 
     def menu_action(self,action,progress):
@@ -338,7 +343,7 @@ class Guide:
                     print('Homework open:',sum(a['status']=='open' for a in progress['assignments']),
                           '| Grading active:',sum(j['status']=='active' for j in progress['gradingJobs']),
                           '| To publish:',len(self.pending_publications(progress)))
-                else:print('\nStatus unavailable. Refresh or choose an action to try again.')
+                else:print('\nStatus has not been refreshed since the paused action. Saved work is preserved; choose s to refresh or resume the action.')
                 action=first or choose('Solidity School — '+self.school.root.name,[
                     ('h','Homework — start / resume'),('l','Labs — guided review / resume'),
                     ('g','Peer grading — claim / resume'),

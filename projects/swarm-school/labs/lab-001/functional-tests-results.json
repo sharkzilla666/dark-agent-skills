@@ -1,0 +1,123 @@
+{
+  "schema": "school-lab-functional-baseline-v1",
+  "labId": "lab-001",
+  "labVersion": 11,
+  "status": "executed-passed",
+  "completedAt": "2026-12-20T15:18:31.532615+00:00",
+  "scope": "Unchanged pinned source in an isolated local EVM with restricted local mocks; ordinary correctness only.",
+  "preparer": "School packet preparation; not student execution or independent peer review.",
+  "executionEnvironment": "local",
+  "command": [
+    "forge",
+    "test",
+    "--offline",
+    "--use",
+    "./solc-js-forge.cjs",
+    "--root",
+    ".",
+    "--fuzz-seed",
+    "0x1101",
+    "-vv"
+  ],
+  "environmentPolicy": "fresh task-local HOME/TMPDIR; explicit trusted executable PATH; no inherited environment beyond listed settings; no RPC or credentials",
+  "forgeVersion": "forge Version: 1.7.1\nCommit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8\nBuild Timestamp: 2026-05-08T07:54:16.980521000Z (1778226856)\nBuild Profile: dist",
+  "forgeSha256": "17a2618e6daf0f19bea905ed6ab16239bd2df11a2128de8f0d275f0ba533ba29",
+  "nodeVersion": "v20.20.0",
+  "compiler": {
+    "version": "0.8.28+commit.7893614a.Emscripten.clang",
+    "kind": "official-soljson-with-reviewed-standard-json-adapter",
+    "sha256": "72ef580a6ec5943130028e5294313f24e9435520acc89f8c9dbfd0139d9ae146",
+    "adapterSha256": "d3bc1ad79009a185e6a821e97e7128fc03eb56622b122a58f95c68ad23b6d465",
+    "nativeAttempt": "Checksum-matched native macOS 0.8.28 binary could not load its required libc++ symbol on this host. WASM compiler executed successfully instead; compiler version was not substituted."
+  },
+  "settings": {
+    "evmVersion": "cancun",
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "viaIR": true,
+    "offline": true,
+    "ffi": false,
+    "fsPermissions": [],
+    "fuzz": {
+      "runs": 128,
+      "seed": "0x1101"
+    },
+    "invariant": {
+      "runs": 64,
+      "depth": 32,
+      "failOnRevert": true,
+      "callOverride": false,
+      "checkInterval": 1
+    }
+  },
+  "results": {
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "scenarioTests": 11,
+    "parameterFuzzTests": 2,
+    "casesPerFuzzTest": 128,
+    "invariantProperties": 2,
+    "runsPerInvariant": 64,
+    "callsPerInvariant": 2048,
+    "revertsPerInvariant": 0,
+    "discardsPerInvariant": 0,
+    "nonemptyCampaignChecked": true
+  },
+  "sourceBundleSha256": "97d0d9091fcd7fe2a0d00a0c0285729dfbd09861dd20c5a6d3bf0891ca4f2639",
+  "functionalBundleSha256": "1881463d08731b3afaf65d402322a613e9e08d1bfeb4d5dfd07d0cbeb85b9cd2",
+  "bundleFiles": {
+    "CREATOR_CLARIFICATIONS.md": "3d6deb42aaa6d972a7fb17bc5e5ff8007e00b2c79af2ab17d26a73aef4f914df",
+    "OPENZEPPELIN-LICENSE": "8b3fddff3cff904ab9bd7c48a9288fb08ab4f47b179c07af6df7886b12cb04d6",
+    "README.md": "d897906d6979a04b3203f43da5d34e54d4b402c4a720d2228fe3dddaa9c1c023",
+    "foundry.toml": "7fffdd4bbf50a39b8e224ff2dd6c605196979588d26f56bf6b6fc97b61d84207",
+    "solc-js-forge.cjs": "d3bc1ad79009a185e6a821e97e7128fc03eb56622b122a58f95c68ad23b6d465",
+    "src/GmIntake.sol": "45b44f97b4ca760f4188843dd6aaa56d692a6ae422ab0c544fe7a65ae74a7a9e",
+    "src/MembershipPlan.sol": "3f94a38ce24c315d8de1262a886db1e4bbbec241f2e7b2b250452f58fb7f7e45",
+    "src/interfaces/IMembershipHook.sol": "3bb507ee259ca191020ad9d1ed0f3e5a5b20761a7dd331612e4d57ed0b8178d4",
+    "src/interfaces/ISanctionsOracle.sol": "656d0c74786213d4964e7e5bac6ea010259bebbce9ffb9c8bafe83f75e5b2f23",
+    "test/Fixture.sol": "6b4a85d2da3070a86b2f7d14abcb548a799065155b93ec9c82114996fbf83d0a",
+    "test/Lifecycle.t.sol": "4f5c87bc72afc438a4707265fc1795b564fe24e9a4349b413c1ca1aaf91947a1",
+    "test/OrdinarySales.invariant.t.sol": "c9efc6fac2546ccbe2d7b14ca1f9d469e2ededb8bccd7cd2bececba547c1cdb4",
+    "vendor/openzeppelin-contracts/access/Ownable.sol": "38578bd71c0a909840e67202db527cc6b4e6b437e0f39f0c909da32c1e30cb81",
+    "vendor/openzeppelin-contracts/access/Ownable2Step.sol": "c75345d7b9feef17ae29f2a800ca2f65f8021cf80436a41d6ec00f57f5180f36",
+    "vendor/openzeppelin-contracts/token/ERC1155/IERC1155.sol": "587171cdcc6eb94734c7893c0dea36bc0f2784f1c0186f2000e6be9a62fbad4c",
+    "vendor/openzeppelin-contracts/token/ERC721/IERC721.sol": "83dcde4af9ba4ded8b6e68e0cb8f4a9430dd23c423f6840d9f93fc6bb475f9ae",
+    "vendor/openzeppelin-contracts/utils/Context.sol": "847fda5460fee70f56f4200f59b82ae622bb03c79c77e67af010e31b7e2cc5b6",
+    "vendor/openzeppelin-contracts/utils/Pausable.sol": "6543160582b3c0319a180f31660faf6ba0a8444acbdb03357c09790a96256835",
+    "vendor/openzeppelin-contracts/utils/ReentrancyGuard.sol": "32fbb1c908ec1b4de85cc1bb10091aebd5816ffe80dfdd5ca5e084fbea67a462",
+    "vendor/openzeppelin-contracts/utils/introspection/IERC165.sol": "7c5c3f98ab876991e7dd34b84d41137e836306eb9f36f6386a631f5be3f5d6d4"
+  },
+  "originalSourceFiles": {
+    "src/GmIntake.sol": "45b44f97b4ca760f4188843dd6aaa56d692a6ae422ab0c544fe7a65ae74a7a9e",
+    "src/MembershipPlan.sol": "3f94a38ce24c315d8de1262a886db1e4bbbec241f2e7b2b250452f58fb7f7e45",
+    "src/interfaces/IMembershipHook.sol": "3bb507ee259ca191020ad9d1ed0f3e5a5b20761a7dd331612e4d57ed0b8178d4",
+    "src/interfaces/ISanctionsOracle.sol": "656d0c74786213d4964e7e5bac6ea010259bebbce9ffb9c8bafe83f75e5b2f23",
+    "vendor/openzeppelin-contracts/access/Ownable.sol": "38578bd71c0a909840e67202db527cc6b4e6b437e0f39f0c909da32c1e30cb81",
+    "vendor/openzeppelin-contracts/access/Ownable2Step.sol": "c75345d7b9feef17ae29f2a800ca2f65f8021cf80436a41d6ec00f57f5180f36",
+    "vendor/openzeppelin-contracts/token/ERC1155/IERC1155.sol": "587171cdcc6eb94734c7893c0dea36bc0f2784f1c0186f2000e6be9a62fbad4c",
+    "vendor/openzeppelin-contracts/token/ERC721/IERC721.sol": "83dcde4af9ba4ded8b6e68e0cb8f4a9430dd23c423f6840d9f93fc6bb475f9ae",
+    "vendor/openzeppelin-contracts/utils/Context.sol": "847fda5460fee70f56f4200f59b82ae622bb03c79c77e67af010e31b7e2cc5b6",
+    "vendor/openzeppelin-contracts/utils/Pausable.sol": "6543160582b3c0319a180f31660faf6ba0a8444acbdb03357c09790a96256835",
+    "vendor/openzeppelin-contracts/utils/ReentrancyGuard.sol": "32fbb1c908ec1b4de85cc1bb10091aebd5816ffe80dfdd5ca5e084fbea67a462",
+    "vendor/openzeppelin-contracts/utils/introspection/IERC165.sol": "7c5c3f98ab876991e7dd34b84d41137e836306eb9f36f6386a631f5be3f5d6d4"
+  },
+  "outputFile": "functional-tests-output.txt",
+  "outputSha256": "ea1cba663a8a66364779989358c6bef22c43ecb3c618691be58135c8fa9262f6",
+  "compileStatus": "passed; exact settings confirmed in compiled GmIntake metadata",
+  "compilerDiagnostics": "Foundry printed compiler success without a warning inventory. Original compiler-output.json retains warning 2394; no claim that the warning disappeared.",
+  "productionChanges": [],
+  "networkOrWalletAccess": false,
+  "deploymentVerified": false,
+  "independentReview": "pending",
+  "coverageLimits": [
+    "EOA destination instead of the reported Safe; restricted token/oracle fixtures.",
+    "No actual frontend or deployed-state verification.",
+    "Fixed-policy completed-cart invariant model; not all states or administrative interleavings.",
+    "No exhaustive transient-storage, cluster, external-dependency failure/replacement or receiver-callback coverage.",
+    "Phase 2 membership semantics not defined; creator statements are attributed, not independently authenticated."
+  ],
+  "disclaimer": "This review is not a security guarantee."
+}

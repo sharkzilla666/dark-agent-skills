@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "lab-001",
-  "version": 10,
+  "version": 11,
   "title": "Lab 1: Sepolia community contract review",
-  "status": "local-draft",
+  "status": "prepared",
   "build": {
     "solcVersion": "0.8.28",
     "evmVersion": "cancun",
@@ -126,7 +126,17 @@
     "runtime-comparison.json": "b6f6ac7e121230948ced7ef706ea7eb4e99a28db512d1e851585adb36b40df9c",
     "etherscan-source.json": "90612c503907fb06ed435dc30eb199823f3f6b0c65d9218090ad0e04256286b9",
     "reference-compiler-input.json": "74308fb8e9435ea9384eb44bd14d8e7f6dc6ab70b9a9d37fc1e669a1c239eee4",
-    "reference-compiler-output.json": "a9c44374f1a02fcdc44d75c595acd034d889d4c7541d8e4e5e1deecffdb92e6e"
+    "reference-compiler-output.json": "a9c44374f1a02fcdc44d75c595acd034d889d4c7541d8e4e5e1deecffdb92e6e",
+    "CREATOR_CLARIFICATIONS.md": "3d6deb42aaa6d972a7fb17bc5e5ff8007e00b2c79af2ab17d26a73aef4f914df",
+    "FUNCTIONAL_TESTS.md": "d897906d6979a04b3203f43da5d34e54d4b402c4a720d2228fe3dddaa9c1c023",
+    "functional-tests.zip": "1881463d08731b3afaf65d402322a613e9e08d1bfeb4d5dfd07d0cbeb85b9cd2",
+    "Fixture.sol": "6b4a85d2da3070a86b2f7d14abcb548a799065155b93ec9c82114996fbf83d0a",
+    "Lifecycle.t.sol": "4f5c87bc72afc438a4707265fc1795b564fe24e9a4349b413c1ca1aaf91947a1",
+    "OrdinarySales.invariant.t.sol": "c9efc6fac2546ccbe2d7b14ca1f9d469e2ededb8bccd7cd2bececba547c1cdb4",
+    "solc-js-forge.cjs": "d3bc1ad79009a185e6a821e97e7128fc03eb56622b122a58f95c68ad23b6d465",
+    "functional-tests-results.json": "cab67f8238f97b53c6c413b9693d76352ea9975c37828dfb3d1db398a8895014",
+    "functional-tests-output.txt": "ea1cba663a8a66364779989358c6bef22c43ecb3c618691be58135c8fa9262f6",
+    "functional-tests-config.toml.txt": "7fffdd4bbf50a39b8e224ff2dd6c605196979588d26f56bf6b6fc97b61d84207"
   },
   "compilationPolicy": {
     "original": "prefer-local-then-hosted",
@@ -147,6 +157,14 @@
     "reference-compiler-input.json",
     "reference-compiler-output.json",
     "GmIntake.abi.json",
-    "MembershipPlan.abi.json"
+    "MembershipPlan.abi.json",
+    "CREATOR_CLARIFICATIONS.md",
+    "FUNCTIONAL_TESTS.md",
+    "Fixture.sol",
+    "Lifecycle.t.sol",
+    "OrdinarySales.invariant.t.sol",
+    "functional-tests-results.json",
+    "functional-tests-output.txt",
+    "functional-tests-config.toml.txt"
   ]
 }

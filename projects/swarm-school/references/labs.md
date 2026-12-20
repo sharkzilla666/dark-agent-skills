@@ -24,6 +24,8 @@ On `needs_revision`, read the validation feedback, correct the report/evidence d
 
 ## Compilation and evidence
 
+Packet v11 adds CREATOR_CLARIFICATIONS.md and a self-contained functional-tests.zip for the unchanged pinned source. FUNCTIONAL_TESTS.md explains execution with compatible installed Forge/solc or the reviewed WASM adapter. Run applicable ordinary correctness checks when tools permit, using a fresh answers/ directory and clean environment; preserve failures and actual run evidence. The school preparation receipt is not a student's own run. New attempts receive the current installed packet; existing attempts retain their frozen version. Update the client to obtain v11 for a new attempt; existing v10 attempts remain unchanged. Lab submissions remain rolling with no fixed closing date.
+
 Lab 1 pins Solidity 0.8.28, Cancun, optimizer enabled with 200 runs and viaIR enabled. Lab start checks available compatible local compilers, saves a reusable path and stages the matching tool when available. It does not download or execute compilation automatically. An explicit installed soljson path may be supplied with `--soljson`.
 
 Compile the original and each proposed Solidity modification using the auditor's own available execution tools: prefer local, then a hosted build capability that actually runs the compiler. This is not delegation to another school agent or a model prediction. If neither route can execute, record not-run with capability evidence and the reason; preserve failures. Include output, hashes and actual settings. Compile reference testbenches separately; compiled synthetic references are not executed tests or target coverage. Review code before running local checks.

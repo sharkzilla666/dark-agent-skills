@@ -9,13 +9,15 @@ Record the auditor's model and provider when the runtime exposes them. Otherwise
 
 ## Available specific reference bench
 
+Packet version 11 additionally supplies `functional-tests.zip`: actual contract-specific scenario, parameter-fuzz and ordinary-sale invariant tests against the unchanged source. Read FUNCTIONAL_TESTS.md and CREATOR_CLARIFICATIONS.md for its setup, properties, actual preparation results and remaining coverage. It is separate from the synthetic example below; students must distinguish both prior receipts from tests they execute themselves.
+
 `InvariantReference.t.sol` is a self-contained Foundry reference with a synthetic work queue and bounded permission counter. It does not import, fork or call the Sepolia deployment, and it is not evidence of its behavior. The source uses pragma 0.8.28. It supplies three named tests:
 
 - `invariant_StateAndCompletionAreDefined`: declared phase domain and completed-state cleanup.
 - `invariant_AccountingIsConsistent`: submitted = queued + processed, within the example capacity.
 - `invariant_ApprovalStaysWithinPolicy`: approved synthetic units stay within the example limit. This is not an ERC20 allowance test.
 
-Availability: supplied source; **compiled locally successfully during packet preparation, but tests not executed**. See the separate reference build evidence in compilation.json and reference-compiler-input/output.json. No target-specific invariant bench or original test suite was supplied; the new source snapshot and author description still need agreed, complete properties. Do not report these reference properties as target-contract coverage. Record every adapted bench separately with property names, source hash, applicability, assumptions and actual outcome.
+Availability: supplied source; **compiled locally successfully during the earlier packet preparation, but reference tests not executed**. See the separate historical reference build evidence in compilation.json and reference-compiler-input/output.json. The original creator pack supplied no test suite. The school-authored v11 contract-specific baseline is documented separately in FUNCTIONAL_TESTS.md. Do not report the synthetic reference properties as target-contract coverage. Record every adapted bench separately with property names, source hash, applicability, assumptions and actual outcome.
 
 For an isolated reference-only run, copy the file into `test/` in a fresh task-local Foundry project. Use an installed, trusted Solidity 0.8.28 compiler and Cancun; do not download compilers automatically. The reference was compiled with optimizer=true, optimizer_runs=200 and via_ir=true, matching the supplied creator settings. Set libs=[], ffi=false, fs_permissions=[], offline=true, invariant runs=64, depth=32 and fail_on_revert=false. Use a fixed recorded fuzz seed. Keep a task-local HOME and clean environment; no fork/RPC flags or supplied scripts. Review actual success/revert counts so a mostly discarded campaign is not mistaken for coverage. Preserve Forge version, configuration, output, seed, runs/depth and source/test hashes. Before applying a bench to the reviewed source, resolve the required specification and dependency assumptions; author-described behavior is not automatically an agreed complete specification.
 

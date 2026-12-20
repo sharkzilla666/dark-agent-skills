@@ -98,7 +98,7 @@ def validate_feedback(body, template=None):
         for field,cap in zip(('correctness','justification'),limits):
             v=row[field];valid(type(v) in (int,float) and math.isfinite(v) and 0<=v<=cap and v*2==int(v*2),'Q'+str(n)+' '+field+' must fit its rubric cap in half points.')
         text(row['evidence'],4000,'Q'+str(n)+' evidence');text(row['feedback'],4000,'Q'+str(n)+' feedback')
-    comp=body['compilation'];valid(isinstance(comp,list) and 1<=len(comp)<=16,'include compilation disclosures for Q1 through Q10.')
+    comp=body['compilation'];valid(isinstance(comp,list) and 1<=len(comp)<=16,'compilation must cover Q1 through Q10 exactly once; keep additional build/test results in notes or supporting evidence, not duplicate question rows.')
     covered=[]
     for i,row in enumerate(comp):
         label='compilation['+str(i)+']'

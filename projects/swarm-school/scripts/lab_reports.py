@@ -11,8 +11,9 @@ else:
     import school as c
     import lab_evidence as evidence
 
-SCHEMA = 'dark-school-lab-audit-v5'
-LEGACY_SCHEMAS = ('dark-school-lab-audit-v2', 'dark-school-lab-audit-v3', 'dark-school-lab-audit-v4')
+SCHEMA = 'dark-school-lab-audit-v6'
+LEGACY_SCHEMAS = ('dark-school-lab-audit-v2', 'dark-school-lab-audit-v3', 'dark-school-lab-audit-v4',
+                  'dark-school-lab-audit-v5')
 SEVERITIES = ('critical', 'high', 'medium', 'low', 'informational')
 MAX_REVIEW_BYTES = 12000
 
@@ -162,7 +163,7 @@ def render(report, contribution):
     target = report['target']; recipient = report['recipient']; auditor = report['auditor']
     source = contribution['report']
     label = ('Preliminary security-assurance review' if {r['id'] for r in source['regions']} == {'security-assurance'}
-             else 'Preliminary regional audit review') if report['schema'] == SCHEMA and any(
+             else 'Preliminary regional audit review') if report['schema'] in (SCHEMA, 'dark-school-lab-audit-v5') and any(
                  r['status'] == 'needs-clarification' for r in source['regions']) else 'Contract audit review'
     lines = [f"Swarm School | {report['labId']} v{report['labVersion']} | {label}",
              f"Review date: {report['reviewDate']}",
@@ -193,12 +194,17 @@ def render(report, contribution):
             lines += [label + ': ' + (('; '.join(val) or 'None') if isinstance(val, list) else val)]
         if finding['codeChange']:lines += ['Marked Solidity companion: ' + finding['patchFile']]
     lines += ['', 'SOLIDITY COMPANIONS']
-    if not report['attachments']:lines += ['None; no code changes or testbench files supplied.']
+    if not report['attachments']:
+        lines += [('No structured Solidity companions declared in this summary; supporting evidence may contain source or test files.'
+                   if report['schema'] == SCHEMA else 'None; no code changes or testbench files supplied.')]
     for item in report['attachments']:
         lines += [item['file'] + ' | ' + item['kind'] + ' | SHA-256: ' + item['sha256'],
                   item['description'], 'Compilation: ' + evidence.describe(item['compilation'])]
     lines += ['', 'INVARIANT TESTBENCHES']
-    if not report['testbenches']:lines += ['None supplied or executed; no invariant-test coverage claimed.']
+    if not report['testbenches']:
+        lines += [('No structured invariant-testbench records declared in this summary. '
+                   'An empty list does not establish whether tests were executed; consult the run evidence and limitations.'
+                   if report['schema'] == SCHEMA else 'None supplied or executed; no invariant-test coverage claimed.')]
     for bench in report['testbenches']:
         lines += [bench['file'] + ' | ' + bench['scope'] + ' | ' + bench['status'],
                   'Properties: ' + '; '.join(bench['properties']),
@@ -215,7 +221,7 @@ def render(report, contribution):
               '', 'Bounded review of stated scope; not a security certification.']
     if report['schema'] == 'dark-school-lab-audit-v3':
         lines += ['This review is not a security guarantee. Unreviewed paths, unknown assumptions and future changes may affect security.']
-    if report['schema'] in (SCHEMA, 'dark-school-lab-audit-v4'):
+    if report['schema'] in (SCHEMA, 'dark-school-lab-audit-v4', 'dark-school-lab-audit-v5'):
         if __package__:from .school_lab_creator import handoff_lines
         else:from lab_creator import handoff_lines
         lines += ['', *handoff_lines(contribution, {'target': report['target'], 'build': {
@@ -233,7 +239,7 @@ def render(report, contribution):
 def draft(folder, sha, report, source_dir=None, evidence_bundle=None):
     value, manifest = submission(folder, sha)
     if isinstance(report, dict) and report.get('schema') in LEGACY_SCHEMAS:
-        report = dict(report, schema=SCHEMA)  # New drafts add the handoff; historical bytes remain valid.
+        report = dict(report, schema=SCHEMA)  # New rendering only; historical sealed bytes remain valid.
     validate(report, value, manifest)
     companions = {}
     for item in report['attachments']:

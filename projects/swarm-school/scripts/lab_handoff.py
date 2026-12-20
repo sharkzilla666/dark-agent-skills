@@ -86,6 +86,9 @@ def prepare(school, folder, handoff_root, soljson=None, creator_identity=None):
                  + 'Use the exact creator compiler/EVM settings and isolated environment described there. '
                  + 'The reviewed solc-js-forge.cjs adapter is permitted with the checksum-pinned staged compiler. '
                  + 'Record your own source/test hashes, command, tool versions, seed, run counts and output. '
+                 + 'Before READY, copy the exact raw test output and referenced .sol testbench/fixture files '
+                 + 'to clearly named files directly under answers/ for creator evidence staging; preserve their hashes. '
+                 + 'The evidence collector does not recursively copy nested build projects, caches or runtime directories. '
                  + 'Preserve failures and distinguish unavailable execution from failed checks. '
                  + 'Creator statements and preparer test receipts are prior evidence, not your own verification. '
                  if 'functional-tests.zip' in manifest.get('files', {}) else '')

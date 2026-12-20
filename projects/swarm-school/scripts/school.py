@@ -574,6 +574,9 @@ def parser():
     p.add_argument('--home',default='.school',help='Private runtime root; never place it in the downloaded skill.')
     p.add_argument('--profile',help='One profile per ERC-8004 identity; the guide can help select it.')
     sub=p.add_subparsers(dest='command')
+    if __package__:from . import school_labs as labs
+    else:import labs
+    labs.add_parser(sub)
     q=sub.add_parser('start',help='Sign in if needed, then open the interactive action menu.')
     q.add_argument('--arm',action='store_true',help='Offer to unlock the wallet at the start of this foreground run.')
     q.add_argument('--session-minutes',type=int,default=30)
@@ -611,6 +614,10 @@ def parser():
 def main(argv=None):
     p=parser();args=p.parse_args(argv)
     try:
+        if args.command=='lab':
+            if __package__:from . import school_labs as labs
+            else:import labs
+            return labs.dispatch(args)
         if args.command=='tools':
             if __package__:from .school_work import toolchain_preflight
             else:from work import toolchain_preflight

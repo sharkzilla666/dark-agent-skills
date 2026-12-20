@@ -37,3 +37,7 @@ Do not copy private working directories into a project. Review only the exact in
 ## Reviewed public verification constants
 
 The school release guard has an owner-approved exception for the exact public storage-slot/code-hash constants in its publication helper and their matching scanner configuration entries. The owner-requested project consolidation moves that helper to `projects/swarm-school/scripts/publication.py`; the exact former path is retained in the rule to inspect existing Git history. The values are unchanged. Unrelated values, files and credential patterns remain scanned. These are public verification pins, not wallet material.
+
+Source ZIPs are inspected without extraction or execution: bounded UTF-8 text members only, safe unique paths, no links, nested containers, comments, extra fields or hidden/trailing data. Decoded members are scanned in both current files and all reachable Git history. Archive support does not exempt hashes, credentials or any scanner rule.
+
+The December 19 Lab 1 approval adds only the reviewed source/build hashes at their exact lab paths (and the scanner-policy review copy). It does not exempt all hashes, all lab files, or source archives. Fresh values or paths still require review and owner approval.

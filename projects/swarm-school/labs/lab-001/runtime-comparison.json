@@ -1,0 +1,64 @@
+{
+  "reference": "runtime-reference.json",
+  "runtimeBytes": 9997,
+  "compiledRuntimeBytes": 9997,
+  "exactMatch": false,
+  "metadataMatch": true,
+  "codeMatchExcludingMetadataAndImmutableValues": true,
+  "immutableRanges": {
+    "65": [
+      {
+        "length": 32,
+        "start": 646
+      },
+      {
+        "length": 32,
+        "start": 1358
+      },
+      {
+        "length": 32,
+        "start": 2000
+      },
+      {
+        "length": 32,
+        "start": 5886
+      },
+      {
+        "length": 32,
+        "start": 8531
+      }
+    ],
+    "68": [
+      {
+        "length": 32,
+        "start": 2830
+      },
+      {
+        "length": 32,
+        "start": 3197
+      },
+      {
+        "length": 32,
+        "start": 3573
+      },
+      {
+        "length": 32,
+        "start": 6451
+      },
+      {
+        "length": 32,
+        "start": 6792
+      }
+    ]
+  },
+  "referenceSha256": "d8ab7455056c9ae317098c1bf2d2fb507b7667944b9c4b18d6c25ae4e801b1f9",
+  "compiledSha256": "4f18a1bbd2b2bf92eff4ab9123e6c5b8b41a1da7af00d083fbfa970a3ad2e7d3",
+  "limitations": [
+    "Cached Blockscout response is not independently pinned to a block number/hash.",
+    "Compiler placeholder values for immutables are excluded from the code comparison; constructor arguments and immutable configuration are not verified.",
+    "Compiler metadata is excluded from the code comparison.",
+    "No deployment identity, current ownership, state or proxy claim is established by this comparison."
+  ],
+  "referenceFileSha256": "29f187df9c33f569d3eccf6533bfdc0a42b8459385ecdd44d2346784f5c01ced",
+  "codeAndMetadataMatchExcludingImmutableValues": true
+}

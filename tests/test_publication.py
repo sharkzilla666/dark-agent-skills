@@ -8,6 +8,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import io
+import zipfile
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -64,6 +67,49 @@ class RelocatedConstantTests(unittest.TestCase):
         self.assertIn('authenticated-url', rules)
 
 
+class LabHashApprovalTests(unittest.TestCase):
+    scan = RelocatedConstantTests.scan
+
+    def approved_paths(self):
+        return re.findall(r'description = "Reviewed Lab 1 public hashes: (projects/[^\"]+)"',
+                          (ROOT / '.gitleaks.toml').read_text())
+
+    def test_exact_approved_lab_files_pass(self):
+        paths = self.approved_paths()
+        self.assertEqual(len(paths), 6)
+        for path in paths:
+            with self.subTest(path=path):
+                self.assertEqual(self.scan(path, (ROOT / path).read_text()), (0, set()))
+
+    def test_unknown_values_still_fail_at_each_approved_lab_path(self):
+        for path in self.approved_paths():
+            with self.subTest(path=path):
+                code, rules = self.scan(path, 'unreviewed = ' + repr(secrets.token_hex(32)))
+                self.assertEqual(code, 1)
+                self.assertIn('wallet-key-or-unreviewed-256bit-value', rules)
+
+    def test_approved_lab_values_fail_at_unapproved_paths(self):
+        content = (ROOT / 'projects/swarm-school/labs/lab-001/compile.cjs').read_text()
+        for path in ('projects/swarm-school/labs/lab-002/compile.cjs',
+                     'projects/swarm-school/labs/lab-001/unreviewed.json'):
+            code, rules = self.scan(path, content)
+            self.assertEqual(code, 1)
+            self.assertIn('wallet-key-or-unreviewed-256bit-value', rules)
+
+    def test_generic_credentials_still_fail_at_provenance_path(self):
+        value = secrets.token_urlsafe(32)
+        code, rules = self.scan('projects/swarm-school/labs/lab-001/source-provenance.json',
+                                'api_key = ' + repr(value))
+        self.assertEqual(code, 1)
+        self.assertIn('generic-api-key', rules)
+
+    def test_credentials_still_fail_at_approved_lab_path(self):
+        endpoint = 'https://' + 'test:synthetic-password' + '@example.invalid/'
+        code, rules = self.scan(self.approved_paths()[0], repr(endpoint))
+        self.assertEqual(code, 1)
+        self.assertIn('authenticated-url', rules)
+
+
 class PublicationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="publication-test-")
@@ -94,6 +140,56 @@ class PublicationTests(unittest.TestCase):
         with (self.repo / "publication-files.txt").open("a") as stream:
             stream.write("sample.md\n")
         self.git("add", ".")
+
+    def add_source_zip(self, members, *, trailer=b''):
+        data = io.BytesIO()
+        with zipfile.ZipFile(data, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
+            for name, content in members:
+                archive.writestr(name, content)
+        (self.repo / 'source.zip').write_bytes(data.getvalue() + trailer)
+        with (self.repo / 'publication-files.txt').open('a') as stream:
+            stream.write('source.zip\n')
+        self.git('add', '.')
+
+    def test_source_archive_is_decoded_and_scanned(self):
+        self.add_source_zip([('src/Fixture.sol', '// Synthetic source only\n')])
+        result = self.check()
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_secret_inside_source_archive_blocks_without_printing_value(self):
+        value = secrets.token_hex(32)
+        self.add_source_zip([('src/Fixture.sol', '// ' + value)])
+        result = self.check()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('wallet-key-or-unreviewed-256bit-value', result.stderr)
+        self.assertNotIn(value, result.stdout + result.stderr)
+
+    def test_removed_archive_secret_is_scanned_in_history(self):
+        value = secrets.token_hex(32)
+        self.add_source_zip([('src/Fixture.sol', '// ' + value)])
+        self.git('-c', 'commit.gpgsign=false', 'commit', '-qm', 'Synthetic archive')
+        (self.repo / 'source.zip').unlink()
+        inventory = self.repo / 'publication-files.txt'
+        inventory.write_text(inventory.read_text().replace('source.zip\n', ''))
+        self.git('add', '-A')
+        result = self.check()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('wallet-key-or-unreviewed-256bit-value', result.stderr)
+        self.assertNotIn(value, result.stdout + result.stderr)
+
+    def test_archive_private_paths_and_trailing_data_block(self):
+        self.add_source_zip([('.env', 'synthetic only')])
+        self.assertIn('media validation failed', self.check().stderr)
+        data = io.BytesIO()
+        with zipfile.ZipFile(data, 'w') as archive:
+            archive.writestr('src/Fixture.sol', '// fixture')
+        (self.repo / 'source.zip').write_bytes(data.getvalue() + b'hidden')
+        self.git('add', '.')
+        self.assertIn('media validation failed', self.check().stderr)
+
+    def test_archive_binary_member_blocks(self):
+        self.add_source_zip([('nested.zip', b'PK\0fixture')])
+        self.assertIn('media validation failed', self.check().stderr)
 
     def test_clean_package_passes(self):
         result = self.check()

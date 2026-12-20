@@ -11,6 +11,8 @@ import subprocess
 import sys
 import tempfile
 import struct
+import stat
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIVATE_PARTS = {"secrets", "state", "keystore", "keystores", "credentials", ".school", ".school-handoff", ".ssh", ".aws", ".venv", "node_modules"}
@@ -50,10 +52,10 @@ def inventory():
     require(actual == expected, "Files differ from publication-files.txt; review the complete file inventory.")
     for name in expected:
         data = (ROOT / name).read_bytes()
-        if Path(name).suffix.lower() in {'.png', '.pdf'}:
+        if Path(name).suffix.lower() in {'.png', '.pdf', '.zip'}:
             require(len(data) <= 25_000_000, "Publication media exceeds the reviewed size limit.")
         else:
-            require(len(data) <= 1_000_000 and b"\0" not in data, "Only small UTF-8 text, inspected PNG, and inspected PDF files may be published.")
+            require(len(data) <= 1_000_000 and b"\0" not in data, "Only small UTF-8 text, inspected PNG/PDF, and inspected source ZIP files may be published.")
             data.decode("utf-8")
     require(git("rev-parse", "--is-shallow-repository").strip() == b"false", "Full Git history is required.")
     entries = git("ls-files", "--stage", "-z").split(b"\0")
@@ -87,8 +89,56 @@ def scan(scanner, mode, temporary, target=None):
         raise ValueError(f"{mode} secret scan failed; publication blocked. Matched text is not printed.")
 
 
+def inspect_source_zip(data):
+    """Decode bounded UTF-8 source archives for scanning; never extract or execute."""
+    require(data.startswith(b'PK\x03\x04') and data[-22:-18] == b'PK\x05\x06',
+            'ZIP has unsupported prefix, comment or trailing data.')
+    text = []
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        require(not archive.comment and 0 < len(archive.infolist()) <= 256,
+                'ZIP comments or excessive members are not publishable.')
+        seen = set(); total = 0; cursor = 0
+        for item in archive.infolist():
+            name = item.filename
+            require(safe_path(name) and '\\' not in name and name not in seen
+                    and not any(ord(ch) < 32 for ch in name), 'ZIP has an unsafe or duplicate path.')
+            seen.add(name)
+            mode = item.external_attr >> 16
+            require(not item.is_dir() and stat.S_IFMT(mode) in (0, stat.S_IFREG)
+                    and not item.comment and not item.extra and not (item.flag_bits & ~0x800)
+                    and item.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED),
+                    'ZIP has unsupported metadata, encryption or member type.')
+            require(item.file_size <= 1_000_000, 'ZIP member exceeds the text size limit.')
+            total += item.file_size
+            require(total <= 16_000_000, 'ZIP decoded total exceeds the review limit.')
+            require(item.header_offset == cursor and data[cursor:cursor + 4] == b'PK\x03\x04',
+                    'ZIP has unreviewed local records or padding.')
+            header = struct.unpack('<4s5H3I2H', data[cursor:cursor + 30])
+            require(header[2] == item.flag_bits and header[3] == item.compress_type
+                    and header[6:9] == (item.CRC, item.compress_size, item.file_size)
+                    and header[10] == 0, 'ZIP local and central records differ.')
+            cursor += 30 + header[9] + item.compress_size
+            raw = archive.read(item)  # Validates CRC and local filename equality.
+            require(b'\0' not in raw, 'ZIP must contain only UTF-8 source text; nested containers are forbidden.')
+            try: decoded = raw.decode('utf-8')
+            except UnicodeDecodeError: raise ValueError('ZIP contains non-text content.') from None
+            require(Path(name).suffix.lower() not in ('.zip', '.gz', '.tar', '.pdf', '.png'),
+                    'Nested containers are forbidden in source ZIPs.')
+            text += ['Archive member: ' + name, decoded]
+        require(cursor == archive.start_dir, 'ZIP contains hidden local data.')
+        # Only canonical central records may precede the end marker.
+        for item in archive.infolist():
+            require(data[cursor:cursor + 4] == b'PK\x01\x02', 'ZIP has unexpected central data.')
+            name_size, extra_size, comment_size = struct.unpack('<3H', data[cursor + 28:cursor + 34])
+            cursor += 46 + name_size + extra_size + comment_size
+        require(cursor == len(data) - 22, 'ZIP contains hidden central data.')
+    return '\n'.join(text)
+
+
 def inspect_media(data, suffix):
     """Reject opaque/active containers and expose PDF metadata and decoded streams."""
+    if suffix == '.zip':
+        return inspect_source_zip(data)
     if suffix == '.png':
         from PIL import Image
         require(data.startswith(b'\x89PNG\r\n\x1a\n'), 'Invalid PNG header.')
@@ -140,7 +190,7 @@ def media_scan_inputs(temporary):
     seen = set()
     def add(data, name):
         suffix = Path(name).suffix.lower()
-        if suffix not in {'.png', '.pdf'}:
+        if suffix not in {'.png', '.pdf', '.zip'}:
             return
         digest = hashlib.sha512(data).hexdigest()
         if digest in seen:
@@ -155,7 +205,7 @@ def media_scan_inputs(temporary):
         add((ROOT / name).read_bytes(), name)
     for line in git('rev-list', '--objects', '--all').decode().splitlines():
         parts = line.split(' ', 1)
-        if len(parts) == 2 and Path(parts[1]).suffix.lower() in {'.png', '.pdf'}:
+        if len(parts) == 2 and Path(parts[1]).suffix.lower() in {'.png', '.pdf', '.zip'}:
             add(git('cat-file', 'blob', parts[0]), parts[1])
     return extracted
 

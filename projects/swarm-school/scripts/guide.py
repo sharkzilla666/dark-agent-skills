@@ -258,7 +258,11 @@ class Guide:
         print('Keep this terminal open for progress and wallet approvals.')
 
     def menu_action(self,action,progress):
-        if action=='h':
+        if action=='l':
+            if __package__:from . import school_labs as labs
+            else:import labs
+            labs.menu(self.school, self.args.handoff)
+        elif action=='h':
             assignment=select_item([a for a in progress['assignments'] if a['status']=='open'],lambda a:a['packetId'])
             if assignment is None and any(a['status']=='open' for a in progress['assignments']):return
             if assignment is None and not yes('Request a new homework packet from the API?'):return
@@ -336,7 +340,8 @@ class Guide:
                           '| To publish:',len(self.pending_publications(progress)))
                 else:print('\nStatus unavailable. Refresh or choose an action to try again.')
                 action=first or choose('Solidity School — '+self.school.root.name,[
-                    ('h','Homework — start / resume'),('g','Peer grading — claim / resume'),
+                    ('h','Homework — start / resume'),('l','Labs — choose region / resume locally'),
+                    ('g','Peer grading — claim / resume'),
                     ('p','Publish reviews'),('f','Feedback & lessons'),('s','Stats / refresh'),
                     ('w','Wallet'),('t','Check compiler tools'),('?','Command help'),('0','Exit')])
                 first=None

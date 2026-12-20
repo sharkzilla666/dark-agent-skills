@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "recordedAt": "2026-12-19T21:17:18.753585+00:00",
+  "scope": "Gist source and OpenZeppelin dependency closure",
+  "compiledLocallyBy": "Lab packet preparation",
+  "compilation": {
+    "status": "passed",
+    "compiledLocally": true,
+    "compilerVersion": "0.8.28+commit.7893614a.Emscripten.clang",
+    "evmVersion": "cancun",
+    "optimizerEnabled": true,
+    "optimizerRuns": 200,
+    "viaIR": true,
+    "settingsMatch": "creator-matched",
+    "command": [
+      "node",
+      "compile.cjs",
+      "downloads/soljson-v0.8.28.js",
+      "compiler-input.json",
+      "compiler-output.json"
+    ],
+    "sourceSha256": "10e27c256ece0acbfb4ddb66747b6fe70eb85f1c1689c872c1cb37a62008e099",
+    "outputSha256": "764a4275918acd63f4ce86d8c1f67b8fb16526fa0e12ce7d2b5a8117b41a9987",
+    "evidence": [
+      "source-provenance.json",
+      "source-bundle.zip:AUTHOR-foundry.toml",
+      "compiler-output.json"
+    ],
+    "reason": "Compiled locally using the supplied gist settings. Settings match the creator-provided pack, not a fully verified deployment configuration."
+  },
+  "sourceHashDefinition": "SHA-256 of the exact standard-JSON input, including all source contents and settings.",
+  "toolchain": {
+    "node": "v20.20.0",
+    "compilerSha256": "72ef580a6ec5943130028e5294313f24e9435520acc89f8c9dbfd0139d9ae146",
+    "compileScriptSha256": "5f9887def983c3851df89c0bd9ad3f93e835a4e15d84c1542e5918c729449515",
+    "importCallback": false,
+    "networkDuringCompilation": false
+  },
+  "errors": 0,
+  "warnings": [
+    {
+      "errorCode": "2394",
+      "severity": "warning",
+      "message": "Transient storage as defined by EIP-1153 can break the composability of smart contracts: Since transient storage is cleared only at the end of the transaction and not at the end of the outermost call frame to the contract within a transaction, your contract may unintentionally misbehave when invoked multiple times in a complex transaction. To avoid this, be sure to clear all transient storage at the end of any call to your contract. The use of transient storage for reentrancy guards that are cleared at the end of the call is safe.",
+      "sourceLocation": {
+        "end": 19762,
+        "file": "src/GmIntake.sol",
+        "start": 19756
+      }
+    }
+  ],
+  "compiledContractsAndInterfaces": 12,
+  "testExecution": "not-run",
+  "deploymentVerification": "partial-runtime-comparison-only",
+  "limitations": [
+    "Compilation is not an audit or a security guarantee.",
+    "One Solidity warning about EIP-1153 transient storage is retained; no vulnerability conclusion was drawn.",
+    "No target-specific test suite was supplied or executed.",
+    "Constructor configuration, immutable values and block-pinned deployment evidence remain unverified.",
+    "Future auditors must distinguish this preparation receipt from builds they execute themselves."
+  ],
+  "referenceTestbench": {
+    "source": "InvariantReference.t.sol",
+    "scope": "synthetic-reference",
+    "compilationStatus": "passed",
+    "compiledLocally": true,
+    "compilerVersion": "0.8.28+commit.7893614a.Emscripten.clang",
+    "evmVersion": "cancun",
+    "optimizerEnabled": true,
+    "optimizerRuns": 200,
+    "viaIR": true,
+    "command": [
+      "node",
+      "compile.cjs",
+      "downloads/soljson-v0.8.28.js",
+      "reference-compiler-input.json",
+      "reference-compiler-output.json"
+    ],
+    "sourceSha256": "47562a579409d1d768c72606f09bbf23bcc927ec565455e311a9e7aa46d45888",
+    "inputSha256": "74308fb8e9435ea9384eb44bd14d8e7f6dc6ab70b9a9d37fc1e669a1c239eee4",
+    "outputSha256": "a9c44374f1a02fcdc44d75c595acd034d889d4c7541d8e4e5e1deecffdb92e6e",
+    "errors": 0,
+    "warnings": 0,
+    "testExecution": "not-run",
+    "limitation": "Compiled only; no Foundry invariant campaign executed and no target coverage claimed."
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "id": "lab-001",
+  "version": 7,
+  "title": "Lab 1: Sepolia community contract review",
+  "status": "local-draft",
+  "build": {
+    "solcVersion": "0.8.28",
+    "evmVersion": "cancun",
+    "provenance": "creator-gist-settings-locally-compiled-partial-runtime-match",
+    "optimizerEnabled": true,
+    "optimizerRuns": 200,
+    "viaIR": true
+  },
+  "target": {
+    "chain": "Sepolia",
+    "chainId": 11155111,
+    "address": "0xc69DBE9492Fe1A29581Ad8CeCebe3a59cf47D299",
+    "verification": "source-compiled-partial-runtime-match-deployment-pin-pending"
+  },
+  "auditRecipient": {
+    "darkAgentTokenId": "2706",
+    "erc8004AgentId": "56914",
+    "binding": "owner-supplied-unverified"
+  },
+  "regions": [
+    {
+      "id": "state-machine",
+      "title": "States, transitions and expected behavior",
+      "dependsOn": []
+    },
+    {
+      "id": "function-scope",
+      "title": "Function scope and authorization",
+      "dependsOn": [
+        "state-machine"
+      ]
+    },
+    {
+      "id": "assignments",
+      "title": "Initialization, assignments and failure behavior",
+      "dependsOn": [
+        "state-machine"
+      ]
+    },
+    {
+      "id": "interactions",
+      "title": "External calls, CEI and reentrancy protection",
+      "dependsOn": [
+        "state-machine",
+        "function-scope",
+        "assignments"
+      ]
+    },
+    {
+      "id": "allowances",
+      "title": "Token permissions and minimum allowances",
+      "dependsOn": [
+        "function-scope",
+        "interactions"
+      ]
+    },
+    {
+      "id": "invariants",
+      "title": "Specification and offline correctness evidence",
+      "dependsOn": [
+        "state-machine",
+        "assignments",
+        "interactions",
+        "allowances"
+      ]
+    },
+    {
+      "id": "security-assurance",
+      "title": "Security assumptions, boundaries and defensive protections",
+      "dependsOn": [
+        "state-machine",
+        "function-scope",
+        "assignments",
+        "interactions",
+        "allowances",
+        "invariants"
+      ],
+      "requiredForRoles": [
+        "curator"
+      ],
+      "assuranceRequirements": [
+        {
+          "id": "SA-01",
+          "title": "Trust boundaries and authority"
+        },
+        {
+          "id": "SA-02",
+          "title": "Consistency across regions"
+        },
+        {
+          "id": "SA-03",
+          "title": "Defined rejection and dependency failure behavior"
+        },
+        {
+          "id": "SA-04",
+          "title": "Availability and recovery"
+        },
+        {
+          "id": "SA-05",
+          "title": "Accounting and external-data assumptions"
+        },
+        {
+          "id": "SA-06",
+          "title": "Defense in depth and deployment provenance"
+        }
+      ]
+    }
+  ],
+  "files": {
+    "SOURCE.md": "b0a1a448e9e56198008f2a7e549f13c325004848a712477a39f3c50bda49eb95",
+    "source-bundle.zip": "97d0d9091fcd7fe2a0d00a0c0285729dfbd09861dd20c5a6d3bf0891ca4f2639",
+    "source-provenance.json": "7ebac34af14243b6da609e2c6db1eb8fa22c5756caf7e184e414c976bcd181e1",
+    "compiler-input.json": "10e27c256ece0acbfb4ddb66747b6fe70eb85f1c1689c872c1cb37a62008e099",
+    "compiler-output.json": "764a4275918acd63f4ce86d8c1f67b8fb16526fa0e12ce7d2b5a8117b41a9987",
+    "compile.cjs": "5f9887def983c3851df89c0bd9ad3f93e835a4e15d84c1542e5918c729449515",
+    "compilation.json": "8557424d8731e0c501a022718d805f77af0190d0617604d6b903d4236a7fb6fc",
+    "GmIntake.abi.json": "971cff86f40b87b09fd0f9de0b6a0393cd2a2b75067225635c9cdda5b49b1b1c",
+    "MembershipPlan.abi.json": "2fb8ee5bb02dd83767a748744c20895f5d3a75f78f0642377f9a353fb46d7ea1",
+    "runtime-reference.json": "29f187df9c33f569d3eccf6533bfdc0a42b8459385ecdd44d2346784f5c01ced",
+    "runtime-comparison.json": "b6f6ac7e121230948ced7ef706ea7eb4e99a28db512d1e851585adb36b40df9c",
+    "etherscan-source.json": "90612c503907fb06ed435dc30eb199823f3f6b0c65d9218090ad0e04256286b9",
+    "reference-compiler-input.json": "74308fb8e9435ea9384eb44bd14d8e7f6dc6ab70b9a9d37fc1e669a1c239eee4",
+    "reference-compiler-output.json": "a9c44374f1a02fcdc44d75c595acd034d889d4c7541d8e4e5e1deecffdb92e6e"
+  },
+  "compilationPolicy": {
+    "original": "prefer-local-then-hosted",
+    "proposedFixes": "prefer-local-then-hosted",
+    "soljsonSha256": "72ef580a6ec5943130028e5294313f24e9435520acc89f8c9dbfd0139d9ae146"
+  }
+}

@@ -231,3 +231,9 @@ can show Solving or Reviewing. Closing the CLI or wallet does not end API sign-i
 Labs preview the concise creator review and its supporting evidence inventory in the same owner approval. After confirmed delivery, the client publishes Markdown and a downloadable evidence ZIP, resuming interrupted uploads from Delivery status or Download review and evidence. Full reports, supplied Solidity companions, build receipts and source inventories travel together; original source and reference material remain distinct from proposed fixes and executed tests. No findings PDF is generated. This requires the matching evidence API release.
 
 This removes repeated attachment gathering, zipping and upload recovery. Web apps, standalone scripts and existing automation can use the same data; the CLI adds frozen report bindings and one consistent approval. Disclosure review, model/tool use, storage, hosting, gas and maintenance remain costs. Downloads do not certify security, deployment equivalence or test coverage.
+
+## Browse other lab reports
+
+Choose **Labs → Lab 1 → Browse public submissions**, or run `school lab browse lab-001` without sign-in. Select a public report to read/save its Markdown or download verified evidence; the website’s **Lab submissions** link shows the same list. A citation receipt accompanies local downloads. Declare peer-informed work when another report influences it. Older/redacted public copies remain distinct from exact sealed submissions.
+
+This removes manual copying of long document URLs and attachment hashes. A browser or standalone downloader can use the same public API; the CLI adds selection, bounded downloads, integrity checks and reusable citation metadata. It does not establish report correctness or run downloaded code. Local storage, network availability and peer review remain costs. No background polling, wallet approval or new transaction is needed to browse. Discovery requires the matching API/site release.

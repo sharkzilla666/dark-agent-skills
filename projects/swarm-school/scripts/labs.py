@@ -358,6 +358,8 @@ def add_parser(sub):
     p = sub.add_parser('lab', help='Local labs, agent handoffs and unsigned review preparation; no signing or sends.')
     actions = p.add_subparsers(dest='lab_action', required=True)
     actions.add_parser('list')
+    browse = actions.add_parser('browse', help='Browse public lab reports without sign-in or a wallet.')
+    browse.add_argument('lab_id')
     for action in ('show', 'start', 'status', 'add-region', 'prepare', 'reflect', 'feedback', 'report-template', 'creator-report', 'collect'):
         q = actions.add_parser(action)
         q.add_argument('lab_id')
@@ -401,6 +403,15 @@ def dispatch(args):
                 'Keep --home outside the downloaded skill directory.')
     school = c.School(args.home, args.profile or 'default')
     with school.lock():
+        if action == 'browse':
+            if __package__:
+                from . import school_lab_browser as browser
+                from .school_guide import choose
+            else:
+                import lab_browser as browser
+                from guide import choose
+            browser.browse(school, args.lab_id, choose)
+            return 0
         folder = attempt_path(school, args.lab_id, args.attempt)
         if action == 'publish':
             if __package__:from . import school_lab_publication as publication

@@ -275,11 +275,15 @@ def menu(school, handoff_root='.school-handoff', wallet_action=None):
         print('\nCurrent packet v' + str(manifest['version']) + ' | ' + str(len(manifest['regions'])) + ' review regions'
               + (' | source bundle included' if 'source-bundle.zip' in manifest.get('files', {}) else ' | source bundle not supplied'))
         action = choose(manifest['title'], [('n', 'Start lab — work, creator review, preview'), ('r', 'Continue a saved lab'),
-                        ('v', 'View completed reports'), ('o', 'View earlier packet work'), ('0', 'Back')])
+                        ('b', 'Browse public submissions'), ('v', 'View my completed reports'), ('o', 'View earlier packet work'), ('0', 'Back')])
         if action == '0': return
         if action == 'n':
             folder = start_current(school, manifest)
             if folder: attempt_menu(school, folder, handoff_root, wallet_action, begin=True)
+        elif action == 'b':
+            if __package__: from . import school_lab_browser as browser
+            else: import lab_browser as browser
+            browser.browse(school, manifest['id'], choose, school.config()['baseUrl'])
         elif action == 'r':
             folder = select_saved([r for r in saved if r['current'] and r['unfinished']], 'Continue current lab')
             if folder: attempt_menu(school, folder, handoff_root, wallet_action, begin=True)

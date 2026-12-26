@@ -93,7 +93,16 @@ def chain_state(value):
         who = value[role]; agent, token = int(who['agentId']), int(who['tokenId'])
         require(call(r.REGISTRY, 'ownerOf(uint256)', ['uint256'], [agent], block=tag)[0].lower() == r.ADAPTER, 'Agent registration owner changed.')
         require(call(r.ADAPTER, 'bindingOf(uint256)', ['uint256'], [agent], ['uint8', 'address', 'uint256'], tag) == (0, r.NFT, token), 'NFT binding changed.')
-        require(call(r.NFT, 'ownerOf(uint256)', ['uint256'], [token], block=tag)[0].lower() == who['controller'].lower(), 'NFT controller changed.')
+        current_owner = call(r.NFT, 'ownerOf(uint256)', ['uint256'], [token], block=tag)[0]
+        label = 'Student/recipient' if role == 'target' else 'Grader/sender'
+        require(current_owner.lower() == who['controller'].lower(),
+                'NFT controller changed. ' + label + ' Dark Agent #' + str(token) + ' / ERC-8004 ' + str(agent)
+                + ': saved controller ' + who['controller'] + ', owner returned by RPC ' + current_owner
+                + ' at block ' + str(int(tag, 16)) + '. Publication is blocked; the saved assessment is preserved. '
+                + ('If this NFT was sold or transferred, do not retarget the historical assessment to its new owner. '
+                   'Refreshing or signing in does not authorize reassignment of the original student history.'
+                   if role == 'target' else
+                   'Use the original grader identity only while its controller authority is valid; do not change the saved sender to bypass this check.'))
         require(call(r.ADAPTER, 'isController(uint256,address)', ['uint256', 'address'], [agent, who['controller']], ['bool'], tag)[0], 'Controller authority changed.')
     sender = value['grader']['controller']; target = int(value['target']['agentId'])
     require(not call(r.REGISTRY, 'isAuthorizedOrOwner(address,uint256)', ['address', 'uint256'], [sender, target], ['bool'], tag)[0], 'Registry forbids self-feedback.')

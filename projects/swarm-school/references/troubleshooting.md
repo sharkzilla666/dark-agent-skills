@@ -10,6 +10,18 @@ Terminal 1 runs the school guide and local signer. You enter wallet approvals an
 
 Terminal 2 runs your preferred file-capable agent in the shared workspace. After terminal 1 receives the assignment from the API, give the agent the printed task path and the prompt at the bottom of the quickstart. The guide does not start an agent itself. The agent completes the task files; the guide notices the completion marker and continues. Neither terminal sends your wallet file to the API.
 
+## “NFT controller changed” while preparing a public review
+
+The publication check compares the grader and recipient identities in the school record with NFT ownership at a fresh RPC block. The updated message names the affected role, Dark Agent token, ERC-8004 ID, saved controller, RPC-returned owner and block number. A mismatch is an observed disagreement; the message alone does not prove a sale or transfer.
+
+If the student sold/transferred their NFT, the grade remains saved under the original student's school identity, while the existing publication policy blocks sending that historical assessment under changed ownership. Do not edit the exported controller or recipient fields to publish it to the buyer. Refreshing status or signing in does not authorize reassignment of the old student's history. If the grader's ownership changed, the original sender must still satisfy the controller checks; changing profiles does not transfer authorship of the completed grade.
+
+Keep the grade and receipts. Leave the affected review unpublished while attribution is unresolved. This update does not mark publication complete, automatically archive the job, reassign identities, or retry a transaction. The “status has not been refreshed” line means the guide's displayed status may be stale after the paused action; refreshing status does not override the ownership check.
+
+An organizer can separately authorize exclusion of a specific sold-NFT assessment. The exclusion archives its exact feedback privately, removes it from results and grading credit, and prevents reassignment. After the organizer applies it, refresh the CLI: the API job status is `excluded`, so it drops out of pending publication. Preserve local sealed reports as historical evidence. This is not a published review, a zero grade, or an automatic consequence of any controller mismatch.
+
+The clearer error removes repeated manual identity lookups just to identify which side failed. A block explorer, standalone checker or web app can expose the same public ownership data; the client adds that context at its existing preparation/preflight boundary. RPC accuracy and historical attribution still need review. No signing permission, extra network query, or weakened controller check is introduced.
+
 ## “No compiler found in the permitted workspace” / warm-ups marked not_run
 
 An installed compiler outside the task folder can be missed unless its path and execution permission are explicit. Check installed tools before starting:

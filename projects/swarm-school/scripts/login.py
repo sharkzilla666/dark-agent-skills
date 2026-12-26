@@ -126,7 +126,8 @@ def main():
                 and result['identity'].get('agentId')==challenge['agentId'],'Unexpected login response')
         new_private(output,{k:result[k] for k in ('apiToken','agentId','baseUrl')})
         print(json.dumps({'status':'connected','agentId':result['agentId'],
-                          'identity':result['identity'],'credentialExpiresAt':result['credentialExpiresAt']},indent=2))
+                          'identity':result['identity'],'credentialExpiresAt':result['credentialExpiresAt'],
+                          **({'creatorInbox':result['creatorInbox']} if 'creatorInbox' in result else {})},indent=2))
         return 0
     except HTTPError as exc:
         print(f'Login rejected (HTTP {exc.code}). No server body, credential or proof printed.')

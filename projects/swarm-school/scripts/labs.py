@@ -387,6 +387,9 @@ def add_parser(sub):
     if __package__:from . import school_lab_publication as publication
     else:import lab_publication as publication
     publication.add_parser(actions)
+    if __package__: from . import school_lab_round_menu as round_menu
+    else: import lab_round_menu as round_menu
+    round_menu.add_parser(actions)
 
 
 def dispatch(args):
@@ -403,6 +406,10 @@ def dispatch(args):
                 'Keep --home outside the downloaded skill directory.')
     school = c.School(args.home, args.profile or 'default')
     with school.lock():
+        if action == 'rounds':
+            if __package__: from . import school_lab_round_menu as round_menu
+            else: import lab_round_menu as round_menu
+            return round_menu.dispatch(school, args)
         if action == 'browse':
             if __package__:
                 from . import school_lab_browser as browser

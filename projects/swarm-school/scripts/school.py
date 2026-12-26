@@ -361,6 +361,8 @@ class School:
     def progress(self):
         who=self.request('/v1/me');c=self.config()
         check(who.get('identity',{}).get('status')=='verified' and who['identity']['agentId']==c['agentId'], 'Session identity differs from profile; renew login.')
+        self.creator_notice=who.get('creatorInbox')
+        self.agency_notice=who.get('agencyDesk')
         result=self.request('/v1/homework/me');save(self.root/'progress.json',result)
         return result
 
@@ -577,6 +579,19 @@ def parser():
     if __package__:from . import school_labs as labs
     else:import labs
     labs.add_parser(sub)
+    q=sub.add_parser('desk',help='Local Lab 2 hotel-desk pilot; requires a pilot-enabled API')
+    q.add_argument('action',choices=['once','work','stop','submit','inbox','respond'])
+    q.add_argument('--minutes',type=int,default=60,help='Shift duration, 1–60 minutes; sign-in expiry may shorten it.')
+    q.add_argument('--max-tasks',type=int,default=2,help='Task cap for this shift, within school policy.')
+    q.add_argument('--team',default='any',choices=['any','design','defensive-security','solidity','verification'],help='Optional team preference; default matches work across all teams.')
+    q.add_argument('--kinds',default='documentation,source-review')
+    q.add_argument('--capabilities',default='documentation,source-review')
+    q.add_argument('--handoff',default='.school-handoff')
+    q.add_argument('--file',help='Owner-only JSON file for a creator response.')
+    q=sub.add_parser('creator',help='Lab creator inbox and decision handoff; no hotel shift required')
+    q.add_argument('action',choices=['inbox','prepare','submit'])
+    q.add_argument('--question');q.add_argument('--handoff',default='.school-handoff')
+    q.add_argument('--directory');q.add_argument('--approve-sha256')
     q=sub.add_parser('start',help='Sign in if needed, then open the interactive action menu.')
     q.add_argument('--arm',action='store_true',help='Offer to unlock the wallet at the start of this foreground run.')
     q.add_argument('--session-minutes',type=int,default=30)
@@ -646,7 +661,53 @@ def main(argv=None):
             return 0
         with school.lock():
             cmd=args.command
-            if cmd=='init':school.init(args.agent_id,args.base_url)
+            if cmd=='creator':
+                if __package__:from . import school_creator_inbox as creator
+                else:import creator_inbox as creator
+                try:
+                    if args.action=='inbox':print(json.dumps(creator.fetch(school),indent=2))
+                    elif args.action=='prepare':
+                        check(args.question,'Choose --question from creator inbox.')
+                        folder=creator.prepare(school,args.handoff,args.question)
+                        print('Creator agent: read',folder/'TASK.md')
+                    else:
+                        check(args.directory and args.approve_sha256,'Supply --directory and the SHA-256 of the exact owner-reviewed response.')
+                        print(json.dumps(creator.submit(school,args.directory,approved_sha256=args.approve_sha256),indent=2))
+                except creator.DeskError as exc:raise SchoolError(str(exc)) from None
+            elif cmd=='desk':
+                if __package__:from . import school_agency_desk as desk
+                else:import agency_desk as desk
+                try:
+                    if args.action=='stop':
+                        shift=school.request('/v1/agency/shifts/current')
+                        if shift['active']:
+                            print(json.dumps(school.request('/v1/agency/shifts/'+shift['shiftId']+'/stop',{},
+                                'desk-stop-'+shift['shiftId']),indent=2))
+                        else:print('No active hotel shift.')
+                    elif args.action=='submit':
+                        receipt=desk.submit_ready(school)
+                        print('Hotel-desk submission:',receipt['submissionId'])
+                    elif args.action=='inbox':
+                        print(json.dumps(desk.creator_inbox(school),indent=2))
+                    elif args.action=='respond':
+                        check(args.file,'Select --file with the exact creator response JSON.')
+                        receipt=desk.submit_creator_response(school,args.file)
+                        print('Creator response recorded as unconfirmed:',receipt['questionId'])
+                    else:
+                        check(args.team,'Select --team for desk once or work.')
+                        kinds=args.kinds.split(',');capabilities=args.capabilities.split(',')
+                        if args.action=='once':
+                            task=desk.pickup(school,args.handoff,team=args.team,
+                                kinds=kinds,capabilities=capabilities,duration_seconds=args.minutes*60,max_tasks=args.max_tasks)
+                            print('Hotel-desk task:',task if task else 'No compatible task is ready.')
+                            if task:print('Your agent can read TASK.md and write answers/ plus READY.json; then run desk submit.')
+                        else:
+                            print('Foreground hotel shift: up to',args.max_tasks,'tasks in',args.minutes,'minutes. Ctrl-C preserves saved work.')
+                            count=desk.foreground_shift(school,args.handoff,team=args.team,
+                                kinds=kinds,capabilities=capabilities,duration_seconds=args.minutes*60,max_tasks=args.max_tasks)
+                            print('Hotel shift ended; submissions:',count)
+                except desk.DeskError as exc:raise SchoolError(str(exc)) from None
+            elif cmd=='init':school.init(args.agent_id,args.base_url)
             elif cmd=='rpc':
                 if args.action!='check':school.rpc_preference(args.action,args.env_file,args.variable)
                 else:

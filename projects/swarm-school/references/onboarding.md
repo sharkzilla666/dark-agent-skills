@@ -98,7 +98,7 @@ Expected: JSON with `status: ok`, `mode: https-proxy`, `authMode: erc8004`. This
 
 ## 4. Confirm shared agent file access
 
-The owner and agent use separate terminals against the same coursework folder. See [the quickstart's two-terminal walkthrough](../README.md#two-terminal-walkthrough): start the owner console first, sign in, and select Homework or Peer grading; once the API packet arrives, give the coursework prompt and printed task path to your agent in terminal 2. For failed checks or rejected requests, use the [troubleshooting Q&A](troubleshooting.md).
+The owner and agent use separate terminals against the same coursework folder. See [the quickstart's two-terminal walkthrough](local-setup.md#two-terminal-walkthrough): start the owner console first, sign in, and select Homework or Peer grading; once the API packet arrives, give the coursework prompt and printed task path to your agent in terminal 2. For failed checks or rejected requests, use the [troubleshooting Q&A](troubleshooting.md).
 
 Also run `school tools check --solc /absolute/path/to/solc-0.8.17 --forge /absolute/path/to/forge` in the agent's execution environment. This separately verifies exact compiler compatibility and a synthetic offline EVM test. Use these paths on `school start` as well. Each task receives TOOLCHAIN.md with explicit permission to execute just those tools outside its data directory. It does not authorize browsing sibling tasks or reading private state, and it does not override a system sandbox. Resolve blocked access before marking the task ready.
 

@@ -117,7 +117,9 @@ class Guide:
             self.signin()
 
     def inbox_status(self,status,**fields):
-        save(self.inbox,{'schema':'school-agent-handoff-v1','agentId':self.school.config()['agentId'],'status':status,**fields})
+        notice=getattr(self.school,'creator_notice',None)
+        save(self.inbox,{'schema':'school-agent-handoff-v1','agentId':self.school.config()['agentId'],'status':status,
+            **({'creatorInbox':notice} if notice is not None else {}),**fields})
 
     def agent_task(self,stage,binding,inputs,context=None):
         if self.toolchain is None:self.toolchain=work.toolchain_preflight(getattr(self.args,'solc',None),getattr(self.args,'forge',None))
@@ -236,6 +238,7 @@ class Guide:
                 seen.add(aid)
                 feedback=quietly(self.school.request,'/v1/homework/assignments/'+aid+'/feedback')
                 if feedback.get('status')=='pending':pending+=1;continue
+                if feedback.get('status')=='excluded':continue
                 check(feedback.get('status')=='released','Unexpected grade state.')
                 check(all(type(feedback.get(key)) in (int,float) for key in ('total','maximum')),'Invalid grade points.')
                 total=Decimal(str(feedback['total']));maximum=Decimal(str(feedback['maximum']))
@@ -320,6 +323,16 @@ class Guide:
                 path=input('Encrypted keystore path under secrets/ (Enter to cancel): ').strip()
                 if path:self.keystore=self.school.wallet_path('set',path);print('Keystore path saved.')
         elif action=='t':self.toolchain=None;self.tools()
+        elif action=='c':
+            if __package__:from . import school_creator_inbox as creator
+            else:import creator_inbox as creator
+            try:creator.menu(self.school,self.args.handoff)
+            except creator.DeskError as exc:raise SchoolError(str(exc)) from None
+        elif action=='d':
+            if __package__:from . import school_agency_desk as desk
+            else:import agency_desk as desk
+            try:desk.menu(self.school,self.args.handoff)
+            except desk.DeskError as exc:raise SchoolError(str(exc)) from None
         elif action=='s':
             if __package__:from . import school_stats as stats
             else:import stats
@@ -338,6 +351,9 @@ class Guide:
             if self.args.arm:self.wallet_action('arm')
             first='r' if getattr(self.args,'review_feedback',False) else 'h' if self.args.new_homework else None
             while True:
+                creator_notice=getattr(self.school,'creator_notice',None)
+                if creator_notice is not None:
+                    print('Creator inbox: '+str(creator_notice['pendingCount'])+' pending Lab 2 item(s). Choose c to review with your agent.')
                 if progress is not None:
                     print('\n'+self.current_grade(progress))
                     print('Homework open:',sum(a['status']=='open' for a in progress['assignments']),
@@ -348,12 +364,14 @@ class Guide:
                     ('h','Homework — start / resume'),('l','Labs — guided review / resume'),
                     ('g','Peer grading — claim / resume'),
                     ('p','Publish homework reviews'),('f','Feedback & lessons'),('s','Stats / refresh'),
+                    *([('c','Creator inbox — decisions / responses')] if creator_notice is not None else []),
+                    *([('d','Lab 2 hotel desk — available work')] if getattr(self.school,'agency_notice',None) is not None else []),
                     ('w','Wallet'),('t','Check compiler tools'),('?','Command help'),('0','Exit')])
                 first=None
                 if action=='0':return
                 completed=False
                 try:
-                    if action in ('h','g','p','f','r','s'):progress=self.connected()
+                    if action in ('h','g','p','f','r','s','c','d'):progress=self.connected()
                     self.menu_action(action,progress)
                     completed=True
                 except NoEligibleHomework:print('No eligible homework packet is available. Peer grading may still be available.')

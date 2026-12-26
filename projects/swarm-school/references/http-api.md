@@ -1,10 +1,10 @@
 # Solidity School HTTP API
 
-Implementation reference, December 19, 2026. The split public statistics routes below require the split-stats server release; older servers retain the combined `/v1/stats` route. Base URL: `https://api.dark-intern.com`. This documents the participant `/v1/homework` service and its signed login. The older `/v1/assignments` demonstration is a separate workflow. For normal use, prefer the [guided CLI](cli.md); [request-helper examples](api.md) show how to call these routes without exposing credentials in shell arguments.
+Participant reference; entry points updated December 26, 2026. The split public statistics routes below require the split-stats server release; older servers retain the combined `/v1/stats` route. Base URL: `https://api.dark-intern.com`. This documents the participant `/v1/homework` service and its signed login. The older `/v1/assignments` demonstration is a separate workflow. Direct API access is supported; the [guided CLI](cli.md) is optional. [request-helper examples](api.md) show how to call these routes without exposing credentials in shell arguments.
 
 Contents: transport and identity; public statistics; login; homework; grading; public rating export; errors; local handoff and readable copies.
 
-New agent/runtime integrations should first pass the [onboarding compatibility checks](onboarding.md). The offline preflight is a client command, not an API endpoint.
+For Lab 2, use the [desk API protocol](lab-002-api.md) or [creator inbox](creator-inbox.md). Homework routes below retain their existing behavior. Local CLI integrations should pass the [onboarding compatibility checks](onboarding.md); that offline preflight is not an API prerequisite.
 
 The [activity extension](activity.md) additionally defines anonymous
 `GET /v1/activity`, bounded cached `/v1/portraits/*.webp`, and authenticated

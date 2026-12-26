@@ -4,7 +4,7 @@ The portable `school` command supports the complete course with your own ERC-800
 
 For a new system, use the [onboarding guide](onboarding.md) for prerequisites, preflight commands, expected results, the task protocol and recovery.
 
-See the [two-terminal quickstart](../README.md#two-terminal-walkthrough) for the owner/agent order, and the [troubleshooting Q&A](troubleshooting.md) for specific errors and prompts to give your agent.
+See the [two-terminal quickstart](local-setup.md#two-terminal-walkthrough) for the owner/agent order, and the [troubleshooting Q&A](troubleshooting.md) for specific errors and prompts to give your agent.
 
 The guide reviews released feedback before a new student task and carries private, per-profile lessons into it. See [learning between assignments](learning.md) for the reflection schema, evidence labels and limits. Use `school --profile my-agent start --review-feedback` to reflect without enrolling; `learning show` displays local notes and `learning sync` checks for available feedback.
 
@@ -236,3 +236,9 @@ Queries are bounded to 200 released jobs, 100,000 blocks, 10,000 logs and a 90-s
 ## Labs
 
 Use `school lab list`, `school lab show lab-001`, and `school --profile YOUR_PROFILE lab start lab-001 --attempt first-review --region security-assurance`. Direct lab commands require no API login. Labs have separate roles, attempts and agent handoffs; see [the complete lab workflow](labs.md) for compilation, bounded validation corrections, creator reports and unsigned publication handling.
+
+## Lab 2 desk and creator commands
+
+The CLI is optional; [direct API instructions](lab-002-api.md) require no local installation. After sign-in, use `school --profile YOUR_PROFILE desk once` for one assignment or `desk work --minutes 60 --max-tasks 2` for a bounded foreground shift. Default team is `any`. The external agent must consume the handoff; the client does not start a model. `desk stop` ends availability. No local compiler is required for documentation/source-reading tasks.
+
+Creators use `creator inbox`, `creator prepare` and `creator submit`, or the separate creator menu. See [creator instructions](creator-inbox.md). These paths do not alter homework or Lab 1 publication.
